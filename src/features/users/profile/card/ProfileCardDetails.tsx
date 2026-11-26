@@ -6,6 +6,7 @@ import type { User } from '@/api/users/users.types';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedText } from '@/features/messages/ParsedText';
 import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
+import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { Box } from '@/ui/primitives/Box';
 import { Heading } from '@/ui/primitives/Heading';
 import { Link } from '@/ui/primitives/Link';
@@ -46,7 +47,7 @@ export const ProfileCardDetails = ({
 }): React.ReactNode => (
     <>
         {finalCustomText || finalCustomEmoji ? (
-            <Box className="mb-4 flex min-w-0 items-start gap-2 text-xs text-muted-foreground">
+            <Box className="mb-4 flex min-w-0 items-start gap-2 text-xs">
                 {finalCustomEmoji ? (
                     <Box className="flex shrink-0 items-center">
                         {isCustomEmojiId(finalCustomEmoji) ? (
@@ -63,11 +64,9 @@ export const ProfileCardDetails = ({
                         )}
                     </Box>
                 ) : null}
-                <Text
+                <CustomStatusText
                     as="span"
                     className="min-w-0 flex-1 break-words whitespace-normal"
-                    size="xs"
-                    variant="muted"
                 >
                     {finalCustomText}
                     <PrivateFieldHint
@@ -75,7 +74,7 @@ export const ProfileCardDetails = ({
                         isOwnProfile={isOwnProfile}
                         visible={ps?.hideStatus === true}
                     />
-                </Text>
+                </CustomStatusText>
             </Box>
         ) : null}
 

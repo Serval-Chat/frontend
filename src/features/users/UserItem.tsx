@@ -62,6 +62,7 @@ import { buildUsernameColorResolverReport } from '@/utils/usernameColorResolver'
 import { isCustomEmojiId } from '@/utils/validation';
 
 import { BotTag } from './BotTag';
+import { CustomStatusText } from './CustomStatusText';
 import { StyledUserName } from './StyledUserName';
 import {
     ServerDataInjector,
@@ -701,13 +702,9 @@ const UserItemInner = React.memo(
                                         </Text>
                                     ) : null}
                                     {presenceCustomText ? (
-                                        <Text
-                                            className="min-w-0 flex-1 truncate"
-                                            size="xs"
-                                            variant="muted"
-                                        >
+                                        <CustomStatusText className="min-w-0 flex-1 truncate">
                                             {presenceCustomText}
-                                        </Text>
+                                        </CustomStatusText>
                                     ) : null}
                                 </div>
                             ) : null}

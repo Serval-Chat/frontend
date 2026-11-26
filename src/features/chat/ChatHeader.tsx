@@ -10,6 +10,7 @@ import { useFriends } from '@/api/friends/friends.queries';
 import type { Channel } from '@/api/servers/servers.types';
 import { useMe } from '@/api/users/users.queries';
 import type { User } from '@/api/users/users.types';
+import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { useAppDispatch, useAppShallowSelector } from '@/store/hooks';
 import {
@@ -458,9 +459,9 @@ export const ChatHeader = ({
                                 strokeWidth="2"
                             />
                         </svg>
-                        <Text className="truncate text-xs text-muted-foreground">
+                        <CustomStatusText className="truncate">
                             {friendUser?.customStatus?.text}
-                        </Text>
+                        </CustomStatusText>
                     </Box>
                 ) : null}
             </Box>

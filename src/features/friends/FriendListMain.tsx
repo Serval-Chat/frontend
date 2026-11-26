@@ -7,6 +7,7 @@ import { useFriendProfiles, useFriends } from '@/api/friends/friends.queries';
 import type { User } from '@/api/users/users.types';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
+import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import type { UserStatus } from '@/features/users/UserProfileStatusIndicator';
@@ -88,9 +89,9 @@ const FriendProfileRow = React.memo(
                                     </Text>
                                 ) : null}
                                 {customText ? (
-                                    <Text className="truncate text-xs text-muted-foreground">
+                                    <CustomStatusText className="truncate">
                                         {customText}
-                                    </Text>
+                                    </CustomStatusText>
                                 ) : null}
                             </Box>
                         ) : null}

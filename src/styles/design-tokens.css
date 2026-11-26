@@ -80,6 +80,7 @@
     --color-foreground-inverse: var(--foreground-inverse);
     --color-muted-foreground: var(--muted-foreground);
     --color-muted-foreground-hover: var(--muted-foreground-hover);
+    --color-status-text: var(--status-text);
     --color-border-subtle: var(--border-subtle);
     --color-bg-subtle: var(--bg-subtle);
     --color-bg-secondary: var(--bg-secondary);
@@ -150,6 +151,7 @@
     --foreground-inverse: #f9e4c7;
     --muted-foreground: #7d6b5b;
     --muted-foreground-hover: #5a4b3f;
+    --status-text: var(--foreground);
     --border-subtle: rgba(54, 37, 0, 0.1);
     --bg-subtle: #e8cba1;
     --bg-secondary: #ffdbb4;
@@ -216,6 +218,7 @@
     /* Slate 400 */
     --muted-foreground-hover: #cbd5e1;
     /* Slate 300 */
+    --status-text: #ffffff;
     --border-subtle: rgba(255, 255, 255, 0.1);
     --bg-subtle: rgba(255, 255, 255, 0.05);
     --bg-secondary: rgba(255, 255, 255, 0.08);
@@ -262,6 +265,7 @@
     --foreground-inverse: #18181b;
     --muted-foreground: #a1a1aa;
     --muted-foreground-hover: #d4d4d8;
+    --status-text: #ffffff;
     --border-subtle: rgba(255, 255, 255, 0.1);
     --bg-subtle: rgba(255, 255, 255, 0.05);
     --bg-secondary: rgba(255, 255, 255, 0.08);
@@ -308,6 +312,7 @@
     --foreground-inverse: #ffffff;
     --muted-foreground: #7cab94;
     --muted-foreground-hover: #a8c7b8;
+    --status-text: #ffffff;
     --border-subtle: rgb(74 222 128 / 0.15);
     --bg-subtle: rgb(74 222 128 / 0.05);
     --bg-secondary: rgb(74 222 128 / 0.1);
@@ -356,6 +361,7 @@
     --foreground-inverse: #ffffff;
     --muted-foreground: #64748b;
     --muted-foreground-hover: #475569;
+    --status-text: var(--foreground);
     --border-subtle: rgba(0, 0, 0, 0.08);
     --bg-subtle: #f8fafc;
     --bg-secondary: #f1f5f9;
@@ -402,6 +408,7 @@
     --foreground-inverse: #000000;
     --muted-foreground: #ffffff;
     --muted-foreground-hover: #ffffff;
+    --status-text: #ffffff;
     --border-subtle: #ffffff;
     --bg-subtle: #1a1a1a;
     --bg-secondary: #333333;
@@ -439,6 +446,7 @@
     --foreground-inverse: #ffffff;
     --muted-foreground: #d13076;
     --muted-foreground-hover: #b31b5c;
+    --status-text: var(--foreground);
     --border-subtle: rgba(255, 20, 147, 0.3);
     --bg-subtle: rgba(255, 105, 180, 0.15);
     --bg-secondary: rgba(255, 105, 180, 0.25);
@@ -476,6 +484,7 @@
     --foreground-inverse: #ffffff;
     --muted-foreground: #a78bfa;
     --muted-foreground-hover: #c4b5fd;
+    --status-text: #ffffff;
     --border-subtle: rgb(167 139 250 / 0.2);
     --bg-subtle: rgb(167 139 250 / 0.08);
     --bg-secondary: rgb(167 139 250 / 0.12);
@@ -515,6 +524,7 @@
     --foreground-inverse: #ffffff;
     --muted-foreground: #7c6480;
     --muted-foreground-hover: #634f67;
+    --status-text: var(--foreground);
     --border-subtle: rgba(138, 102, 143, 0.22);
     --bg-subtle: rgba(255, 255, 255, 0.58);
     --bg-secondary: rgba(255, 255, 255, 0.74);

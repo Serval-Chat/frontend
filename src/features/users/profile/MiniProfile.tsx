@@ -6,12 +6,12 @@ import { useNavigate } from 'react-router-dom';
 import { useMe } from '@/api/users/users.queries';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
+import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { useSelfStatus } from '@/features/users/hooks/useSelfStatus';
 import { Box } from '@/ui/primitives/Box';
 import { IconButton } from '@/ui/primitives/IconButton';
-import { Text } from '@/ui/primitives/Text';
 import { Tooltip } from '@/ui/primitives/Tooltip';
 import { isCustomEmojiId } from '@/utils/validation';
 
@@ -97,7 +97,9 @@ export const MiniProfile = () => {
                         {statusEmoji !== '' || statusText !== '' ? (
                             <>
                                 <StatusEmoji statusEmoji={statusEmoji} />
-                                <Text className="truncate">{statusText}</Text>
+                                <CustomStatusText className="truncate">
+                                    {statusText}
+                                </CustomStatusText>
                             </>
                         ) : (
                             'Set specific status'
