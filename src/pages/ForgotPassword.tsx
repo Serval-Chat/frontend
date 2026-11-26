@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { authApi } from '@/api/auth/auth.api';
 import type { ApiError } from '@/api/types';
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { FormContent } from '@/features/auth/FormContent';
 import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
@@ -51,9 +51,7 @@ export const ForgotPassword = () => {
     };
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-            <DefaultBackground />
-
+        <CenteredPage>
             <FormContent>
                 <Box className="space-y-sm text-center">
                     <Heading variant="page">Forgot Password?</Heading>
@@ -104,6 +102,6 @@ export const ForgotPassword = () => {
                     <Link to="/login">Back to Login</Link>
                 </Box>
             </FormContent>
-        </Box>
+        </CenteredPage>
     );
 };

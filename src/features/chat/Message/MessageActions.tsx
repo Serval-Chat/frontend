@@ -25,6 +25,47 @@ const quickReactionLabel = (quickReaction: QuickReactionEmoji): string =>
         ? `:${quickReaction.name}:`
         : `:${emojiMap.get(quickReaction.emoji)?.short_name ?? quickReaction.emoji}:`;
 
+interface MessageActionButtonProps {
+    label: string;
+    onClick: () => void;
+    children: React.ReactNode;
+    tone?: 'default' | 'danger';
+    className?: string | false;
+    ref?: React.Ref<HTMLButtonElement>;
+}
+
+const MessageActionButton = ({
+    label,
+    onClick,
+    children,
+    tone = 'default',
+    className,
+    ref,
+}: MessageActionButtonProps) => (
+    <Tooltip
+        content={label}
+        position="top"
+        triggerClassName="inline-flex items-center"
+    >
+        <Button
+            aria-label={label}
+            className={cn(
+                'h-7 w-7 rounded p-1 text-muted-foreground transition-colors',
+                tone === 'danger'
+                    ? 'hover:bg-danger/20 hover:text-danger'
+                    : 'hover:bg-white/5 hover:text-foreground',
+                className,
+            )}
+            ref={ref}
+            size="sm"
+            variant="ghost"
+            onClick={onClick}
+        >
+            {children}
+        </Button>
+    </Tooltip>
+);
+
 interface MessageActionsProps {
     message: ProcessedChatMessage;
     canEdit: boolean;
@@ -66,220 +107,131 @@ export const MessageActions = React.memo(
         onDiscard,
     }: MessageActionsProps) => {
         if (message._pending === 'failed') {
+            const discard = onDiscard ?? onDelete;
             return (
                 <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl">
                     {onRetry ? (
-                        <Tooltip content="Try again" position="top">
-                            <Tooltip
-                                content="Try again"
-                                position="top"
-                                triggerClassName="inline-flex items-center"
-                            >
-                                <Button
-                                    aria-label="Try again"
-                                    className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-                                    size="sm"
-                                    variant="ghost"
-                                    onClick={onRetry}
-                                >
-                                    <RefreshCw size={16} />
-                                </Button>
-                            </Tooltip>
-                        </Tooltip>
+                        <MessageActionButton
+                            label="Try again"
+                            onClick={onRetry}
+                        >
+                            <RefreshCw size={16} />
+                        </MessageActionButton>
                     ) : null}
-                    {onDiscard || onDelete ? (
-                        <Tooltip content="Delete message" position="top">
-                            <Button
-                                aria-label="Delete message"
-                                className="h-7 w-7 rounded p-1 text-danger transition-colors hover:bg-danger/20 hover:text-danger"
-                                size="sm"
-                                variant="ghost"
-                                onClick={onDiscard || onDelete}
-                            >
-                                <Trash2 size={16} />
-                            </Button>
-                        </Tooltip>
-                    ) : null}
+                    <MessageActionButton
+                        className="text-danger"
+                        label="Delete message"
+                        tone="danger"
+                        onClick={discard}
+                    >
+                        <Trash2 size={16} />
+                    </MessageActionButton>
                 </Box>
             );
         }
+
+        const pinLabel = message.isPinned ? 'Unpin Message' : 'Pin Message';
+        const stickyLabel = message.isSticky
+            ? 'Unsticky Message'
+            : 'Sticky Message';
 
         return (
             <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl max-md:hidden">
                 {canReact && quickReactions && quickReactions.length > 0
                     ? quickReactions.map((quickReaction) => (
-                          <Tooltip
-                              content={quickReactionLabel(quickReaction)}
+                          <MessageActionButton
+                              className="shrink-0 p-0.5"
                               key={quickReaction.key}
-                              position="top"
+                              label={quickReactionLabel(quickReaction)}
+                              onClick={(): void => {
+                                  onQuickReact?.(quickReaction);
+                              }}
                           >
-                              <Button
-                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded p-0.5 text-muted-foreground transition-colors hover:bg-white/5"
-                                  size="sm"
-                                  variant="ghost"
-                                  onClick={(): void => {
-                                      onQuickReact?.(quickReaction);
-                                  }}
-                              >
-                                  {quickReaction.emojiType === 'custom' ? (
-                                      <img
-                                          alt={quickReaction.name}
-                                          className="h-5 w-5 object-contain"
-                                          src={
-                                              resolveApiUrl(
-                                                  quickReaction.imageUrl,
-                                              ) || ''
-                                          }
-                                      />
-                                  ) : (
-                                      <ParsedUnicodeEmoji
-                                          className="top-0! h-5 w-5"
-                                          content={quickReaction.emoji}
-                                      />
-                                  )}
-                              </Button>
-                          </Tooltip>
+                              {quickReaction.emojiType === 'custom' ? (
+                                  <img
+                                      alt={quickReaction.name}
+                                      className="h-5 w-5 object-contain"
+                                      src={
+                                          resolveApiUrl(
+                                              quickReaction.imageUrl,
+                                          ) || ''
+                                      }
+                                  />
+                              ) : (
+                                  <ParsedUnicodeEmoji
+                                      className="top-0! h-5 w-5"
+                                      content={quickReaction.emoji}
+                                  />
+                              )}
+                          </MessageActionButton>
                       ))
                     : null}
 
                 {onReplyToMessage ? (
-                    <Button
-                        className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-                        size="sm"
-                        title="Reply"
-                        variant="ghost"
+                    <MessageActionButton
+                        label="Reply"
                         onClick={(): void => {
                             onReplyToMessage(message);
                         }}
                     >
                         <CornerUpLeft size={16} />
-                    </Button>
+                    </MessageActionButton>
                 ) : null}
+
                 {canReact ? (
-                    <Tooltip
-                        content="Add Reaction"
-                        position="top"
-                        triggerClassName="inline-flex items-center"
+                    <MessageActionButton
+                        className={showPicker && 'bg-white/10 text-foreground'}
+                        label="Add Reaction"
+                        ref={reactRef}
+                        onClick={onTogglePicker}
                     >
-                        <Button
-                            aria-label="Add Reaction"
-                            className={cn(
-                                'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
-                                showPicker && 'bg-white/10 text-foreground',
-                            )}
-                            ref={reactRef}
-                            size="sm"
-                            variant="ghost"
-                            onClick={onTogglePicker}
-                        >
-                            <SmilePlus size={16} />
-                        </Button>
-                    </Tooltip>
+                        <SmilePlus size={16} />
+                    </MessageActionButton>
                 ) : null}
 
                 {canEdit ? (
-                    <Tooltip
-                        content="Edit Message"
-                        position="top"
-                        triggerClassName="inline-flex items-center"
-                    >
-                        <Button
-                            aria-label="Edit Message"
-                            className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
-                            size="sm"
-                            variant="ghost"
-                            onClick={onEdit}
-                        >
-                            <Edit size={16} />
-                        </Button>
-                    </Tooltip>
+                    <MessageActionButton label="Edit Message" onClick={onEdit}>
+                        <Edit size={16} />
+                    </MessageActionButton>
                 ) : null}
 
                 {canPin && message.serverId && message.channelId ? (
                     <>
-                        <Tooltip
-                            content={
-                                message.isPinned
-                                    ? 'Unpin Message'
-                                    : 'Pin Message'
-                            }
-                            position="top"
-                            triggerClassName="inline-flex items-center"
+                        <MessageActionButton
+                            className={message.isPinned && 'text-primary'}
+                            label={pinLabel}
+                            onClick={onTogglePin}
                         >
-                            <Button
-                                aria-label={
-                                    message.isPinned
-                                        ? 'Unpin Message'
-                                        : 'Pin Message'
-                                }
+                            <Pin
                                 className={cn(
-                                    'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
-                                    message.isPinned && 'text-primary',
+                                    'h-3.5 w-3.5',
+                                    message.isPinned && 'fill-primary',
                                 )}
-                                size="sm"
-                                variant="ghost"
-                                onClick={onTogglePin}
-                            >
-                                <Pin
-                                    className={cn(
-                                        'h-3.5 w-3.5',
-                                        message.isPinned && 'fill-primary',
-                                    )}
-                                    size={16}
-                                />
-                            </Button>
-                        </Tooltip>
-                        <Tooltip
-                            content={
-                                message.isSticky
-                                    ? 'Unsticky Message'
-                                    : 'Sticky Message'
-                            }
-                            position="top"
-                            triggerClassName="inline-flex items-center"
+                            />
+                        </MessageActionButton>
+                        <MessageActionButton
+                            className={message.isSticky && 'text-primary'}
+                            label={stickyLabel}
+                            onClick={onToggleSticky}
                         >
-                            <Button
-                                aria-label={
-                                    message.isSticky
-                                        ? 'Unsticky Message'
-                                        : 'Sticky Message'
-                                }
+                            <StickyNote
                                 className={cn(
-                                    'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
-                                    message.isSticky && 'text-primary',
+                                    'h-3.5 w-3.5',
+                                    message.isSticky && 'fill-primary',
                                 )}
-                                size="sm"
-                                variant="ghost"
-                                onClick={onToggleSticky}
-                            >
-                                <StickyNote
-                                    className={cn(
-                                        'h-3.5 w-3.5',
-                                        message.isSticky && 'fill-primary',
-                                    )}
-                                    size={16}
-                                />
-                            </Button>
-                        </Tooltip>
+                            />
+                        </MessageActionButton>
                     </>
                 ) : null}
 
                 {canDelete ? (
-                    <Tooltip
-                        content="Delete Message"
-                        position="top"
-                        triggerClassName="inline-flex items-center"
+                    <MessageActionButton
+                        label="Delete Message"
+                        tone="danger"
+                        onClick={onDelete}
                     >
-                        <Button
-                            aria-label="Delete Message"
-                            className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-danger/20 hover:text-danger"
-                            size="sm"
-                            variant="ghost"
-                            onClick={onDelete}
-                        >
-                            <Trash2 size={16} />
-                        </Button>
-                    </Tooltip>
+                        <Trash2 size={16} />
+                    </MessageActionButton>
                 ) : null}
             </Box>
         );

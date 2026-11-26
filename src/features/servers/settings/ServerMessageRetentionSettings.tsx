@@ -10,6 +10,7 @@ import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { Slider } from '@/ui/primitives/Slider';
 import { Text } from '@/ui/primitives/Text';
@@ -172,7 +173,7 @@ const ServerMessageRetentionSettingsForm = ({
                         retention period. Active messages will remain. This
                         cannot be undone.
                     </div>
-                    <div className="-mx-6 -mb-6 flex justify-end gap-3 bg-bg-secondary p-6 pt-4">
+                    <ModalFooter tone="secondary">
                         <Button
                             disabled={isFlushingDeletedMessages}
                             variant="ghost"
@@ -195,7 +196,7 @@ const ServerMessageRetentionSettingsForm = ({
                         >
                             Permanently Delete All
                         </Button>
-                    </div>
+                    </ModalFooter>
                 </div>
             </Modal>
         </div>

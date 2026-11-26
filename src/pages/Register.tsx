@@ -1,7 +1,7 @@
 import { Turnstile } from '@marsidev/react-turnstile';
 import { AnimatePresence, m } from 'framer-motion';
 
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { FormContent } from '@/features/auth/FormContent';
 import { useRegisterForm } from '@/features/auth/hooks/useRegisterForm';
 import { Box } from '@/ui/primitives/Box';
@@ -38,9 +38,7 @@ export const Register = () => {
     } = useRegisterForm();
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-            <DefaultBackground />
-
+        <CenteredPage>
             {/* Register Box */}
             <FormContent>
                 <Box className="space-y-sm text-center">
@@ -204,6 +202,6 @@ export const Register = () => {
 
                 <StatusMessage message={status.message} type={status.type} />
             </FormContent>
-        </Box>
+        </CenteredPage>
     );
 };

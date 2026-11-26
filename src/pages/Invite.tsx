@@ -8,10 +8,9 @@ import { useNavigate, useParams } from 'react-router-dom';
 
 import { useInviteDetails, useJoinServer } from '@/api/invites/invites.queries';
 import type { InviteServerBanner } from '@/api/invites/invites.types';
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { ServerBannerMedia } from '@/features/servers/ServerBannerMedia';
 import { ServerIcon } from '@/features/servers/ServerIcon';
-import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Divider } from '@/ui/primitives/Divider';
 import { Heading } from '@/ui/primitives/Heading';
@@ -117,9 +116,7 @@ export const Invite = () => {
     const showError = isError && !isLoading;
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-            <DefaultBackground />
-
+        <CenteredPage>
             {showError ? (
                 <InvalidInvite />
             ) : (
@@ -247,6 +244,6 @@ export const Invite = () => {
                     </div>
                 </div>
             )}
-        </Box>
+        </CenteredPage>
     );
 };

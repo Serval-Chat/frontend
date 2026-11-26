@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { authApi } from '@/api/auth/auth.api';
 import type { ApiError } from '@/api/types';
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { FormContent } from '@/features/auth/FormContent';
 import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
@@ -82,8 +82,7 @@ export const ResetPassword = () => {
 
     if (!token) {
         return (
-            <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-                <DefaultBackground />
+            <CenteredPage>
                 <FormContent>
                     <Box className="space-y-sm text-center">
                         <Heading variant="page">Invalid Link</Heading>
@@ -93,14 +92,12 @@ export const ResetPassword = () => {
                         </Text>
                     </Box>
                 </FormContent>
-            </Box>
+            </CenteredPage>
         );
     }
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-            <DefaultBackground />
-
+        <CenteredPage>
             <FormContent>
                 <Box className="space-y-sm text-center">
                     <Heading variant="page">Reset Password</Heading>
@@ -158,6 +155,6 @@ export const ResetPassword = () => {
                     />
                 ) : null}
             </FormContent>
-        </Box>
+        </CenteredPage>
     );
 };

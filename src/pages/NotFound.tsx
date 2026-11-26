@@ -1,6 +1,5 @@
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { PageWrapper } from '@/app/layout/PageWrapper';
-import { Box } from '@/ui/primitives/Box';
 import { Heading } from '@/ui/primitives/Heading';
 import { Link } from '@/ui/primitives/Link';
 import { Text } from '@/ui/primitives/Text';
@@ -10,9 +9,7 @@ import { VerticalSpacer } from '@/ui/primitives/VerticalSpacer';
  * @description 404 Not Found page
  */
 export const NotFound = () => (
-    <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-        <DefaultBackground />
-
+    <CenteredPage>
         <PageWrapper>
             <Heading className="text-4xl text-foreground/90" variant="page">
                 404
@@ -25,5 +22,5 @@ export const NotFound = () => (
                 Go back home
             </Link>
         </PageWrapper>
-    </Box>
+    </CenteredPage>
 );

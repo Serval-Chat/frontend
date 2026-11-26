@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Turnstile } from '@marsidev/react-turnstile';
 import { Link, Navigate } from 'react-router-dom';
 
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import { BannedScreen } from '@/app/screens/BannedScreen';
 import { FormContent } from '@/features/auth/FormContent';
 import { useLoginForm } from '@/features/auth/hooks/useLoginForm';
@@ -91,9 +91,7 @@ export const Login = () => {
     }
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-md">
-            <DefaultBackground />
-
+        <CenteredPage>
             {/* Login Box */}
             <FormContent>
                 <Box className="space-y-sm text-center">
@@ -357,6 +355,6 @@ export const Login = () => {
                     type={passkeyError || recoveryError ? 'error' : status.type}
                 />
             </FormContent>
-        </Box>
+        </CenteredPage>
     );
 };

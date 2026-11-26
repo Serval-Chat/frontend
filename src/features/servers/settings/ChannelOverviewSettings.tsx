@@ -21,6 +21,7 @@ import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { Popover } from '@/ui/primitives/Popover';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { Slider } from '@/ui/primitives/Slider';
@@ -480,7 +481,7 @@ const ChannelDeleteModal = ({
                 <Text weight="bold">#{channelName}</Text>? This action cannot be
                 undone.
             </div>
-            <div className="-mx-6 -mb-6 flex justify-end gap-3 bg-bg-secondary p-6 pt-4">
+            <ModalFooter tone="secondary">
                 <Button variant="ghost" onClick={onClose}>
                     Cancel
                 </Button>
@@ -491,7 +492,7 @@ const ChannelDeleteModal = ({
                 >
                     Delete Channel
                 </Button>
-            </div>
+            </ModalFooter>
         </div>
     </Modal>
 );

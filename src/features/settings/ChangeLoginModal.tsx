@@ -8,6 +8,7 @@ import { Button } from '@/ui/primitives/Button';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { PasswordInput } from '@/ui/primitives/PasswordInput';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
@@ -130,7 +131,7 @@ export const ChangeLoginModal = ({
                     </Box>
                 </Box>
 
-                <Box className="-mx-6 -mb-6 flex justify-end gap-3 border-t border-border-subtle bg-bg-subtle p-6 pt-4">
+                <ModalFooter>
                     <Button type="button" variant="ghost" onClick={handleClose}>
                         Cancel
                     </Button>
@@ -141,7 +142,7 @@ export const ChangeLoginModal = ({
                     >
                         Update Login
                     </Button>
-                </Box>
+                </ModalFooter>
             </form>
         </Modal>
     );

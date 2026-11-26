@@ -16,6 +16,7 @@ import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { Text } from '@/ui/primitives/Text';
 import { resolveApiUrl } from '@/utils/apiUrl';
 
@@ -210,7 +211,7 @@ export const ServerDangerZone = ({
                         />
                     </div>
 
-                    <div className="-mx-6 -mb-6 flex justify-end gap-3 bg-bg-secondary p-6 pt-4">
+                    <ModalFooter tone="secondary">
                         <Button
                             className="min-w-[96px]"
                             variant="ghost"
@@ -229,7 +230,7 @@ export const ServerDangerZone = ({
                         >
                             Delete Server
                         </Button>
-                    </div>
+                    </ModalFooter>
                 </div>
             </Modal>
 

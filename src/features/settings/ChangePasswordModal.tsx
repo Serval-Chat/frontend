@@ -5,6 +5,7 @@ import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { PasswordInput } from '@/ui/primitives/PasswordInput';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
@@ -143,7 +144,7 @@ export const ChangePasswordModal = ({
                     </Box>
                 </Box>
 
-                <Box className="-mx-6 -mb-6 flex justify-end gap-3 border-t border-border-subtle bg-bg-subtle p-6 pt-4">
+                <ModalFooter>
                     <Button type="button" variant="ghost" onClick={handleClose}>
                         Cancel
                     </Button>
@@ -154,7 +155,7 @@ export const ChangePasswordModal = ({
                     >
                         Update Password
                     </Button>
-                </Box>
+                </ModalFooter>
             </form>
         </Modal>
     );

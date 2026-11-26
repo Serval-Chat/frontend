@@ -6,6 +6,7 @@ import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { TextArea } from '@/ui/primitives/TextArea';
@@ -101,14 +102,14 @@ export const TimeoutUserModal = ({
                     />
                 </Box>
 
-                <Box className="-mx-6 -mb-6 flex justify-end gap-3 border-t border-border-subtle bg-bg-subtle p-6 pt-4">
+                <ModalFooter>
                     <Button variant="ghost" onClick={onClose}>
                         Cancel
                     </Button>
                     <Button variant="danger" onClick={handleConfirm}>
                         Timeout Member
                     </Button>
-                </Box>
+                </ModalFooter>
             </Box>
         </Modal>
     );

@@ -12,6 +12,7 @@ import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { Text } from '@/ui/primitives/Text';
 
@@ -158,7 +159,7 @@ export const CategoryOverviewSettings = ({
                         within this category will not be deleted, but will
                         become uncategorized. This action cannot be undone.
                     </div>
-                    <div className="-mx-6 -mb-6 flex justify-end gap-3 bg-bg-secondary p-6 pt-4">
+                    <ModalFooter tone="secondary">
                         <Button
                             variant="ghost"
                             onClick={(): void => {
@@ -174,7 +175,7 @@ export const CategoryOverviewSettings = ({
                         >
                             Delete Category
                         </Button>
-                    </div>
+                    </ModalFooter>
                 </div>
             </Modal>
         </div>

@@ -13,7 +13,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { useServers } from '@/api/servers/servers.queries';
 import { useMe } from '@/api/users/users.queries';
-import { DefaultBackground } from '@/app/layout/DefaultBackground';
+import { CenteredPage } from '@/app/layout/CenteredPage';
 import {
     useAuthorizeBot,
     usePublicBotInfo,
@@ -22,7 +22,6 @@ import { UserProfilePictureIcon } from '@/features/users/UserProfilePictureIcon'
 import { ProfileBanner } from '@/features/users/profile/ProfileBanner';
 import { BOT_PERMISSION_KEYS } from '@/types/bot';
 import type { BotPermissionKey } from '@/types/bot';
-import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { CalloutBox } from '@/ui/primitives/CalloutBox';
 import { Divider } from '@/ui/primitives/Divider';
@@ -310,9 +309,7 @@ export const BotAuthorize = (): ReactNode => {
     };
 
     return (
-        <Box className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-background p-4">
-            <DefaultBackground />
-
+        <CenteredPage>
             {showError ? (
                 <InvalidBot />
             ) : success ? (
@@ -493,6 +490,6 @@ export const BotAuthorize = (): ReactNode => {
                     </div>
                 </div>
             )}
-        </Box>
+        </CenteredPage>
     );
 };

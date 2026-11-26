@@ -5,6 +5,7 @@ import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { Modal } from '@/ui/primitives/Modal';
+import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { Text } from '@/ui/primitives/Text';
 
 interface KickUserModalProps {
@@ -40,7 +41,7 @@ export const KickUserModal = ({
                 </Box>
             </Box>
 
-            <Box className="-mx-6 -mb-6 flex justify-end gap-3 border-t border-border-subtle bg-bg-subtle p-6 pt-4">
+            <ModalFooter>
                 <Button variant="ghost" onClick={onClose}>
                     Cancel
                 </Button>
@@ -54,7 +55,7 @@ export const KickUserModal = ({
                     <UserX className="mr-2 h-4 w-4" />
                     Kick Member
                 </Button>
-            </Box>
+            </ModalFooter>
         </Box>
     </Modal>
 );
