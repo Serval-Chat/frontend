@@ -67,7 +67,7 @@ export const MessageActions = React.memo(
     }: MessageActionsProps) => {
         if (message._pending === 'failed') {
             return (
-                <Box className="flex items-center gap-1 rounded border border-white/5 bg-background px-1 py-1 shadow-xl">
+                <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl">
                     {onRetry ? (
                         <Tooltip content="Try again" position="top">
                             <Tooltip
@@ -77,12 +77,12 @@ export const MessageActions = React.memo(
                             >
                                 <Button
                                     aria-label="Try again"
-                                    className="h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                                    className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
                                     size="sm"
                                     variant="ghost"
                                     onClick={onRetry}
                                 >
-                                    <RefreshCw size={18} />
+                                    <RefreshCw size={16} />
                                 </Button>
                             </Tooltip>
                         </Tooltip>
@@ -91,7 +91,7 @@ export const MessageActions = React.memo(
                         <Tooltip content="Delete message" position="top">
                             <Button
                                 aria-label="Delete message"
-                                className="h-8 w-8 rounded p-1.5 text-danger transition-colors hover:bg-danger/20 hover:text-danger"
+                                className="h-7 w-7 rounded p-1 text-danger transition-colors hover:bg-danger/20 hover:text-danger"
                                 size="sm"
                                 variant="ghost"
                                 onClick={onDiscard || onDelete}
@@ -105,7 +105,7 @@ export const MessageActions = React.memo(
         }
 
         return (
-            <Box className="flex items-center gap-1 rounded border border-white/5 bg-background px-1 py-1 shadow-xl max-md:hidden">
+            <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl max-md:hidden">
                 {canReact && quickReactions && quickReactions.length > 0
                     ? quickReactions.map((quickReaction) => (
                           <Tooltip
@@ -114,7 +114,7 @@ export const MessageActions = React.memo(
                               position="top"
                           >
                               <Button
-                                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded p-1 text-muted-foreground transition-colors hover:bg-white/5"
+                                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded p-0.5 text-muted-foreground transition-colors hover:bg-white/5"
                                   size="sm"
                                   variant="ghost"
                                   onClick={(): void => {
@@ -124,7 +124,7 @@ export const MessageActions = React.memo(
                                   {quickReaction.emojiType === 'custom' ? (
                                       <img
                                           alt={quickReaction.name}
-                                          className="h-7 w-7 object-contain"
+                                          className="h-5 w-5 object-contain"
                                           src={
                                               resolveApiUrl(
                                                   quickReaction.imageUrl,
@@ -133,7 +133,7 @@ export const MessageActions = React.memo(
                                       />
                                   ) : (
                                       <ParsedUnicodeEmoji
-                                          className="top-0! h-7 w-7"
+                                          className="top-0! h-5 w-5"
                                           content={quickReaction.emoji}
                                       />
                                   )}
@@ -144,7 +144,7 @@ export const MessageActions = React.memo(
 
                 {onReplyToMessage ? (
                     <Button
-                        className="h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                        className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
                         size="sm"
                         title="Reply"
                         variant="ghost"
@@ -152,7 +152,7 @@ export const MessageActions = React.memo(
                             onReplyToMessage(message);
                         }}
                     >
-                        <CornerUpLeft size={18} />
+                        <CornerUpLeft size={16} />
                     </Button>
                 ) : null}
                 {canReact ? (
@@ -164,7 +164,7 @@ export const MessageActions = React.memo(
                         <Button
                             aria-label="Add Reaction"
                             className={cn(
-                                'h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
+                                'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
                                 showPicker && 'bg-white/10 text-foreground',
                             )}
                             ref={reactRef}
@@ -172,7 +172,7 @@ export const MessageActions = React.memo(
                             variant="ghost"
                             onClick={onTogglePicker}
                         >
-                            <SmilePlus size={18} />
+                            <SmilePlus size={16} />
                         </Button>
                     </Tooltip>
                 ) : null}
@@ -185,12 +185,12 @@ export const MessageActions = React.memo(
                     >
                         <Button
                             aria-label="Edit Message"
-                            className="h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                            className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
                             size="sm"
                             variant="ghost"
                             onClick={onEdit}
                         >
-                            <Edit size={18} />
+                            <Edit size={16} />
                         </Button>
                     </Tooltip>
                 ) : null}
@@ -213,7 +213,7 @@ export const MessageActions = React.memo(
                                         : 'Pin Message'
                                 }
                                 className={cn(
-                                    'h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
+                                    'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
                                     message.isPinned && 'text-primary',
                                 )}
                                 size="sm"
@@ -222,10 +222,10 @@ export const MessageActions = React.memo(
                             >
                                 <Pin
                                     className={cn(
-                                        'h-4 w-4',
+                                        'h-3.5 w-3.5',
                                         message.isPinned && 'fill-primary',
                                     )}
-                                    size={18}
+                                    size={16}
                                 />
                             </Button>
                         </Tooltip>
@@ -245,7 +245,7 @@ export const MessageActions = React.memo(
                                         : 'Sticky Message'
                                 }
                                 className={cn(
-                                    'h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
+                                    'h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground',
                                     message.isSticky && 'text-primary',
                                 )}
                                 size="sm"
@@ -254,10 +254,10 @@ export const MessageActions = React.memo(
                             >
                                 <StickyNote
                                     className={cn(
-                                        'h-4 w-4',
+                                        'h-3.5 w-3.5',
                                         message.isSticky && 'fill-primary',
                                     )}
-                                    size={18}
+                                    size={16}
                                 />
                             </Button>
                         </Tooltip>
@@ -272,12 +272,12 @@ export const MessageActions = React.memo(
                     >
                         <Button
                             aria-label="Delete Message"
-                            className="h-8 w-8 rounded p-1.5 text-muted-foreground transition-colors hover:bg-danger/20 hover:text-danger"
+                            className="h-7 w-7 rounded p-1 text-muted-foreground transition-colors hover:bg-danger/20 hover:text-danger"
                             size="sm"
                             variant="ghost"
                             onClick={onDelete}
                         >
-                            <Trash2 size={18} />
+                            <Trash2 size={16} />
                         </Button>
                     </Tooltip>
                 ) : null}
