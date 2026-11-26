@@ -15,11 +15,19 @@ interface UserProfileStatusIndicatorProps {
 type IndicatorSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const STATUS_SIZE_CLASSES: Record<IndicatorSize, string> = {
-    xs: 'w-3.25 h-3.25 border-2',
-    sm: 'w-3.25 h-3.25 border-2',
-    md: 'w-3.75 h-3.75 border-[2.5px]',
-    lg: 'w-5.25 h-5.25 border-[3px]',
-    xl: 'w-7.5 h-7.5 border-4',
+    xs: 'w-3.25 h-3.25',
+    sm: 'w-3.25 h-3.25',
+    md: 'w-3.75 h-3.75',
+    lg: 'w-5.25 h-5.25',
+    xl: 'w-7.5 h-7.5',
+};
+
+const DOT_SIZE_CLASSES: Record<IndicatorSize, string> = {
+    xs: 'w-2.25 h-2.25',
+    sm: 'w-2.25 h-2.25',
+    md: 'w-2.5 h-2.5',
+    lg: 'w-3.75 h-3.75',
+    xl: 'w-4.5 h-4.5',
 };
 
 const IDLE_ICON_SIZE_PX: Record<IndicatorSize, number> = {
@@ -27,7 +35,7 @@ const IDLE_ICON_SIZE_PX: Record<IndicatorSize, number> = {
     sm: 11,
     md: 13,
     lg: 18,
-    xl: 26,
+    xl: 21,
 };
 
 const STATUS_COLOR_CLASSES: Record<UserStatus, string> = {
@@ -48,35 +56,29 @@ export const UserProfileStatusIndicator = ({
     status,
     size = 'md',
     className,
-}: UserProfileStatusIndicatorProps) => {
-    if (status === 'idle') {
-        return (
+}: UserProfileStatusIndicatorProps) => (
+    <Box
+        className={cn(
+            'absolute -right-[3px] -bottom-[3px] z-20 flex items-center justify-center rounded-full',
+            STATUS_SIZE_CLASSES[size],
+            className,
+        )}
+        title={STATUS_LABELS[status]}
+    >
+        {status === 'idle' ? (
+            <Moon
+                className="text-caution"
+                fill="currentColor"
+                size={IDLE_ICON_SIZE_PX[size]}
+            />
+        ) : (
             <Box
                 className={cn(
-                    'absolute -right-[3px] -bottom-[3px] z-20 flex items-center justify-center rounded-full border-status-ring bg-status-ring',
-                    STATUS_SIZE_CLASSES[size],
-                    className,
+                    'rounded-full',
+                    DOT_SIZE_CLASSES[size],
+                    STATUS_COLOR_CLASSES[status],
                 )}
-                title={STATUS_LABELS.idle}
-            >
-                <Moon
-                    className="text-caution"
-                    fill="currentColor"
-                    size={IDLE_ICON_SIZE_PX[size]}
-                />
-            </Box>
-        );
-    }
-
-    return (
-        <Box
-            className={cn(
-                'absolute -right-[3px] -bottom-[3px] z-20 rounded-full border-status-ring',
-                STATUS_SIZE_CLASSES[size],
-                STATUS_COLOR_CLASSES[status],
-                className,
-            )}
-            title={STATUS_LABELS[status]}
-        />
-    );
-};
+            />
+        )}
+    </Box>
+);

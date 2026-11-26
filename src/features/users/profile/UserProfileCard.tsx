@@ -41,6 +41,7 @@ import { ProfileCardActions } from './card/ProfileCardActions';
 import { ProfileCardAdminView } from './card/ProfileCardAdminView';
 import { ProfileCardDetails } from './card/ProfileCardDetails';
 import { ProfileCardRoles } from './card/ProfileCardRoles';
+import { ProfileStatusBubble } from './card/ProfileStatusBubble';
 import { cardTextVars, mixHex, shouldApplyDarkFilter } from './card/cardColors';
 
 interface UserProfileCardProps {
@@ -304,9 +305,9 @@ export const UserProfileCard = ({
                 </div>
             ) : null}
 
-            <Box className="pointer-events-none relative z-content -mt-[50px] px-4">
+            <Box className="pointer-events-none relative z-content -mt-[50px] flex items-start px-4">
                 <Box
-                    className={`pointer-events-auto relative flex h-[92px] w-[92px] items-center justify-center rounded-full bg-background p-1.5 ${onAvatarClick ? 'group/avatar cursor-pointer' : ''}`}
+                    className={`pointer-events-auto relative flex h-[92px] w-[92px] shrink-0 items-center justify-center rounded-full bg-background p-1.5 ${onAvatarClick ? 'group/avatar cursor-pointer' : ''}`}
                     style={
                         hasCustomColors
                             ? {
@@ -338,6 +339,13 @@ export const UserProfileCard = ({
                         </div>
                     ) : null}
                 </Box>
+                <ProfileStatusBubble
+                    adminView={adminView}
+                    emoji={finalCustomEmoji}
+                    hidden={ps?.hideStatus === true}
+                    isOwnProfile={isOwnProfile}
+                    text={finalCustomText}
+                />
             </Box>
 
             <Box className="px-4 pt-2 pb-0">
@@ -435,8 +443,6 @@ export const UserProfileCard = ({
                     adminView={adminView}
                     bioNodes={bioNodes}
                     bioValue={bioValue}
-                    finalCustomEmoji={finalCustomEmoji}
-                    finalCustomText={finalCustomText}
                     isOwnProfile={isOwnProfile}
                     isWebhook={isWebhook}
                     joinedAt={joinedAt}

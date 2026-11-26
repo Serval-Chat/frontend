@@ -3,17 +3,13 @@ import React from 'react';
 import { Calendar, Globe } from 'lucide-react';
 
 import type { User } from '@/api/users/users.types';
-import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedText } from '@/features/messages/ParsedText';
-import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
-import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { Box } from '@/ui/primitives/Box';
 import { Heading } from '@/ui/primitives/Heading';
 import { Link } from '@/ui/primitives/Link';
 import { Text } from '@/ui/primitives/Text';
 import { APP_LOCALE } from '@/utils/locale';
 import type { parseText } from '@/utils/textParser/parser';
-import { isCustomEmojiId } from '@/utils/validation';
 
 import { InlineEditableField } from './InlineEditableField';
 import { PrivateFieldHint } from './PrivateFieldHint';
@@ -23,8 +19,6 @@ export const ProfileCardDetails = ({
     isOwnProfile,
     adminView,
     ps,
-    finalCustomText,
-    finalCustomEmoji,
     bioNodes,
     bioValue,
     onBioChange,
@@ -36,8 +30,6 @@ export const ProfileCardDetails = ({
     isOwnProfile: boolean;
     adminView?: boolean;
     ps?: User['privacySettings'];
-    finalCustomText?: string;
-    finalCustomEmoji?: string;
     bioNodes: ReturnType<typeof parseText>;
     bioValue?: string;
     onBioChange?: (value: string) => void;
@@ -46,38 +38,6 @@ export const ProfileCardDetails = ({
     isWebhook: boolean;
 }): React.ReactNode => (
     <>
-        {finalCustomText || finalCustomEmoji ? (
-            <Box className="mb-4 flex min-w-0 items-start gap-2 text-xs">
-                {finalCustomEmoji ? (
-                    <Box className="flex shrink-0 items-center">
-                        {isCustomEmojiId(finalCustomEmoji) ? (
-                            <ParsedEmoji
-                                nonInteractive
-                                className="h-4 w-4"
-                                emojiId={finalCustomEmoji}
-                            />
-                        ) : (
-                            <ParsedUnicodeEmoji
-                                className="h-4 w-4 text-[16px]"
-                                content={finalCustomEmoji}
-                            />
-                        )}
-                    </Box>
-                ) : null}
-                <CustomStatusText
-                    as="span"
-                    className="min-w-0 flex-1 break-words whitespace-normal"
-                >
-                    {finalCustomText}
-                    <PrivateFieldHint
-                        adminView={adminView}
-                        isOwnProfile={isOwnProfile}
-                        visible={ps?.hideStatus === true}
-                    />
-                </CustomStatusText>
-            </Box>
-        ) : null}
-
         {isWebhook ? null : <Box className="my-3 h-px w-full bg-divider" />}
 
         {user?.bio || onBioChange ? (

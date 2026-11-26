@@ -11,6 +11,7 @@ import {
     UserProfileStatusIndicator,
     type UserStatus,
 } from './UserProfileStatusIndicator';
+import { STATUS_CUTOUT_CLASSES } from './statusCutout';
 
 interface UserProfilePictureProps {
     src?: string | null;
@@ -59,6 +60,9 @@ export const UserProfilePicture = ({
             }}
         >
             <UserProfilePictureIcon
+                className={
+                    noIndicator ? undefined : STATUS_CUTOUT_CLASSES[size]
+                }
                 size={size}
                 src={src}
                 username={username}
