@@ -124,7 +124,7 @@ export const EmbedRenderer = ({
             <div className="mt-2 flex flex-col items-start gap-2">
                 {payload.embeds?.map((embed, index) => (
                     <div
-                        className="w-full max-w-[520px] rounded-r-sm border-l-4 border-primary bg-embed-bg/70 p-3"
+                        className="w-full max-w-[520px] rounded-md border-l-4 border-primary bg-embed-bg/70 p-3"
                         // Duplicate saved embeds can share the same content key.
                         // eslint-disable-next-line react/no-array-index-key
                         key={`${getEmbedKey(embed)}-${index}`}

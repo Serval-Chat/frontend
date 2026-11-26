@@ -169,14 +169,14 @@ export const EmbedCard = memo(
 
         return (
             <div
-                className="mt-1 flex w-fit max-w-[520px] overflow-hidden rounded-r-sm"
+                className="mt-1 flex w-fit max-w-[520px] overflow-hidden rounded-md"
                 style={{
                     borderLeft: `4px solid ${barColor ?? 'var(--color-primary)'}`,
                 }}
             >
                 <div
                     className={cn(
-                        'flex w-auto flex-col rounded-r-sm px-4 py-3',
+                        'flex w-auto flex-col rounded-r-md px-4 py-3',
                         variant === 'preview'
                             ? 'bg-embed-bg'
                             : 'bg-embed-bg/70',

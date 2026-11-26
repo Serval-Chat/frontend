@@ -22,7 +22,7 @@ export const EmbedYouTube = ({
     return (
         <div
             className={cn(
-                'mt-1 flex w-full flex-col overflow-hidden rounded-r-sm',
+                'mt-1 flex w-full flex-col overflow-hidden rounded-md',
                 isShorts ? 'max-w-[300px]' : 'max-w-[520px]',
             )}
             style={{
@@ -31,7 +31,7 @@ export const EmbedYouTube = ({
         >
             <div
                 className={cn(
-                    'flex w-full flex-col rounded-r-sm',
+                    'flex w-full flex-col rounded-r-md',
                     variant === 'preview' ? 'bg-embed-bg' : 'bg-embed-bg/70',
                 )}
             >
