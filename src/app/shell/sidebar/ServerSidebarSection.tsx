@@ -18,7 +18,6 @@ interface ServerSidebarSectionProps {
     memberIconRoleMap: Map<string, Role>;
     serverDetails?: Server;
     roles?: Role[];
-    searchQuery?: string;
     scrollRef: React.RefObject<HTMLDivElement | null>;
 }
 
@@ -36,7 +35,6 @@ export const ServerSidebarSection = ({
     memberIconRoleMap,
     serverDetails,
     roles,
-    searchQuery,
     scrollRef,
 }: ServerSidebarSectionProps) => {
     const presenceMap = useAppSelector((state) => state.presence.users);
@@ -49,13 +47,12 @@ export const ServerSidebarSection = ({
         (): MemberGroup[] =>
             buildMemberGroups({
                 members,
-                searchQuery,
                 roles,
                 presenceMap,
                 me,
                 blocks,
             }),
-        [members, searchQuery, roles, presenceMap, me, blocks],
+        [members, roles, presenceMap, me, blocks],
     );
 
     const virtualItems = useMemo((): VirtualItemData[] => {

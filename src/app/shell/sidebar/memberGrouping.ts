@@ -10,19 +10,17 @@ export interface MemberGroup {
 
 /**
  * groups server members into role/online/offline buckets, applying block
- * filtering, an optional search query (plain or `/regex/flags`), presence, and
- * per-group alphabetical sorting. Pure - safe to memoize on its inputs.
+ * filtering, presence, and per-group alphabetical sorting. Pure - safe to
+ * memoize on its inputs.
  */
 export const buildMemberGroups = ({
     members,
-    searchQuery,
     roles,
     presenceMap,
     me,
     blocks,
 }: {
     members?: ServerMember[];
-    searchQuery?: string;
     roles?: Role[];
     presenceMap: Record<
         string,
@@ -66,33 +64,6 @@ export const buildMemberGroups = ({
         ];
     });
 
-    let finalFiltered = processedMembers;
-
-    if (searchQuery) {
-        const query = searchQuery.trim();
-        if (query.startsWith('/') && query.length > 2) {
-            try {
-                const lastSlashIndex = query.lastIndexOf('/');
-                const pattern = query.slice(1, lastSlashIndex);
-                const flags = query.slice(lastSlashIndex + 1);
-                const regex = new RegExp(pattern, flags);
-
-                finalFiltered = finalFiltered.filter(
-                    (pm): boolean =>
-                        regex.test(pm.member.user.displayName || '') ||
-                        regex.test(pm.member.user.username || ''),
-                );
-            } catch {
-                finalFiltered = [];
-            }
-        } else {
-            const lowercaseQuery = query.toLowerCase();
-            finalFiltered = finalFiltered.filter((pm): boolean =>
-                pm.sortName.includes(lowercaseQuery),
-            );
-        }
-    }
-
     const groupsMap = new Map<string, MemberGroup>();
     const getGroup = (
         id: string,
@@ -115,7 +86,7 @@ export const buildMemberGroups = ({
     const offlineGroup = getGroup('offline', 'Offline', -9999);
     const onlineGroup = getGroup('online', 'Online', -1);
 
-    for (const pm of finalFiltered) {
+    for (const pm of processedMembers) {
         const { member, isOnline } = pm;
 
         if (!isOnline) {

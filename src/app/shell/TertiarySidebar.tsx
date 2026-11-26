@@ -1,7 +1,6 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useMemo, useRef } from 'react';
 
-import { AnimatePresence, m } from 'framer-motion';
-import { Search, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 import type { Role } from '@/api/servers/servers.types';
 import { useTertiarySidebarData } from '@/app/shell/hooks/useTertiarySidebarData';
@@ -11,14 +10,10 @@ import { useResizable } from '@/hooks/useResizable';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleMobileMemberList } from '@/store/slices/navSlice';
 import { Box } from '@/ui/primitives/Box';
-import { Input } from '@/ui/primitives/Input';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Resizer } from '@/ui/primitives/Resizer';
-import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
 
-const MEMBER_SEARCH_PLACEHOLDER_FULL = 'Search (supports regex /pattern/)...';
-const MEMBER_SEARCH_PLACEHOLDER_SHORT = 'Search members...';
 const EMPTY_MEMBER_SECTION_DATA = {
     isLoading: true,
     memberIconRoleMap: new Map<string, Role>(),
@@ -71,43 +66,6 @@ export const TertiarySidebar = ({
     const showMobileMemberList = useAppSelector(
         (state): boolean => state.nav.showMobileMemberList,
     );
-    const [isSearchOpen, setIsSearchOpen] = useState(false);
-    const [searchQuery, setSearchQuery] = useState('');
-    const searchInputRef = useRef<HTMLInputElement>(null);
-    const searchWrapperRef = useRef<HTMLDivElement>(null);
-    const searchPlaceholderMeasureRef = useRef<HTMLSpanElement>(null);
-    const [isSearchPlaceholderTooWide, setIsSearchPlaceholderTooWide] =
-        useState(false);
-
-    useEffect((): (() => void) | undefined => {
-        if (isSearchOpen) {
-            const timeoutId = setTimeout((): void => {
-                searchInputRef.current?.focus();
-            }, 100);
-            return (): void => {
-                clearTimeout(timeoutId);
-            };
-        }
-    }, [isSearchOpen]);
-
-    useEffect((): (() => void) | undefined => {
-        const wrapper = searchWrapperRef.current;
-        const measure = searchPlaceholderMeasureRef.current;
-        if (!wrapper || !measure) return;
-
-        const checkFit = (): void => {
-            setIsSearchPlaceholderTooWide(
-                measure.scrollWidth > wrapper.clientWidth - 16,
-            );
-        };
-
-        checkFit();
-
-        const observer = new ResizeObserver(checkFit);
-        observer.observe(wrapper);
-        return (): void => observer.disconnect();
-    }, [isSearchOpen]);
-
     const { width, isResizing, handleMouseDown } = useResizable({
         initialWidth: 240,
         minWidth: 200,
@@ -183,97 +141,31 @@ export const TertiarySidebar = ({
                 className="custom-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto"
                 ref={scrollContainerRef}
             >
-                {selectedServerId || showMobileMemberList ? (
-                    <div
-                        className={cn(
-                            'flex h-12 shrink-0 items-center justify-between px-3',
-                            selectedFriendId && 'md:hidden',
-                        )}
-                    >
-                        <Text
-                            className="text-(--member-list-header-text,var(--muted-foreground))"
-                            size="xs"
-                            tracking="wider"
-                            transform="uppercase"
-                            weight="bold"
+                {showMobileMemberList ? (
+                    <div className="flex h-12 shrink-0 items-center justify-end px-3 md:hidden">
+                        <Pressable
+                            aria-label="Close member list"
+                            className="p-1 text-muted-foreground transition-colors hover:text-foreground"
+                            onClick={(): void | {
+                                payload: undefined;
+                                type: 'nav/toggleMobileMemberList';
+                            } =>
+                                onMobileClose
+                                    ? onMobileClose()
+                                    : dispatch(toggleMobileMemberList())
+                            }
                         >
-                            Members
-                        </Text>
-                        <div className="flex items-center gap-1">
-                            {selectedServerId ? (
-                                <Pressable
-                                    aria-label="Toggle search"
-                                    className={cn(
-                                        'p-1 text-muted-foreground transition-colors hover:text-foreground',
-                                        isSearchOpen && 'text-primary',
-                                    )}
-                                    onClick={(): void => {
-                                        setIsSearchOpen(!isSearchOpen);
-                                        if (isSearchOpen) setSearchQuery('');
-                                    }}
-                                >
-                                    <Search className="h-4 w-4" />
-                                </Pressable>
-                            ) : null}
-                            {showMobileMemberList ? (
-                                <Pressable
-                                    aria-label="Close member list"
-                                    className="p-1 text-muted-foreground transition-colors hover:text-foreground md:hidden"
-                                    onClick={(): void | {
-                                        payload: undefined;
-                                        type: 'nav/toggleMobileMemberList';
-                                    } =>
-                                        onMobileClose
-                                            ? onMobileClose()
-                                            : dispatch(toggleMobileMemberList())
-                                    }
-                                >
-                                    <X className="h-4 w-4" />
-                                </Pressable>
-                            ) : null}
-                        </div>
+                            <X className="h-4 w-4" />
+                        </Pressable>
                     </div>
                 ) : null}
 
-                <AnimatePresence>
-                    {isSearchOpen && selectedServerId ? (
-                        <m.div
-                            animate={{ height: 'auto', opacity: 1 }}
-                            className="pride-glass shrink-0 overflow-hidden border-b border-border-subtle bg-bg-subtle/50"
-                            exit={{ height: 0, opacity: 0 }}
-                            initial={{ height: 0, opacity: 0 }}
-                        >
-                            <div className="p-3">
-                                <div
-                                    className="relative"
-                                    ref={searchWrapperRef}
-                                >
-                                    <Text
-                                        className="pointer-events-none invisible absolute text-xs whitespace-nowrap"
-                                        ref={searchPlaceholderMeasureRef}
-                                    >
-                                        {MEMBER_SEARCH_PLACEHOLDER_FULL}
-                                    </Text>
-                                    <Input
-                                        placeholder={
-                                            isSearchPlaceholderTooWide
-                                                ? MEMBER_SEARCH_PLACEHOLDER_SHORT
-                                                : MEMBER_SEARCH_PLACEHOLDER_FULL
-                                        }
-                                        ref={searchInputRef}
-                                        size="sm"
-                                        value={searchQuery}
-                                        onChange={(e): void => {
-                                            setSearchQuery(e.target.value);
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        </m.div>
-                    ) : null}
-                </AnimatePresence>
-
-                <Box className="flex min-w-0 flex-col gap-4 p-3">
+                <Box
+                    className={cn(
+                        'flex min-w-0 flex-col gap-4 p-3',
+                        selectedServerId && 'px-1 pt-4',
+                    )}
+                >
                     {/* DM Context */}
                     {selectedFriendId && friend && me ? (
                         <DMSidebarSection friend={friend} me={me} />
@@ -292,7 +184,6 @@ export const TertiarySidebar = ({
                             members={deferredMemberSectionData.members}
                             roles={deferredMemberSectionData.roles}
                             scrollRef={scrollContainerRef}
-                            searchQuery={searchQuery}
                             serverDetails={
                                 deferredMemberSectionData.serverDetails
                             }
