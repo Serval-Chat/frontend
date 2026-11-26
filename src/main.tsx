@@ -1,5 +1,6 @@
 import { StrictMode, Suspense } from 'react';
 
+import '@fontsource-variable/nunito-sans/ytlc.css';
 import { LazyMotion, domAnimation } from 'framer-motion';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';

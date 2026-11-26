@@ -191,8 +191,9 @@ export const ServerSidebarSection = ({
                         >
                             {item.type === 'header' ? (
                                 <div className="flex min-w-0 items-center justify-between px-3">
-                                    <div className="truncate text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                                        {item.name} - {item.count}
+                                    <div className="truncate text-sm font-medium text-muted-foreground">
+                                        {item.name}
+                                        {item.count > 1 && ` (${item.count})`}
                                     </div>
                                 </div>
                             ) : (
@@ -217,6 +218,7 @@ export const ServerSidebarSection = ({
                                     }
                                     joinedAt={item.member.joinedAt}
                                     key={String(item.member.userId)}
+                                    nameClassName="text-[0.975rem]"
                                     nickname={item.member.nickname}
                                     role={memberRoleMap.get(item.member.userId)}
                                     serverId={String(serverDetails?.id || '')}

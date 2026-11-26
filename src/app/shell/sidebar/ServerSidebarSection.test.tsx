@@ -224,9 +224,9 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Admin - 2/)).toBeDefined();
-        expect(screen.getByText(/Moderator - 1/)).toBeDefined();
-        expect(screen.getByText(/Offline - 1/)).toBeDefined();
+        expect(screen.getByText(/Admin \(2\)/)).toBeDefined();
+        expect(screen.getByText(/^Moderator$/)).toBeDefined();
+        expect(screen.getByText(/^Offline$/)).toBeDefined();
 
         expect(screen.getByTestId('user-item-u1')).toBeDefined();
         expect(screen.getByTestId('user-item-u3')).toBeDefined();
@@ -280,7 +280,7 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Admin - 1/)).toBeDefined();
+        expect(screen.getByText(/^Admin$/)).toBeDefined();
         expect(screen.queryByText(/Offline/)).toBeNull();
 
         // Update presence: u1 goes offline
@@ -302,7 +302,7 @@ describe('ServerSidebarSection', (): void => {
         );
 
         expect(screen.queryByText(/Admin/)).toBeNull();
-        expect(screen.getByText(/Offline - 1/)).toBeDefined();
+        expect(screen.getByText(/^Offline$/)).toBeDefined();
     });
 
     it('respects role separation permissions', (): void => {
@@ -324,7 +324,7 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Online - 1/)).toBeDefined();
+        expect(screen.getByText(/^Online$/)).toBeDefined();
         expect(screen.queryByText(/Member/)).toBeNull();
     });
 
@@ -356,8 +356,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Offline - 2/)).toBeDefined();
-        expect(screen.queryByText(/Online - 2/)).toBeNull();
+        expect(screen.getByText(/Offline \(2\)/)).toBeDefined();
+        expect(screen.queryByText(/Online \(2\)/)).toBeNull();
 
         applySelectorState({
             presenceMap: {
@@ -376,8 +376,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.queryByText(/Offline - 2/)).toBeNull();
-        expect(screen.getByText(/Online - 2/)).toBeDefined();
+        expect(screen.queryByText(/Offline \(2\)/)).toBeNull();
+        expect(screen.getByText(/Online \(2\)/)).toBeDefined();
     });
 
     it('moves stale online snapshots to Offline group when presence turns offline (regression)', (): void => {
@@ -403,8 +403,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Online - 1/)).toBeDefined();
-        expect(screen.queryByText(/Offline - 1/)).toBeNull();
+        expect(screen.getByText(/^Online$/)).toBeDefined();
+        expect(screen.queryByText(/^Offline$/)).toBeNull();
 
         applySelectorState({
             presenceMap: {
@@ -422,8 +422,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.queryByText(/Online - 1/)).toBeNull();
-        expect(screen.getByText(/Offline - 1/)).toBeDefined();
+        expect(screen.queryByText(/^Online$/)).toBeNull();
+        expect(screen.getByText(/^Offline$/)).toBeDefined();
     });
 
     it.each([
@@ -483,11 +483,11 @@ describe('ServerSidebarSection', (): void => {
             );
 
             if (expectedOnline) {
-                expect(screen.getByText(/Online - 1/)).toBeDefined();
-                expect(screen.queryByText(/Offline - 1/)).toBeNull();
+                expect(screen.getByText(/^Online$/)).toBeDefined();
+                expect(screen.queryByText(/^Offline$/)).toBeNull();
             } else {
-                expect(screen.getByText(/Offline - 1/)).toBeDefined();
-                expect(screen.queryByText(/Online - 1/)).toBeNull();
+                expect(screen.getByText(/^Offline$/)).toBeDefined();
+                expect(screen.queryByText(/^Online$/)).toBeNull();
             }
         },
     );
@@ -560,7 +560,7 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Offline - 1/)).toBeInTheDocument();
+        expect(screen.getByText(/^Offline$/)).toBeInTheDocument();
         expect(screen.getByTestId('user-item-u1')).toBeInTheDocument();
     });
 });

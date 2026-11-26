@@ -1,11 +1,11 @@
 import type { User, UsernameFont } from '@/api/users/users.types';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
+import { Text } from '@/ui/primitives/Text';
 
 import { DemoItem } from './DemoItem';
 import { DemoSection } from './DemoSection';
 import { SHOWOFF_SECTIONS } from './config';
-import { Text } from '@/ui/primitives/Text';
 
 const ALL_FONTS: UsernameFont[] = [
     'default',
@@ -21,10 +21,7 @@ const ALL_FONTS: UsernameFont[] = [
     'Workbench',
 ];
 
-const mockUsers: Record<
-    'normal' | 'glowing' | 'gradient' | 'fancy',
-    User
-> = {
+const mockUsers: Record<'normal' | 'glowing' | 'gradient' | 'fancy', User> = {
     normal: {
         id: '1',
         username: 'NormalUser',
@@ -78,7 +75,7 @@ export const UserIdentitiesDemo = () => (
                         status="online"
                         username="Small"
                     />
-                    <Text size="xs" variant="muted" >
+                    <Text size="xs" variant="muted">
                         sm (32px)
                     </Text>
                 </div>
@@ -89,7 +86,7 @@ export const UserIdentitiesDemo = () => (
                         status="offline"
                         username="Medium"
                     />
-                    <Text size="xs" variant="muted" >
+                    <Text size="xs" variant="muted">
                         md (40px)
                     </Text>
                 </div>
@@ -100,7 +97,7 @@ export const UserIdentitiesDemo = () => (
                         status="online"
                         username="Large"
                     />
-                    <Text size="xs" variant="muted" >
+                    <Text size="xs" variant="muted">
                         lg (48px)
                     </Text>
                 </div>
@@ -168,14 +165,16 @@ export const UserIdentitiesDemo = () => (
                                     id: `font-${font}`,
                                     username:
                                         font === 'default'
-                                            ? 'Default font (Inter)'
+                                            ? 'Default font (Nunito Sans)'
                                             : font,
                                     login: `font-${font}`,
                                     usernameFont: font,
                                 } as User
                             }
                         >
-                            {font === 'default' ? 'Default font (Inter)' : font}
+                            {font === 'default'
+                                ? 'Default font (Nunito Sans)'
+                                : font}
                         </StyledUserName>
                     </div>
                 ))}

@@ -273,11 +273,10 @@ export const ChannelListRow = React.memo(
                                     )}
                                 />
                                 <Text
-                                    className="truncate text-[12px] transition-colors group-hover:text-foreground/80"
+                                    className="truncate text-[12px] font-extrabold transition-colors group-hover:text-foreground/80"
                                     tracking="wider"
                                     transform="uppercase"
                                     variant="muted"
-                                    weight="bold"
                                 >
                                     {category.name}
                                 </Text>

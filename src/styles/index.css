@@ -36,7 +36,9 @@
     body {
         @apply bg-background text-foreground antialiased font-sans;
         line-height: 1.5;
-        font-weight: 400;
+        font-weight: var(--font-weight-normal);
+        /* Nunito Sans' default x-height reads small; 540 matches Noto Sans. */
+        font-variation-settings: 'YTLC' 540;
     }
 
     .limited-animations *,

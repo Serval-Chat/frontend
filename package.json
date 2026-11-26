@@ -26,6 +26,7 @@
     ]
   },
   "dependencies": {
+    "@fontsource-variable/nunito-sans": "^5.3.0",
     "@lexical/react": "^0.41.0",
     "@marsidev/react-turnstile": "^1.5.3",
     "@reduxjs/toolkit": "^2.11.2",

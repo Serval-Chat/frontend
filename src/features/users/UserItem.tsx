@@ -96,6 +96,7 @@ interface UserItemProps {
     isActive?: boolean;
     onClick?: (userId: string) => void;
     className?: string;
+    nameClassName?: string;
     noFetch?: boolean;
     role?: Role; // Highest role for display
     iconRole?: Role; // Highest role with icon
@@ -125,6 +126,7 @@ const UserItemInner = React.memo(
         isActive,
         onClick,
         className,
+        nameClassName,
         noFetch,
         role,
         iconRole,
@@ -644,6 +646,7 @@ const UserItemInner = React.memo(
                         <Box className="flex min-w-0 flex-1 flex-col overflow-hidden">
                             <Box className="flex min-w-0 items-center gap-1.5">
                                 <StyledUserName
+                                    className={nameClassName}
                                     disableColors={
                                         disableColors ||
                                         currentUser?.settings
@@ -909,6 +912,7 @@ const UserItemWithViewport = React.memo(
                         isActive={props.isActive}
                         isMobile={props.isMobile}
                         joinedAt={props.joinedAt}
+                        nameClassName={props.nameClassName}
                         nickname={props.nickname}
                         noFetch={props.noFetch}
                         role={props.role}
@@ -940,6 +944,7 @@ const UserItemWithViewport = React.memo(
                             isActive={props.isActive}
                             isMobile={props.isMobile}
                             joinedAt={props.joinedAt}
+                            nameClassName={props.nameClassName}
                             nickname={props.nickname}
                             noFetch={props.noFetch}
                             role={props.role}
@@ -971,6 +976,7 @@ const UserItemWithViewport = React.memo(
                 isActive={props.isActive}
                 isMobile={props.isMobile}
                 joinedAt={props.joinedAt}
+                nameClassName={props.nameClassName}
                 nickname={props.nickname}
                 noFetch={props.noFetch}
                 role={props.role}
