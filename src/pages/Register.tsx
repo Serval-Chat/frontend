@@ -1,8 +1,8 @@
-import { Turnstile } from '@marsidev/react-turnstile';
 import { AnimatePresence, m } from 'framer-motion';
 
 import { CenteredPage } from '@/app/layout/CenteredPage';
 import { FormContent } from '@/features/auth/FormContent';
+import { TurnstileWidget } from '@/features/auth/TurnstileWidget';
 import { useRegisterForm } from '@/features/auth/hooks/useRegisterForm';
 import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
@@ -179,12 +179,7 @@ export const Register = () => {
                         </AnimatePresence>
                     </InputWrapper>
                     <div className="flex justify-center">
-                        <Turnstile
-                            siteKey={
-                                import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
-                            }
-                            onSuccess={setTurnstileToken}
-                        />
+                        <TurnstileWidget onTokenChange={setTurnstileToken} />
                     </div>
                     <Button
                         className="flex h-12 w-full items-center justify-center gap-2 py-sm text-lg font-semibold"

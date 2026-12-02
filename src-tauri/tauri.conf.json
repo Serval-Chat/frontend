@@ -37,7 +37,6 @@
           "https://www.gravatar.com",
           "https://ser.chat",
           "https://catfla.re",
-          "https://rolling.catfla.re",
           "https://static.klipy.com",
           "http://127.0.0.1:3000",
           "http://localhost:3000"
@@ -48,9 +47,7 @@
           "https://ser.chat",
           "wss://ser.chat",
           "https://catfla.re",
-          "https://rolling.catfla.re",
           "wss://catfla.re",
-          "wss://rolling.catfla.re",
           "https://rtc.catfla.re",
           "wss://rtc.catfla.re",
           "http://127.0.0.1:3000",

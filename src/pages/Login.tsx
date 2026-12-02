@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import { Turnstile } from '@marsidev/react-turnstile';
 import { Link, Navigate } from 'react-router-dom';
 
 import { CenteredPage } from '@/app/layout/CenteredPage';
 import { BannedScreen } from '@/app/screens/BannedScreen';
 import { FormContent } from '@/features/auth/FormContent';
+import { TurnstileWidget } from '@/features/auth/TurnstileWidget';
 import { useLoginForm } from '@/features/auth/hooks/useLoginForm';
 import { useLoginWithPasskey } from '@/features/auth/hooks/useLoginWithPasskey';
 import { useLoginWithRecoveryKey } from '@/features/auth/hooks/useLoginWithRecoveryKey';
@@ -153,12 +153,8 @@ export const Login = () => {
                             </Pressable>
                         </div>
                         <div className="flex justify-center">
-                            <Turnstile
-                                siteKey={
-                                    import.meta.env.VITE_TURNSTILE_SITE_KEY ||
-                                    ''
-                                }
-                                onSuccess={setRecoveryTurnstileToken}
+                            <TurnstileWidget
+                                onTokenChange={setRecoveryTurnstileToken}
                             />
                         </div>
                         <Button
@@ -275,12 +271,8 @@ export const Login = () => {
                         ) : null}
                         {!requiresTwoFactor && (
                             <div className="flex justify-center">
-                                <Turnstile
-                                    siteKey={
-                                        import.meta.env
-                                            .VITE_TURNSTILE_SITE_KEY || ''
-                                    }
-                                    onSuccess={setTurnstileToken}
+                                <TurnstileWidget
+                                    onTokenChange={setTurnstileToken}
                                 />
                             </div>
                         )}
