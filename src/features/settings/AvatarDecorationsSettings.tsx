@@ -12,6 +12,7 @@ import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { Modal } from '@/ui/primitives/Modal';
+import { Panel } from '@/ui/primitives/Panel';
 import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
@@ -42,7 +43,7 @@ const DecorationCollection = ({
 }) => (
     <section className="space-y-4">
         <Heading level={4}>My Collection</Heading>
-        <div className="rounded-xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel>
             {isLoading ? (
                 <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">
                     Loading decorations...
@@ -130,7 +131,7 @@ const DecorationCollection = ({
                     })}
                 </div>
             )}
-        </div>
+        </Panel>
     </section>
 );
 
@@ -155,7 +156,7 @@ const DecorationUploadSection = ({
 }) => (
     <section className="space-y-4">
         <Heading level={4}>Upload New Decoration</Heading>
-        <div className="space-y-5 rounded-xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel className="space-y-5">
             <div className="space-y-1.5">
                 <Label htmlFor="decoration-name">Decoration Name</Label>
                 <Input
@@ -232,7 +233,7 @@ const DecorationUploadSection = ({
                     {isUploading ? 'Uploading...' : 'Upload & Apply'}
                 </Button>
             </div>
-        </div>
+        </Panel>
     </section>
 );
 
@@ -445,8 +446,8 @@ export const AvatarDecorationsSettings = () => {
             {/* Active decoration */}
             <section className="space-y-4">
                 <Heading level={4}>Active Decoration</Heading>
-                <div
-                    className="flex items-center gap-6 rounded-xl border border-border-subtle bg-bg-subtle p-6"
+                <Panel
+                    className="flex items-center gap-6"
                     onMouseEnter={() => {
                         setIsHovered(true);
                     }}
@@ -525,7 +526,7 @@ export const AvatarDecorationsSettings = () => {
                             </Text>
                         )}
                     </div>
-                </div>
+                </Panel>
             </section>
 
             <DecorationCollection

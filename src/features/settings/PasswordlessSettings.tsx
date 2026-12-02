@@ -1,13 +1,16 @@
 import { useState } from 'react';
 
+import { LockKeyholeOpen } from 'lucide-react';
+
 import type { User } from '@/api/users/users.types';
 import { usePasswordless } from '@/features/settings/hooks/usePasswordless';
 import { Button } from '@/ui/primitives/Button';
 import { Modal } from '@/ui/primitives/Modal';
 import { PasswordInput } from '@/ui/primitives/PasswordInput';
-import { Pill } from '@/ui/primitives/Pill';
 import { Text } from '@/ui/primitives/Text';
 import { canUsePasskeys } from '@/utils/webauthn';
+
+import { SettingsRow } from './SettingsRow';
 
 interface PasswordlessSettingsProps {
     user: User | undefined;
@@ -40,51 +43,46 @@ export const PasswordlessSettings = ({
     };
 
     return (
-        <div className="space-y-4 rounded-lg border border-border-subtle bg-bg-subtle p-6">
-            <div className="flex items-center justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                    <div className="flex items-center gap-2">
-                        <Text weight="bold">Passwordless Sign-In</Text>
-                        <Pill
-                            skeleton={skeleton}
-                            variant={
-                                user?.passwordless ? 'success' : 'neutral'
-                            }
+        <>
+            <SettingsRow
+                action={
+                    user?.passwordless ? (
+                        <Button
+                            loading={isRegenerating}
+                            size="sm"
+                            variant="normal"
+                            onClick={(): void => {
+                                void regenerateRecoveryKeys();
+                            }}
                         >
-                            {user?.passwordless ? 'Enabled' : 'Not enabled'}
-                        </Pill>
-                    </div>
-                    <Text size="xs" skeleton={skeleton} variant="muted">
-                        {user?.passwordless
-                            ? 'Your password is removed. Sign in with a passkey, or a recovery key if you lose access to one.'
-                            : 'Remove your password entirely and sign in only with a passkey, backed by one-time recovery keys.'}
-                    </Text>
-                </div>
-                {user?.passwordless ? (
-                    <Button
-                        loading={isRegenerating}
-                        size="sm"
-                        variant="normal"
-                        onClick={(): void => {
-                            void regenerateRecoveryKeys();
-                        }}
-                    >
-                        Regenerate Recovery Keys
-                    </Button>
-                ) : (
-                    <Button
-                        size="sm"
-                        skeleton={skeleton}
-                        variant="normal"
-                        onClick={(): void => {
-                            setIsConfirmModalOpen(true);
-                        }}
-                    >
-                        Go Passwordless
-                    </Button>
-                )}
-            </div>
-
+                            Regenerate Recovery Keys
+                        </Button>
+                    ) : (
+                        <Button
+                            size="sm"
+                            skeleton={skeleton}
+                            variant="normal"
+                            onClick={(): void => {
+                                setIsConfirmModalOpen(true);
+                            }}
+                        >
+                            Go Passwordless
+                        </Button>
+                    )
+                }
+                description={
+                    user?.passwordless
+                        ? 'Your password is removed. Sign in with a passkey, or a recovery key if you lose access to one.'
+                        : 'Remove your password and sign in only with a passkey, backed by one-time recovery keys.'
+                }
+                icon={LockKeyholeOpen}
+                skeleton={skeleton}
+                status={{
+                    active: Boolean(user?.passwordless),
+                    label: user?.passwordless ? 'Enabled' : 'Not enabled',
+                }}
+                title="Passwordless Sign-In"
+            />
             <Modal
                 isOpen={isConfirmModalOpen}
                 title="Go Passwordless"
@@ -141,6 +139,6 @@ export const PasswordlessSettings = ({
                     </div>
                 </div>
             </Modal>
-        </div>
+        </>
     );
 };

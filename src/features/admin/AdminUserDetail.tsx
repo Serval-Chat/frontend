@@ -8,6 +8,7 @@ import { useAdminUserDetail } from '@/features/admin/hooks/useAdminUsers';
 import { UserProfileCard } from '@/features/users/profile/UserProfileCard';
 import { Button } from '@/ui/primitives/Button';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
+import { Panel } from '@/ui/primitives/Panel';
 import { Text } from '@/ui/primitives/Text';
 import { APP_LOCALE } from '@/utils/locale';
 
@@ -154,12 +155,12 @@ export const AdminUserDetail = ({
 
                         <AdminWarningHistory warnings={warnings} />
 
-                        <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+                        <Panel>
                             <AdminNotesSection
                                 targetId={userId}
                                 targetType="User"
                             />
-                        </div>
+                        </Panel>
                     </div>
                 </div>
             </div>

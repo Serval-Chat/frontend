@@ -31,6 +31,7 @@ import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
+import { Panel } from '@/ui/primitives/Panel';
 import { Stack } from '@/ui/primitives/Stack';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
@@ -472,12 +473,12 @@ export const AdminServerDetail = ({
                     />
 
                     {/* Admin Notes */}
-                    <Box className="rounded-xl border border-border-subtle bg-bg-subtle p-6">
+                    <Panel>
                         <AdminNotesSection
                             targetId={serverId}
                             targetType="Server"
                         />
-                    </Box>
+                    </Panel>
                 </div>
             </div>
         </Stack>

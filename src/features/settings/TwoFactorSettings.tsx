@@ -1,15 +1,18 @@
 import { useState } from 'react';
 
+import { ShieldCheck } from 'lucide-react';
+
 import type { User } from '@/api/users/users.types';
 import { useTwoFactor } from '@/features/settings/hooks/useTwoFactor';
 import { Button } from '@/ui/primitives/Button';
 import { Input } from '@/ui/primitives/Input';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Modal } from '@/ui/primitives/Modal';
-import { Pill } from '@/ui/primitives/Pill';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
+
+import { SettingsRow } from './SettingsRow';
 
 interface TwoFactorSettingsProps {
     user: User | undefined;
@@ -67,27 +70,9 @@ export const TwoFactorSettings = ({
 
     return (
         <>
-            <div className="space-y-4 rounded-lg border border-border-subtle bg-bg-subtle p-6">
-                <div className="flex items-center justify-between gap-4">
-                    <div className="flex flex-col gap-1">
-                        <div className="flex items-center gap-2">
-                            <Text weight="bold">Two-Factor Authentication</Text>
-                            <Pill
-                                skeleton={skeleton}
-                                variant={
-                                    user?.totpEnabled ? 'success' : 'caution'
-                                }
-                            >
-                                {user?.totpEnabled ? 'Enabled' : 'Not enabled'}
-                            </Pill>
-                        </div>
-                        <Text size="xs" skeleton={skeleton} variant="muted">
-                            {user?.totpEnabled
-                                ? '2FA is currently enabled.'
-                                : 'Add an extra security layer to your account.'}
-                        </Text>
-                    </div>
-                    {user?.totpEnabled ? null : (
+            <SettingsRow
+                action={
+                    user?.totpEnabled ? null : (
                         <Button
                             size="sm"
                             skeleton={skeleton}
@@ -96,11 +81,23 @@ export const TwoFactorSettings = ({
                         >
                             Set Up 2FA
                         </Button>
-                    )}
-                </div>
-
+                    )
+                }
+                description={
+                    user?.totpEnabled
+                        ? 'Codes from your authenticator app are required at sign-in.'
+                        : 'Require a code from an authenticator app at sign-in.'
+                }
+                icon={ShieldCheck}
+                skeleton={skeleton}
+                status={{
+                    active: Boolean(user?.totpEnabled),
+                    label: user?.totpEnabled ? 'Enabled' : 'Not set up',
+                }}
+                title="Two-Factor Authentication"
+            >
                 {user?.totpEnabled ? (
-                    <div className="space-y-3 border-t border-border-subtle pt-4">
+                    <div className="space-y-3">
                         <Text size="xs" variant="muted">
                             Enter an authenticator code to regenerate backup
                             codes.
@@ -174,7 +171,7 @@ export const TwoFactorSettings = ({
                         </div>
                     </div>
                 ) : null}
-            </div>
+            </SettingsRow>
 
             <Modal
                 isOpen={isSetupModalOpen}

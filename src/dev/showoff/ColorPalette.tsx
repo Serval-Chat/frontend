@@ -1,5 +1,6 @@
 import { SHOWOFF_SECTIONS } from '@/dev/showoff/config';
 import { Heading } from '@/ui/primitives/Heading';
+import { Panel } from '@/ui/primitives/Panel';
 import { Text } from '@/ui/primitives/Text';
 
 interface ColorSwatchProps {
@@ -87,7 +88,7 @@ export const ColorPalette = () => (
             />
         </div>
 
-        <div className="mt-8 rounded-xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel className="mt-8">
             <Text as="p" className="leading-relaxed" variant="muted">
                 This pallete is very{' '}
                 <Text fontStyle="italic" variant="primary" weight="bold">
@@ -95,6 +96,6 @@ export const ColorPalette = () => (
                 </Text>
                 . Serval serval serval serval serval serval.
             </Text>
-        </div>
+        </Panel>
     </section>
 );

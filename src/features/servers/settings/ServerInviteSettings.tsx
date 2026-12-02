@@ -19,6 +19,7 @@ import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
+import { Panel } from '@/ui/primitives/Panel';
 import { Select } from '@/ui/primitives/Select';
 import {
     Table,
@@ -91,7 +92,7 @@ const VanityLinkSection = ({ serverId }: { serverId: string }) => {
     }
 
     return (
-        <div className="space-y-4 rounded-lg border border-border-subtle bg-bg-subtle p-6">
+        <Panel className="space-y-4">
             <div>
                 <Heading level={3}>Vanity Link</Heading>
                 <Text size="xs" variant="muted">
@@ -152,7 +153,7 @@ const VanityLinkSection = ({ serverId }: { serverId: string }) => {
                     </Button>
                 </div>
             ) : null}
-        </div>
+        </Panel>
     );
 };
 
@@ -223,7 +224,7 @@ export const ServerInviteSettings = ({
             </div>
 
             {/* Create Invite Form */}
-            <div className="space-y-6 rounded-lg border border-border-subtle bg-bg-subtle p-6">
+            <Panel className="space-y-6">
                 <Heading level={3}>Create New Invite</Heading>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -277,7 +278,7 @@ export const ServerInviteSettings = ({
                         Generate Invite
                     </Button>
                 </div>
-            </div>
+            </Panel>
 
             <VanityLinkSection serverId={serverId} />
 

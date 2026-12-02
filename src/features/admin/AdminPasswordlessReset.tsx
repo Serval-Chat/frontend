@@ -6,6 +6,7 @@ import { useAdminResetPasswordless } from '@/features/admin/hooks/useAdminPasswo
 import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { Modal } from '@/ui/primitives/Modal';
+import { Panel } from '@/ui/primitives/Panel';
 import { Text } from '@/ui/primitives/Text';
 
 interface AdminPasswordlessResetProps {
@@ -40,7 +41,7 @@ export const AdminPasswordlessReset = ({
     };
 
     return (
-        <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel>
             <Heading className="mb-4" level={3} variant="admin-sub">
                 Passwordless Recovery
             </Heading>
@@ -89,6 +90,6 @@ export const AdminPasswordlessReset = ({
                     </div>
                 </div>
             </Modal>
-        </div>
+        </Panel>
     );
 };

@@ -3,13 +3,14 @@ import { ReportIdCopy } from '@/features/moderation/ReportIdCopy';
 import { useMyReports } from '@/features/moderation/hooks/useReports';
 import { Heading } from '@/ui/primitives/Heading';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
+import { Pill, type PillVariant } from '@/ui/primitives/Pill';
 import { Text } from '@/ui/primitives/Text';
 
-const STATUS_STYLES: Record<ReportStatus, string> = {
-    open: 'border-primary/20 bg-primary-muted text-primary-muted-text',
-    reviewing: 'border-border-subtle bg-bg-secondary text-muted-foreground',
-    resolved: 'border-success/20 bg-success-muted text-success-muted-text',
-    dismissed: 'border-danger/20 bg-danger-muted text-danger-muted-text',
+const STATUS_VARIANTS: Record<ReportStatus, PillVariant> = {
+    open: 'primary',
+    reviewing: 'neutral',
+    resolved: 'success',
+    dismissed: 'danger',
 };
 
 export const ReportsSettings = () => {
@@ -52,11 +53,9 @@ export const ReportsSettings = () => {
                                     .filter(Boolean)
                                     .join(' · ')}
                             </Text>
-                            <Text
-                                className={`rounded-full border px-2 py-1 text-xs capitalize ${STATUS_STYLES[report.status]}`}
-                            >
+                            <Pill variant={STATUS_VARIANTS[report.status]}>
                                 {report.status}
-                            </Text>
+                            </Pill>
                         </div>
                         <Text as="p" className="mt-2" size="xs" variant="muted">
                             Submitted{' '}

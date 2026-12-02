@@ -12,6 +12,7 @@ import { UserBadge } from '@/features/users/UserBadge';
 import { Button } from '@/ui/primitives/Button';
 import { DropdownWithSearch } from '@/ui/primitives/DropdownWithSearch';
 import { Heading } from '@/ui/primitives/Heading';
+import { Panel } from '@/ui/primitives/Panel';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
@@ -89,7 +90,7 @@ export const AdminBadgesManagement = ({
     };
 
     return (
-        <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel>
             <div className="mb-4 flex items-center justify-between">
                 <Heading level={3} variant="admin-sub">
                     Badges Management
@@ -175,6 +176,6 @@ export const AdminBadgesManagement = ({
                     </Text>
                 )}
             </div>
-        </div>
+        </Panel>
     );
 };

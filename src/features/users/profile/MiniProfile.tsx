@@ -30,13 +30,13 @@ const StatusEmoji = ({
         return (
             <ParsedEmoji
                 nonInteractive
-                className="mr-1 h-4 w-4"
+                className="h-3.5 w-3.5"
                 emojiId={statusEmoji}
             />
         );
     }
 
-    return <ParsedUnicodeEmoji className="mr-1" content={statusEmoji} />;
+    return <ParsedUnicodeEmoji className="h-3.5 w-3.5" content={statusEmoji} />;
 };
 
 export const MiniProfile = () => {
@@ -65,7 +65,7 @@ export const MiniProfile = () => {
     return (
         <Box className="pride-glass flex min-h-[60px] shrink-0 items-center justify-between border-t border-border-subtle bg-[var(--tertiary-bg)] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:h-[60px] md:py-2">
             <Box className="mr-2 flex min-w-0 flex-1 items-center">
-                <Box ref={avatarRef}>
+                <Box className="flex shrink-0" ref={avatarRef}>
                     <UserProfilePicture
                         className="mr-2 shrink-0"
                         decorationId={user.decorationId}
@@ -91,13 +91,13 @@ export const MiniProfile = () => {
                         {user.displayName ?? user.username}
                     </StyledUserName>
                     <Box
-                        className="flex cursor-pointer items-center truncate text-xs leading-tight text-muted-foreground opacity-70 transition-opacity hover:opacity-100"
+                        className="flex min-w-0 cursor-pointer items-center gap-1 text-xs leading-tight text-muted-foreground opacity-70 transition-opacity hover:opacity-100"
                         onClick={handleStatusClick}
                     >
                         {statusEmoji !== '' || statusText !== '' ? (
                             <>
                                 <StatusEmoji statusEmoji={statusEmoji} />
-                                <CustomStatusText className="truncate">
+                                <CustomStatusText className="min-w-0 truncate">
                                     {statusText}
                                 </CustomStatusText>
                             </>

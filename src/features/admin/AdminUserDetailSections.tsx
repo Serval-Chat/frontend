@@ -15,6 +15,7 @@ import { ServerIcon } from '@/features/servers/ServerIcon';
 import type { AdminExtendedUser, AdminUserServer } from '@/types/admin';
 import { CalloutBox } from '@/ui/primitives/CalloutBox';
 import { Heading } from '@/ui/primitives/Heading';
+import { Panel } from '@/ui/primitives/Panel';
 import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
 import { formatMinutesDuration } from '@/utils/duration';
@@ -31,7 +32,7 @@ export const AdminAccountStatus = ({
     isCurrentlyMuted: boolean;
     muteUntilLabel: string;
 }): React.ReactNode => (
-    <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+    <Panel>
         <Heading className="mb-4" level={3} variant="admin-sub">
             Account Status
         </Heading>
@@ -129,7 +130,7 @@ export const AdminAccountStatus = ({
                 ) : null}
             </CalloutBox>
         ) : null}
-    </div>
+    </Panel>
 );
 
 export const AdminAccountInformation = ({
@@ -137,7 +138,7 @@ export const AdminAccountInformation = ({
 }: {
     adminData: AdminExtendedUser;
 }): React.ReactNode => (
-    <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+    <Panel>
         <Heading className="mb-4" level={3} variant="admin-sub">
             Account Information
         </Heading>
@@ -204,7 +205,7 @@ export const AdminAccountInformation = ({
                 </Text>
             </div>
         </div>
-    </div>
+    </Panel>
 );
 
 export const AdminWarningHistory = ({
@@ -212,7 +213,7 @@ export const AdminWarningHistory = ({
 }: {
     warnings: Warning[] | undefined;
 }): React.ReactNode => (
-    <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+    <Panel>
         <div className="mb-4 flex items-center gap-2">
             <AlertTriangle className="text-caution" size={16} />
             <Heading level={3} variant="admin-sub">
@@ -313,7 +314,7 @@ export const AdminWarningHistory = ({
                 ))
             )}
         </div>
-    </div>
+    </Panel>
 );
 
 export const AdminServerMemberships = ({
@@ -321,7 +322,7 @@ export const AdminServerMemberships = ({
 }: {
     servers: AdminUserServer[];
 }): React.ReactNode => (
-    <div className="mt-6 rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+    <Panel className="mt-6">
         <div className="mb-4 flex items-center gap-2">
             <ServerIconLucide className="text-primary" size={16} />
             <Heading level={3} variant="admin-sub">
@@ -367,5 +368,5 @@ export const AdminServerMemberships = ({
                 </div>
             ))}
         </div>
-    </div>
+    </Panel>
 );

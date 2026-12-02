@@ -20,6 +20,7 @@ import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { InputWrapper } from '@/ui/primitives/InputWrapper';
+import { Panel } from '@/ui/primitives/Panel';
 import { Text } from '@/ui/primitives/Text';
 import { TextArea } from '@/ui/primitives/TextArea';
 import { useToast } from '@/ui/primitives/Toast';
@@ -417,7 +418,7 @@ export const AdminModerationControls = ({
     );
 
     return (
-        <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-6">
+        <Panel>
             <Heading className="mb-4" level={3} variant="admin-sub">
                 Moderation Controls
             </Heading>
@@ -460,6 +461,6 @@ export const AdminModerationControls = ({
                     }}
                 />
             </div>
-        </div>
+        </Panel>
     );
 };
