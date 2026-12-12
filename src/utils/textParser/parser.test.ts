@@ -1,9 +1,21 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ParserPresets, parseText, parseTextWithSourceMap } from './parser';
 import { type ASTNode, type AdmonitionNode, ParserFeature } from './types';
 
 describe('TextParser', (): void => {
+    beforeEach((): void => {
+        vi.stubEnv('VITE_API_BASE_URL', 'https://ser.chat/');
+        vi.stubEnv(
+            'VITE_ALTERNATIVE_URLS',
+            '["catfla.re","rolling.catfla.re","localhost:5173","localhost:8001"]',
+        );
+    });
+
+    afterEach((): void => {
+        vi.unstubAllEnvs();
+    });
+
     it('should parse bold text', (): void => {
         const text = 'Hello **bold** world';
         const nodes = parseText(text, ParserPresets.MESSAGE);
@@ -293,6 +305,32 @@ describe('TextParser', (): void => {
                 serverId: 'serverId123',
                 channelId: 'channelId456',
                 url: 'https://catfla.re/chat/@server/serverId123/channel/channelId456',
+            },
+        ]);
+    });
+
+    it('should parse invite links on the API host when the page is served elsewhere (Tauri)', (): void => {
+        const text = 'https://ser.chat/invite/serchat-dev';
+        const nodes = parseText(text, ParserPresets.MESSAGE);
+        expect(nodes).toEqual([
+            {
+                type: 'invite',
+                code: 'serchat-dev',
+                url: 'https://ser.chat/invite/serchat-dev',
+            },
+        ]);
+    });
+
+    it('should parse channel links on the API host when the page is served elsewhere (Tauri)', (): void => {
+        const text =
+            'https://ser.chat/chat/@server/serverId123/channel/channelId456';
+        const nodes = parseText(text, ParserPresets.MESSAGE);
+        expect(nodes).toEqual([
+            {
+                type: 'channel_link',
+                serverId: 'serverId123',
+                channelId: 'channelId456',
+                url: 'https://ser.chat/chat/@server/serverId123/channel/channelId456',
             },
         ]);
     });

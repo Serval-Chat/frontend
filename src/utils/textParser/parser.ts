@@ -1,6 +1,7 @@
 import { FLAGS } from '@/flags';
 import { censorText } from '@/utils/censorship';
 import { emojiRegex } from '@/utils/emoji';
+import { serchatOriginPattern } from '@/utils/serchatHosts';
 
 import {
     type ASTNode,
@@ -44,37 +45,7 @@ const getBaseUrlPattern = (): string => {
     if (cachedBaseUrlPattern && import.meta.env.NODE_ENV !== 'test')
         return cachedBaseUrlPattern;
 
-    const alternativeUrlsStr = import.meta.env.VITE_ALTERNATIVE_URLS || '[]';
-    let alternativeUrls: string[] = [];
-    try {
-        alternativeUrls = JSON.parse(alternativeUrlsStr);
-    } catch (error) {
-        console.warn('Failed to parse VITE_ALTERNATIVE_URLS:', error);
-    }
-
-    const defaultDomains = [
-        String.raw`https?://(?:rolling\.)?catfla\.re`,
-        'https?://localhost:(?:5173|8001)',
-    ];
-
-    if (globalThis.window !== undefined && globalThis.location.hostname) {
-        const escapedHostname = globalThis.location.hostname.replaceAll(
-            /[.*+?^${}()|[\]\\]/g,
-            String.raw`\$&`,
-        );
-        const pattern = `https?://${escapedHostname}(?::\\d+)?`;
-        if (!defaultDomains.includes(pattern)) {
-            defaultDomains.push(pattern);
-        }
-    }
-
-    const escapedAlts = alternativeUrls.map((url): string =>
-        url
-            .replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
-            .replace(/\/$/, ''),
-    );
-
-    cachedBaseUrlPattern = `(?:${[...defaultDomains, ...escapedAlts].join('|')})`;
+    cachedBaseUrlPattern = serchatOriginPattern();
     return cachedBaseUrlPattern;
 };
 

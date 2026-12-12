@@ -6,6 +6,7 @@ import type { Channel } from '@/api/servers/servers.types';
 import { useMe } from '@/api/users/users.queries';
 import { useAppDispatch } from '@/store/hooks';
 import { addVoiceParticipant, joinVoiceRoom } from '@/store/slices/voiceSlice';
+import { isSerchatUrl } from '@/utils/serchatHosts';
 
 interface UseChannelClickArgs {
     activeItemId: string | null;
@@ -60,10 +61,7 @@ export const useChannelClick = ({
                 const url = channel.link || '#';
                 try {
                     const parsed = new URL(url);
-                    if (
-                        parsed.hostname === 'catfla.re' ||
-                        parsed.hostname.endsWith('.catfla.re')
-                    ) {
+                    if (isSerchatUrl(parsed)) {
                         if (parsed.pathname.startsWith('/chat/@setting')) {
                             void navigate(parsed.pathname);
                             return;

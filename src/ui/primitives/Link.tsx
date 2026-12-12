@@ -6,6 +6,7 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { ConfirmLinkModal } from '@/ui/primitives/ConfirmLinkModal';
 import { colors } from '@/ui/theme';
 import { cn } from '@/utils/cn';
+import { isSerchatUrl } from '@/utils/serchatHosts';
 
 export type LinkSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
 
@@ -89,18 +90,7 @@ export const Link = ({
 
             try {
                 const parsed = new URL(targetUrl);
-                const currentHostname =
-                    globalThis.window === undefined
-                        ? ''
-                        : globalThis.location.hostname;
-
-                if (
-                    (currentHostname && parsed.hostname === currentHostname) ||
-                    (currentHostname &&
-                        parsed.hostname.endsWith(`.${currentHostname}`)) ||
-                    parsed.hostname === 'catfla.re' ||
-                    parsed.hostname.endsWith('.catfla.re')
-                ) {
+                if (isSerchatUrl(parsed)) {
                     if (parsed.pathname.startsWith('/chat/@setting')) {
                         isInternalSetting = true;
                         internalPath = parsed.pathname;
