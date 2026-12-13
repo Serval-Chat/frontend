@@ -56,7 +56,7 @@ export const ReplyBanner = ({
             </StyledUserName>
             {replyingUser.isBot ? (
                 <BotTag
-                    className="h-3.5 px-1 text-[8px]"
+                    className="h-4 px-1 text-2xs"
                     verified={replyingUser.botVerified}
                 />
             ) : null}

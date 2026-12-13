@@ -224,13 +224,13 @@ export const ReplyPreview = React.memo(
                     </StyledUserName>
                     {user.isBot ? (
                         <BotTag
-                            className="h-3.5 shrink-0 px-1 text-[8px]"
+                            className="h-4 shrink-0 px-1 text-2xs"
                             verified={user.botVerified}
                         />
                     ) : null}
                     {isWebhook ? (
                         <BotTag
-                            className="h-3.5 shrink-0 px-1 text-[8px]"
+                            className="h-4 shrink-0 px-1 text-2xs"
                             label="WEBHOOK"
                         />
                     ) : null}

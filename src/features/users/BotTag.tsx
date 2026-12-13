@@ -21,7 +21,7 @@ export const BotTag = React.memo(
         return (
             <Text
                 className={cn(
-                    'ml-1 inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[10px] leading-none font-bold uppercase select-none',
+                    'ml-1 inline-flex items-center gap-0.5 rounded px-1 py-0.5 text-[11px] leading-none font-bold uppercase select-none',
                     className,
                 )}
                 style={{
@@ -34,7 +34,11 @@ export const BotTag = React.memo(
                 }}
             >
                 {verified && !isWebhook ? (
-                    <Check aria-label="Verified bot" size={9} strokeWidth={3} />
+                    <Check
+                        aria-label="Verified bot"
+                        size={10}
+                        strokeWidth={3}
+                    />
                 ) : null}
                 {label}
             </Text>
