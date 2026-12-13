@@ -9,4 +9,17 @@ describe('ParsedUnicodeEmoji', (): void => {
 
         expect(screen.getByRole('img', { name: 'pray' })).toBeInTheDocument();
     });
+
+    it('stays out of the accessibility tree and has no hover title when decorative', (): void => {
+        const { container } = render(
+            <ParsedUnicodeEmoji decorative content="🙏" />,
+        );
+
+        expect(screen.queryByRole('img')).not.toBeInTheDocument();
+        expect(screen.queryByTitle('pray')).not.toBeInTheDocument();
+        expect(container.firstElementChild).toHaveAttribute(
+            'aria-hidden',
+            'true',
+        );
+    });
 });

@@ -8,6 +8,7 @@ interface ParsedUnicodeEmojiProps {
     className?: string;
     isLarge?: boolean;
     style?: React.CSSProperties;
+    decorative?: boolean;
 }
 
 export const ParsedUnicodeEmoji = ({
@@ -15,6 +16,7 @@ export const ParsedUnicodeEmoji = ({
     className,
     isLarge,
     style,
+    decorative,
 }: ParsedUnicodeEmojiProps) => {
     const sheetLoaded = useEmojiSheetLoaded();
     const emojiData = emojiMap.get(content);
@@ -29,16 +31,17 @@ export const ParsedUnicodeEmoji = ({
 
     return (
         <span
-            aria-label={emojiData.short_name}
+            aria-hidden={decorative || undefined}
+            aria-label={decorative ? undefined : emojiData.short_name}
             className={cn(
                 'inline-block shrink-0 overflow-hidden align-text-bottom',
                 isLarge ? 'h-16 w-16' : 'h-[1.5em] w-[1.5em]',
                 !sheetLoaded && 'animate-pulse rounded-full bg-bg-subtle',
                 className,
             )}
-            role="img"
+            role={decorative ? undefined : 'img'}
             style={style}
-            title={emojiData.short_name}
+            title={decorative ? undefined : emojiData.short_name}
         >
             <span style={sheetLoaded ? getSpriteStyle(emojiData) : undefined} />
         </span>

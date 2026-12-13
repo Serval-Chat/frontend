@@ -7,8 +7,8 @@ import {
 } from '@tanstack/react-query';
 
 import { useToast } from '@/ui/primitives/Toast';
-import { extractApiError } from '@/utils/extractApiError';
 import { hasAuthToken } from '@/utils/authToken';
+import { extractApiError } from '@/utils/extractApiError';
 
 import { usersApi } from './users.api';
 import type {
@@ -67,6 +67,38 @@ export const useUpdatePronouns = (): UseMutationResult<
                 old ? { ...old, pronouns: data.pronouns } : old,
             );
             void queryClient.invalidateQueries({ queryKey: ['me'] });
+        },
+    });
+};
+
+export const useUpdateTimezone = (): UseMutationResult<
+    { timezone: string | null },
+    Error,
+    string | null
+> => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: usersApi.updateTimezone,
+        onSuccess: (data): void => {
+            queryClient.setQueryData<User>(['me'], (old) =>
+                old ? { ...old, timezone: data.timezone } : old,
+            );
+        },
+    });
+};
+
+export const useUpdateLocation = (): UseMutationResult<
+    { country: string | null; city: string | null },
+    Error,
+    { country: string | null; city: string | null }
+> => {
+    const queryClient = useQueryClient();
+    return useMutation({
+        mutationFn: usersApi.updateLocation,
+        onSuccess: (data): void => {
+            queryClient.setQueryData<User>(['me'], (old) =>
+                old ? { ...old, country: data.country, city: data.city } : old,
+            );
         },
     });
 };

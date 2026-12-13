@@ -12,6 +12,7 @@ interface UseSmartPositionOptions {
     triggerRef?: React.RefObject<HTMLElement | null>;
     padding?: number;
     offset?: number;
+    placement?: 'right' | 'bottom';
 }
 
 export const useSmartPosition = ({
@@ -21,8 +22,12 @@ export const useSmartPosition = ({
     triggerRef,
     padding = 16,
     offset = 10,
+    placement = 'right',
 }: UseSmartPositionOptions): Position => {
     const [coords, setCoords] = useState<Position>(position || { x: 0, y: 0 });
+    // Chosen once per open: a list that shrinks while filtering would
+    // otherwise fit below again and jump across the trigger.
+    const openAboveRef = useRef<boolean | null>(null);
 
     const updatePosition = (): void => {
         if (!isOpen || !elementRef.current) return;
@@ -37,6 +42,15 @@ export const useSmartPosition = ({
         if (position) {
             x = position.x;
             y = position.y;
+        } else if (triggerRef?.current && placement === 'bottom') {
+            const triggerRect = triggerRef.current.getBoundingClientRect();
+            x = triggerRect.left;
+            y = triggerRect.bottom + offset;
+
+            const aboveY = triggerRect.top - elementHeight - offset;
+            openAboveRef.current ??=
+                y + elementHeight > innerHeight - padding && aboveY >= padding;
+            if (openAboveRef.current) y = aboveY;
         } else if (triggerRef?.current) {
             const triggerRect = triggerRef.current.getBoundingClientRect();
             x = triggerRect.right + offset;
@@ -76,6 +90,10 @@ export const useSmartPosition = ({
     useLayoutEffect(() => {
         updatePositionRef.current = updatePosition;
     });
+
+    useLayoutEffect(() => {
+        if (!isOpen) openAboveRef.current = null;
+    }, [isOpen]);
 
     useLayoutEffect((): (() => void) | undefined => {
         if (isOpen) {

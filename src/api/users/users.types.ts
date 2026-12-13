@@ -173,6 +173,9 @@ export interface User {
     anonymizedUsername?: string;
     bio?: string;
     pronouns?: string;
+    timezone?: string | null;
+    country?: string | null;
+    city?: string | null;
     badges?: Badge[];
     decorationId?: string;
 

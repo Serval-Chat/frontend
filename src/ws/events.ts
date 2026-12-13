@@ -699,6 +699,9 @@ export interface IUserUpdatedEvent {
     profilePicture?: string | null;
     bio?: string | null;
     pronouns?: string | null;
+    timezone?: string | null;
+    country?: string | null;
+    city?: string | null;
     badges?: string[];
     decorationId?: string | null;
     oldUsername?: string;

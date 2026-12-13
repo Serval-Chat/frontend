@@ -1,9 +1,23 @@
-import { useMe, useUpdatePrivacySettings } from '@/api/users/users.queries';
+import { useMemo, useState } from 'react';
+
+import {
+    useMe,
+    useUpdateLocation,
+    useUpdatePrivacySettings,
+    useUpdateTimezone,
+} from '@/api/users/users.queries';
 import type { PrivacySettings as PrivacySettingsType } from '@/api/users/users.types';
+import { CountryFlag } from '@/features/users/CountryFlag';
+import { Button } from '@/ui/primitives/Button';
+import { DropdownWithSearch } from '@/ui/primitives/DropdownWithSearch';
 import { Heading } from '@/ui/primitives/Heading';
+import { Input } from '@/ui/primitives/Input';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
 import { Toggle } from '@/ui/primitives/Toggle';
+import { getCountryOptions } from '@/utils/countries';
+import { extractApiError } from '@/utils/extractApiError';
+import { detectTimezone, getTimezoneOptions } from '@/utils/timezone';
 
 interface PrivacyToggleRowProps {
     label: string;
@@ -11,6 +25,7 @@ interface PrivacyToggleRowProps {
     checked: boolean;
     disabled?: boolean;
     onCheckedChange: (checked: boolean) => void;
+    children?: React.ReactNode;
 }
 
 const PrivacyToggleRow = ({
@@ -19,21 +34,173 @@ const PrivacyToggleRow = ({
     checked,
     disabled,
     onCheckedChange,
+    children,
 }: PrivacyToggleRowProps) => (
-    <div className="flex items-center justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
-        <div className="flex flex-col gap-0.5">
-            <Text weight="bold">{label}</Text>
-            <Text size="xs" variant="muted">
-                {description}
-            </Text>
+    <div className="rounded-lg border border-border-subtle bg-bg-subtle p-4">
+        <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-0.5">
+                <Text weight="bold">{label}</Text>
+                <Text size="xs" variant="muted">
+                    {description}
+                </Text>
+            </div>
+            <Toggle
+                aria-label={label}
+                checked={checked}
+                disabled={disabled}
+                onCheckedChange={onCheckedChange}
+            />
         </div>
-        <Toggle
-            checked={checked}
-            disabled={disabled}
-            onCheckedChange={onCheckedChange}
-        />
+        {children ? <div className="mt-3">{children}</div> : null}
     </div>
 );
+
+const LocalTimeRow = ({ timezone }: { timezone: string | null }) => {
+    const { mutate: updateTimezone, isPending } = useUpdateTimezone();
+    const { showToast } = useToast();
+
+    const options = useMemo(
+        () => getTimezoneOptions(new Date(), [timezone, detectTimezone()]),
+        [timezone],
+    );
+
+    const save = (next: string | null): void => {
+        updateTimezone(next, {
+            onError: (): void => {
+                showToast('Failed to update timezone.', 'error');
+            },
+        });
+    };
+
+    return (
+        <PrivacyToggleRow
+            checked={timezone !== null}
+            description="Show your current local time on your profile. Off by default."
+            disabled={isPending}
+            label="Show My Local Time"
+            onCheckedChange={(checked): void => {
+                save(checked ? detectTimezone() : null);
+            }}
+        >
+            {timezone !== null ? (
+                <DropdownWithSearch
+                    allowClear={false}
+                    aria-label="Timezone"
+                    disabled={isPending}
+                    noOptionsMessage="No matching timezones"
+                    options={options}
+                    searchPlaceholder="Search timezones..."
+                    value={timezone}
+                    onChange={(next): void => {
+                        if (next) save(next);
+                    }}
+                />
+            ) : null}
+        </PrivacyToggleRow>
+    );
+};
+
+const LocationRow = ({
+    country,
+    city,
+}: {
+    country: string | null;
+    city: string | null;
+}) => {
+    const { mutate: updateLocation, isPending } = useUpdateLocation();
+    const { showToast } = useToast();
+    const [enabling, setEnabling] = useState(false);
+    const [cityDraft, setCityDraft] = useState(city ?? '');
+    const countryOptions = useMemo(
+        () =>
+            getCountryOptions().map((option) => ({
+                ...option,
+                icon: <CountryFlag code={option.id} />,
+            })),
+        [],
+    );
+
+    const shown = country !== null || enabling;
+    const trimmedCity = cityDraft.trim();
+    const cityChanged = trimmedCity !== (city ?? '');
+
+    const save = (next: { country: string | null; city: string | null }) => {
+        updateLocation(next, {
+            onError: (error): void => {
+                showToast(
+                    extractApiError(error, 'Failed to update location.'),
+                    'error',
+                );
+            },
+        });
+    };
+
+    const saveCity = (): void => {
+        if (country !== null && cityChanged) {
+            save({ country, city: trimmedCity || null });
+        }
+    };
+
+    return (
+        <PrivacyToggleRow
+            checked={shown}
+            description="Show your country, and optionally your city, on your profile. Off by default."
+            disabled={isPending}
+            label="Show My Location"
+            onCheckedChange={(checked): void => {
+                if (checked) setEnabling(true);
+                else if (country === null) setEnabling(false);
+                else save({ country: null, city: null });
+            }}
+        >
+            {shown ? (
+                <div className="flex flex-col gap-2">
+                    <DropdownWithSearch
+                        allowClear={false}
+                        aria-label="Country"
+                        disabled={isPending}
+                        noOptionsMessage="No matching countries"
+                        options={countryOptions}
+                        placeholder="Choose a country"
+                        searchPlaceholder="Search countries..."
+                        value={country}
+                        onChange={(next): void => {
+                            if (next) save({ country: next, city });
+                        }}
+                    />
+                    <div className="flex gap-2">
+                        <Input
+                            aria-label="City"
+                            disabled={country === null || isPending}
+                            maxLength={64}
+                            placeholder={
+                                country === null
+                                    ? 'Choose a country first'
+                                    : 'City (optional)'
+                            }
+                            value={cityDraft}
+                            onChange={(event): void => {
+                                setCityDraft(event.target.value);
+                            }}
+                            onKeyDown={(event): void => {
+                                if (event.key === 'Enter') saveCity();
+                            }}
+                        />
+                        <Button
+                            disabled={country === null || !cityChanged}
+                            loading={isPending}
+                            size="sm"
+                            variant="primary"
+                            onClick={saveCity}
+                        >
+                            Save
+                        </Button>
+                    </div>
+                </div>
+            ) : null}
+        </PrivacyToggleRow>
+    );
+};
 
 export const PrivacySettings = () => {
     const { data: user } = useMe();
@@ -146,6 +313,25 @@ export const PrivacySettings = () => {
                                 handleToggle('hideConnections', v);
                             }}
                         />
+                    </div>
+                </div>
+
+                <div>
+                    <Text
+                        className="mb-3 text-sm font-bold uppercase"
+                        variant="muted"
+                    >
+                        Location & Time
+                    </Text>
+                    <div className="space-y-2">
+                        <LocationRow
+                            city={user.city ?? null}
+                            country={user.country ?? null}
+                            // Keyed on the saved values so an unsaved city
+                            // draft is dropped when the profile changes.
+                            key={`${user.country ?? ''}|${user.city ?? ''}`}
+                        />
+                        <LocalTimeRow timezone={user.timezone ?? null} />
                     </div>
                 </div>
             </div>

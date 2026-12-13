@@ -40,6 +40,32 @@ export const usersApi = {
             }>('/api/v1/profile/pronouns', { pronouns })
             .then((r): { message: string; pronouns: string } => r.data),
 
+    updateTimezone: (
+        timezone: string | null,
+    ): Promise<{ message: string; timezone: string | null }> =>
+        apiClient
+            .patch<{
+                message: string;
+                timezone: string | null;
+            }>('/api/v1/profile/timezone', { timezone })
+            .then((r): { message: string; timezone: string | null } => r.data),
+
+    updateLocation: (location: {
+        country: string | null;
+        city: string | null;
+    }): Promise<{
+        message: string;
+        country: string | null;
+        city: string | null;
+    }> =>
+        apiClient
+            .patch<{
+                message: string;
+                country: string | null;
+                city: string | null;
+            }>('/api/v1/profile/location', location)
+            .then((r) => r.data),
+
     updateDisplayName: (
         displayName: string,
     ): Promise<{ message: string; displayName: string | null }> =>

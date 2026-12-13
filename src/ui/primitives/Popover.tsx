@@ -17,6 +17,7 @@ interface PopoverProps {
     offset?: number;
     padding?: number;
     disableClickOutside?: boolean;
+    placement?: 'right' | 'bottom';
 }
 
 export const Popover = ({
@@ -28,6 +29,7 @@ export const Popover = ({
     offset = 12,
     padding = 16,
     disableClickOutside = false,
+    placement,
 }: PopoverProps): React.ReactPortal => {
     const popoverRef = useRef<HTMLDivElement>(null);
     const onCloseRef = useRef(onClose);
@@ -43,6 +45,7 @@ export const Popover = ({
         triggerRef,
         offset,
         padding,
+        placement,
     });
 
     useEffect((): (() => void) => {

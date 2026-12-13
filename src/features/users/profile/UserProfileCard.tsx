@@ -447,6 +447,7 @@ export const UserProfileCard = ({
                     isWebhook={isWebhook}
                     joinedAt={joinedAt}
                     ps={ps}
+                    use24HourTime={currentUser?.settings?.use24HourTime}
                     user={user}
                     visibleConnections={visibleConnections}
                     onBioChange={onBioChange}
