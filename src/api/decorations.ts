@@ -1,4 +1,5 @@
 import { apiClient } from '@/api/client';
+import { getConfiguredApiBaseUrl } from '@/utils/apiBaseUrl';
 
 export interface Decoration {
     id: string;
@@ -12,7 +13,7 @@ export const getDecorationUrl = (id: string, baseSize = 128): string => {
     const pixelRatio =
         globalThis.window === undefined ? 1 : window.devicePixelRatio || 1;
     const finalSize = Math.round(baseSize * 1.25 * pixelRatio);
-    return `/api/v1/decorations/file/${id}?size=${finalSize}`;
+    return `${getConfiguredApiBaseUrl()}/api/v1/decorations/file/${id}?size=${finalSize}`;
 };
 
 export const decorationsApi = {
