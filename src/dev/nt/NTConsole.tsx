@@ -331,9 +331,7 @@ export const NTConsole = () => {
 
     const showPrompt = !isCommandRunning && !activeProgram;
     const displayHistory =
-        showPrompt &&
-        history.length > 0 &&
-        history[history.length - 1].text === ''
+        showPrompt && history.length > 0 && history.at(-1)?.text === ''
             ? history.slice(0, -1)
             : history;
 

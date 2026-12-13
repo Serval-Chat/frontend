@@ -13,8 +13,8 @@ describe('ansitest command', (): void => {
         expect(ansitestCommand.match(1, ['snake'])).toBe(false);
     });
 
-    it('produces output lines with no embedded newlines', (): void => {
-        const result = ansitestCommand.execute(1, ['ansitest'], {
+    it('produces output lines with no embedded newlines', async (): Promise<void> => {
+        const result = await ansitestCommand.execute(1, ['ansitest'], {
             dispatch: (() => {}) as any,
         });
 
@@ -24,8 +24,8 @@ describe('ansitest command', (): void => {
         }
     });
 
-    it('round-trips every line through the terminal and ANSI parser without corruption', (): void => {
-        const result = ansitestCommand.execute(1, ['ansitest'], {
+    it('round-trips every line through the terminal and ANSI parser without corruption', async (): Promise<void> => {
+        const result = await ansitestCommand.execute(1, ['ansitest'], {
             dispatch: (() => {}) as any,
         });
         const lines = result.output ?? [];
@@ -41,8 +41,8 @@ describe('ansitest command', (): void => {
         }
     });
 
-    it('renders the truecolor gradient as 48 distinct colored segments', (): void => {
-        const result = ansitestCommand.execute(1, ['ansitest'], {
+    it('renders the truecolor gradient as 48 distinct colored segments', async (): Promise<void> => {
+        const result = await ansitestCommand.execute(1, ['ansitest'], {
             dispatch: (() => {}) as any,
         });
         const lines = result.output ?? [];
@@ -53,8 +53,8 @@ describe('ansitest command', (): void => {
         expect(nodes.length).toBe(48);
     });
 
-    it('applies the correct SGR code for each standard foreground swatch', (): void => {
-        const result = ansitestCommand.execute(1, ['ansitest'], {
+    it('applies the correct SGR code for each standard foreground swatch', async (): Promise<void> => {
+        const result = await ansitestCommand.execute(1, ['ansitest'], {
             dispatch: (() => {}) as any,
         });
         const lines = result.output ?? [];
@@ -70,8 +70,8 @@ describe('ansitest command', (): void => {
         );
         expect(redNode).toBeDefined();
         expect(
-            (redNode?.props as unknown as { style: { color?: string } })
-                .style.color,
+            (redNode?.props as unknown as { style: { color?: string } }).style
+                .color,
         ).toBe('#aa0000');
     });
 });

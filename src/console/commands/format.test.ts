@@ -17,19 +17,23 @@ describe('format command', (): void => {
         expect(formatCommand.match(1, ['formatted'])).toBe(false);
     });
 
-    it('requires a drive specification', (): void => {
+    it('requires a drive specification', async (): Promise<void> => {
         const context: CommandContext = { dispatch: vi.fn() as any };
-        const result = formatCommand.execute(1, ['format'], context);
+        const result = await formatCommand.execute(1, ['format'], context);
         expect(result.output?.[0]).toContain('Required parameter missing');
     });
 
-    it('rejects any drive other than C:', (): void => {
+    it('rejects any drive other than C:', async (): Promise<void> => {
         const context: CommandContext = { dispatch: vi.fn() as any };
-        const result = formatCommand.execute(2, ['format', 'D:'], context);
+        const result = await formatCommand.execute(
+            2,
+            ['format', 'D:'],
+            context,
+        );
         expect(result.output).toEqual(['Invalid drive specification']);
     });
 
-    it('shows a warning and does not wipe anything without /Y', (): void => {
+    it('shows a warning and does not wipe anything without /Y', async (): Promise<void> => {
         const filesystem = new DosFileSystem();
         filesystem.writeFile('KEEPME.TXT', 'still here');
         const context: CommandContext = {
@@ -37,13 +41,17 @@ describe('format command', (): void => {
             filesystem,
         };
 
-        const result = formatCommand.execute(2, ['format', 'C:'], context);
+        const result = await formatCommand.execute(
+            2,
+            ['format', 'C:'],
+            context,
+        );
 
         expect(result.output?.join('\n')).toContain('WARNING');
         expect(filesystem.readFile('KEEPME.TXT')).toBe('still here');
     });
 
-    it('wipes the filesystem and system identity when confirmed with /Y', (): void => {
+    it('wipes the filesystem and system identity when confirmed with /Y', async (): Promise<void> => {
         const filesystem = new DosFileSystem();
         filesystem.writeFile('KEEPME.TXT', 'still here');
         getHostname();
@@ -56,7 +64,7 @@ describe('format command', (): void => {
             filesystem,
         };
 
-        const result = formatCommand.execute(
+        const result = await formatCommand.execute(
             3,
             ['format', 'C:', '/Y'],
             context,
@@ -64,18 +72,16 @@ describe('format command', (): void => {
 
         expect(result.output?.join('\n')).toContain('Format complete');
         expect(() => filesystem.readFile('KEEPME.TXT')).toThrow();
-        expect(filesystem.readFile('README.TXT')).toContain(
-            'Serchat Console',
-        );
+        expect(filesystem.readFile('README.TXT')).toContain('Serchat Console');
 
         expect(
             localStorage.getItem('serchat.console.systemIdentity.v2'),
         ).toBeNull();
     });
 
-    it('reports an error when the console has no filesystem', (): void => {
+    it('reports an error when the console has no filesystem', async (): Promise<void> => {
         const context: CommandContext = { dispatch: vi.fn() as any };
-        const result = formatCommand.execute(
+        const result = await formatCommand.execute(
             3,
             ['format', 'C:', '/Y'],
             context,

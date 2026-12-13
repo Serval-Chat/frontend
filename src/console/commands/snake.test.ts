@@ -18,7 +18,7 @@ describe('snake command', (): void => {
         const result = snakeCommand.execute(1, ['snake'], context);
 
         expect(startProgram).toHaveBeenCalledTimes(1);
-        expect(startProgram.mock.calls[0][0]).toBeInstanceOf(SnakeProgram);
+        expect(startProgram.mock.calls[0]?.[0]).toBeInstanceOf(SnakeProgram);
         expect(result).toEqual({});
     });
 

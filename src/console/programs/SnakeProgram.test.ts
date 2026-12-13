@@ -11,7 +11,7 @@ const key = (
     altKey: false,
     ctrlKey: false,
     key: keyName,
-    preventDefault: vi.fn(),
+    preventDefault: vi.fn<() => void>(),
 });
 
 const boardText = (terminal: Terminal): string =>

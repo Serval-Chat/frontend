@@ -20,7 +20,7 @@ describe('basic command', (): void => {
         const result = basicCommand.execute(1, ['basic'], context);
 
         expect(startProgram).toHaveBeenCalledTimes(1);
-        expect(startProgram.mock.calls[0][0]).toBeInstanceOf(BasicProgram);
+        expect(startProgram.mock.calls[0]?.[0]).toBeInstanceOf(BasicProgram);
         expect(result).toEqual({});
     });
 
@@ -36,7 +36,7 @@ describe('basic command', (): void => {
 
         void basicCommand.execute(2, ['basic', 'GAME.BAS'], context);
 
-        const program = startProgram.mock.calls[0][0] as BasicProgram;
+        const program = startProgram.mock.calls[0]?.[0] as BasicProgram;
         expect(program).toBeInstanceOf(BasicProgram);
     });
 

@@ -13,7 +13,7 @@ const key = (
     altKey: modifiers.altKey ?? false,
     ctrlKey: modifiers.ctrlKey ?? false,
     key: keyName,
-    preventDefault: vi.fn(),
+    preventDefault: vi.fn<() => void>(),
 });
 
 const screenText = (terminal: Terminal): string =>
@@ -197,9 +197,7 @@ describe('BasicProgram', (): void => {
 
         typeLine(program, 'NEW');
         typeLine(program, 'LOAD TEST.BAS');
-        await waitFor((): boolean =>
-            screenText(terminal).includes('Loaded.'),
-        );
+        await waitFor((): boolean => screenText(terminal).includes('Loaded.'));
 
         typeLine(program, 'RUN');
         await waitFor((): boolean =>

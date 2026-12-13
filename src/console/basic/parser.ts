@@ -11,8 +11,11 @@ const COMPARE_OPS = ['=', '<>', '<', '>', '<=', '>='];
 
 class Parser {
     private pos = 0;
+    private readonly tokens: Token[];
 
-    public constructor(private readonly tokens: Token[]) {}
+    public constructor(tokens: Token[]) {
+        this.tokens = tokens;
+    }
 
     private peek(): Token {
         return this.tokens[this.pos] as Token;
@@ -348,7 +351,10 @@ class Parser {
 
     private parseCompare(): Expr {
         let left = this.parseAdd();
-        while (this.peek().type === 'OP' && COMPARE_OPS.includes(this.peek().text)) {
+        while (
+            this.peek().type === 'OP' &&
+            COMPARE_OPS.includes(this.peek().text)
+        ) {
             const op = this.advance().text;
             left = { type: 'BinaryOp', op, left, right: this.parseAdd() };
         }
