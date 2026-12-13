@@ -224,7 +224,7 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Admin \(2\)/)).toBeDefined();
+        expect(screen.getByText(/Admin — 2/)).toBeDefined();
         expect(screen.getByText(/^Moderator$/)).toBeDefined();
         expect(screen.getByText(/^Offline$/)).toBeDefined();
 
@@ -356,8 +356,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.getByText(/Offline \(2\)/)).toBeDefined();
-        expect(screen.queryByText(/Online \(2\)/)).toBeNull();
+        expect(screen.getByText(/Offline — 2/)).toBeDefined();
+        expect(screen.queryByText(/Online — 2/)).toBeNull();
 
         applySelectorState({
             presenceMap: {
@@ -376,8 +376,8 @@ describe('ServerSidebarSection', (): void => {
             />,
         );
 
-        expect(screen.queryByText(/Offline \(2\)/)).toBeNull();
-        expect(screen.getByText(/Online \(2\)/)).toBeDefined();
+        expect(screen.queryByText(/Offline — 2/)).toBeNull();
+        expect(screen.getByText(/Online — 2/)).toBeDefined();
     });
 
     it('moves stale online snapshots to Offline group when presence turns offline (regression)', (): void => {

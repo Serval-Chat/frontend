@@ -193,7 +193,7 @@ export const ServerSidebarSection = ({
                                 <div className="flex min-w-0 items-center justify-between px-3">
                                     <div className="truncate text-sm font-medium text-muted-foreground">
                                         {item.name}
-                                        {item.count > 1 && ` (${item.count})`}
+                                        {item.count > 1 && ` — ${item.count}`}
                                     </div>
                                 </div>
                             ) : (
