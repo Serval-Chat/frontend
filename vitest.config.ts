@@ -1,11 +1,13 @@
-import path from 'path';
-
 import react from '@vitejs/plugin-react';
+import path from 'path';
 import { defineConfig } from 'vitest/config';
 
 // eslint-disable-next-line import/no-default-export
 export default defineConfig({
     plugins: [react()],
+    define: {
+        __TAURI_BUILD__: 'false',
+    },
     test: {
         environment: 'jsdom',
         globals: true,

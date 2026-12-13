@@ -40,6 +40,11 @@ export default defineConfig(({ mode }) => {
                 },
             },
         },
+        define: {
+            __TAURI_BUILD__: JSON.stringify(
+                Boolean(process.env.TAURI_ENV_PLATFORM),
+            ),
+        },
         resolve: {
             dedupe: [
                 'lexical',
@@ -115,7 +120,9 @@ export default defineConfig(({ mode }) => {
                     },
                 },
             },
-            sourcemap: true,
+            sourcemap:
+                !process.env.TAURI_ENV_PLATFORM ||
+                process.env.TAURI_ENV_DEBUG === 'true',
             chunkSizeWarningLimit: 1500,
         },
     };

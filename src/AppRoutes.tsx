@@ -7,9 +7,9 @@ import { AuthenticatedLayout } from '@/app/layout/AuthenticatedLayout';
 import { NavigationSync } from '@/app/layout/NavigationSync';
 import { isTauri } from '@/utils/tauri';
 
-const Admin = lazy(() =>
-    import('@/pages/Admin').then((m) => ({ default: m.Admin })),
-);
+const Admin = __TAURI_BUILD__
+    ? null
+    : lazy(() => import('@/pages/Admin').then((m) => ({ default: m.Admin })));
 const App = lazy(() => import('@/pages/App').then((m) => ({ default: m.App })));
 const BotAuthorize = lazy(() =>
     import('@/pages/BotAuthorize').then((m) => ({ default: m.BotAuthorize })),
@@ -194,16 +194,18 @@ export const AppRoutes = (): React.ReactNode => (
                 <Route element={<WcagReporter />} path="/wcag-reporter" />
             )}
         </Route>
-        <Route element={<AdminRoute />}>
-            <Route
-                element={
-                    <WebOnly>
-                        <Admin />
-                    </WebOnly>
-                }
-                path="/admin/*"
-            />
-        </Route>
+        {Admin && (
+            <Route element={<AdminRoute />}>
+                <Route
+                    element={
+                        <WebOnly>
+                            <Admin />
+                        </WebOnly>
+                    }
+                    path="/admin/*"
+                />
+            </Route>
+        )}
         <Route element={<BotAuthorize />} path="/authorize" />
         <Route element={<Developer />} path="/developer/*" />
         <Route element={<NotFound />} path="*" />
