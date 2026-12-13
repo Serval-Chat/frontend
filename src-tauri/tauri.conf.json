@@ -47,6 +47,8 @@
                 "media-src": ["'self'", "https:", "http:", "data:", "blob:"],
                 "connect-src": [
                     "'self'",
+                    "ipc:",
+                    "http://ipc.localhost",
                     "https://ser.chat",
                     "wss://ser.chat",
                     "http://127.0.0.1:3000",
