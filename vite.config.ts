@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { rmSync } from 'fs';
 import path from 'path';
 import { type Plugin, defineConfig, loadEnv } from 'vite';
 
@@ -28,8 +29,40 @@ export default defineConfig(({ mode }) => {
         },
     };
 
+    const isTauriBuild = Boolean(process.env.TAURI_ENV_PLATFORM);
+    const tauriWebOnlyFiles = [
+        'emoji-sheet.png',
+        'sw.js',
+        'vendor',
+        'site.webmanifest',
+        'browserconfig.xml',
+        'robots.txt',
+        'sitemap.xml',
+        'feature-colorful-usernames.png',
+        'feature-role-freedom.png',
+        'feature-vanity-links.png',
+    ];
+    let outDir = '';
+    const stripWebOnlyFromTauri: Plugin = {
+        name: 'strip-web-only-from-tauri',
+        apply: () => isTauriBuild,
+        configResolved: (config) => {
+            outDir = path.resolve(config.root, config.build.outDir);
+        },
+        transformIndexHtml: (html) =>
+            html.replace(/\s*<link rel="manifest"[^>]*>/, ''),
+        closeBundle: () => {
+            for (const file of tauriWebOnlyFiles) {
+                rmSync(path.join(outDir, file), {
+                    recursive: true,
+                    force: true,
+                });
+            }
+        },
+    };
+
     return {
-        plugins: [reactScanDev, react(), tailwindcss()],
+        plugins: [reactScanDev, react(), tailwindcss(), stripWebOnlyFromTauri],
         server: {
             host: '0.0.0.0',
             proxy: {
@@ -41,9 +74,7 @@ export default defineConfig(({ mode }) => {
             },
         },
         define: {
-            __TAURI_BUILD__: JSON.stringify(
-                Boolean(process.env.TAURI_ENV_PLATFORM),
-            ),
+            __TAURI_BUILD__: JSON.stringify(isTauriBuild),
         },
         resolve: {
             dedupe: [
@@ -120,9 +151,7 @@ export default defineConfig(({ mode }) => {
                     },
                 },
             },
-            sourcemap:
-                !process.env.TAURI_ENV_PLATFORM ||
-                process.env.TAURI_ENV_DEBUG === 'true',
+            sourcemap: !isTauriBuild || process.env.TAURI_ENV_DEBUG === 'true',
             chunkSizeWarningLimit: 1500,
         },
     };
