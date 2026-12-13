@@ -10,6 +10,10 @@ import { cn } from '@/utils/cn';
 import { resolveDisplayName } from '@/utils/displayName';
 import { formatTimestamp } from '@/utils/timestamp';
 
+const metaClass = 'text-[10px] font-medium text-text-muted';
+const metaCapsClass = cn(metaClass, 'tracking-wider uppercase');
+const metaItalicClass = cn(metaClass, 'italic');
+
 interface MessageHeaderProps {
     user: User;
     localNickname?: string | null;
@@ -84,17 +88,15 @@ export const MessageHeader = React.memo(
                     <BotTag className="h-4" label="WEBHOOK" />
                 ) : null}
                 {showUsersPronouns && user.pronouns ? (
-                    <Text className="self-center text-xs text-text-muted">
-                        ({user.pronouns})
-                    </Text>
+                    <Text className={metaCapsClass}>{user.pronouns}</Text>
                 ) : null}
 
-                <Text className="self-center text-[10px] font-medium tracking-wider text-text-muted uppercase">
+                <Text className={metaCapsClass}>
                     {formatTimestamp(timestamp, use24HourTime)}
                 </Text>
 
                 {isEdited ? (
-                    <Text className="self-center text-[10px] font-medium text-text-muted italic">
+                    <Text className={metaItalicClass}>
                         (edited
                         {editedAt
                             ? ` ${formatTimestamp(editedAt, use24HourTime)}`
