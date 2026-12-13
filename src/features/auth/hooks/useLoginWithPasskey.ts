@@ -2,18 +2,16 @@ import { useState } from 'react';
 
 import { startAuthentication } from '@simplewebauthn/browser';
 import { useQueryClient } from '@tanstack/react-query';
-import { isAxiosError } from 'axios';
-import type { AxiosError } from 'axios';
 import { useNavigate } from 'react-router-dom';
 
 import { passkeyApi } from '@/api/passkey/passkey.api';
+import {
+    type BanInfo,
+    authErrorMessage,
+    banFromError,
+} from '@/features/auth/authErrors';
 import { completeLogin } from '@/features/auth/hooks/completeLogin';
 import { isWebAuthnCancellation } from '@/utils/webauthn';
-
-interface BanInfo {
-    reason?: string;
-    expirationTimestamp?: string;
-}
 
 interface LoginWithPasskeyResult {
     isLoading: boolean;
@@ -58,24 +56,12 @@ export const useLoginWithPasskey = (): LoginWithPasskeyResult => {
 
             await completeLogin(data.token, true, navigate, queryClient);
         } catch (err: unknown) {
-            if (isAxiosError(err)) {
-                const axiosErr = err as AxiosError<{
-                    error?: string;
-                    ban?: { reason?: string; expirationTimestamp?: string };
-                }>;
-                if (
-                    axiosErr.response?.status === 403 &&
-                    axiosErr.response.data?.ban
-                ) {
-                    setBanInfo(axiosErr.response.data.ban);
-                    return;
-                }
-                setError(
-                    axiosErr.response?.data?.error ?? 'Passkey sign-in failed',
-                );
+            const ban = banFromError(err);
+            if (ban) {
+                setBanInfo(ban);
                 return;
             }
-            setError('Passkey sign-in failed');
+            setError(authErrorMessage(err, 'Passkey sign-in failed'));
         } finally {
             setIsLoading(false);
         }

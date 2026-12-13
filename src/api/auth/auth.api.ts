@@ -7,6 +7,9 @@ import type {
     ChangePasswordResponse,
     ConfirmPasswordResetRequest,
     ConfirmPasswordResetResponse,
+    DesktopAuthorizeResponse,
+    DesktopTokenRequest,
+    DesktopTokenResponse,
     LoginRequest,
     LoginResponse,
     LogoutResponse,
@@ -25,6 +28,18 @@ import type {
 } from './auth.types';
 
 export const authApi = {
+    desktopAuthorize: (challenge: string): Promise<DesktopAuthorizeResponse> =>
+        apiClient
+            .post<DesktopAuthorizeResponse>('/api/v1/auth/desktop/authorize', {
+                challenge,
+            })
+            .then((r): DesktopAuthorizeResponse => r.data),
+
+    desktopToken: (data: DesktopTokenRequest): Promise<DesktopTokenResponse> =>
+        apiClient
+            .post<DesktopTokenResponse>('/api/v1/auth/desktop/token', data)
+            .then((r): DesktopTokenResponse => r.data),
+
     login: (data: LoginRequest): Promise<LoginResponse> =>
         apiClient
             .post<LoginResponse>('/api/v1/auth/login', data)

@@ -115,3 +115,17 @@ export interface UpdateSessionIpResponse {
     message: string;
     ip: string;
 }
+
+export interface DesktopAuthorizeResponse {
+    code: string;
+}
+
+export interface DesktopTokenRequest {
+    code: string;
+    verifier: string;
+}
+
+export interface DesktopTokenResponse {
+    token: string;
+    username: string;
+}

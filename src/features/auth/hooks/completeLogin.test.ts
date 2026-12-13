@@ -2,6 +2,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import type { NavigateFunction } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 
+import { rememberDesktopLoginReturn } from '@/features/auth/desktopLogin';
 import { completeLogin } from '@/features/auth/hooks/completeLogin';
 import {
     checkAndMigrateVapid,
@@ -57,5 +58,18 @@ describe('completeLogin', () => {
             'listenForSwNavigation',
             'navigate',
         ]);
+    });
+
+    it('returns to a pending desktop sign-in instead of the chat', async () => {
+        const search = `?challenge=${'a'.repeat(43)}&state=${'s'.repeat(22)}&port=49152`;
+        rememberDesktopLoginReturn(search);
+        const navigate = vi.fn() as unknown as NavigateFunction;
+        const queryClient = {
+            invalidateQueries: vi.fn(),
+        } as unknown as QueryClient;
+
+        await completeLogin('tok-1', true, navigate, queryClient);
+
+        expect(navigate).toHaveBeenCalledWith(`/desktop-login${search}`);
     });
 });

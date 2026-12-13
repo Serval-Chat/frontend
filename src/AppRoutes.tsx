@@ -34,6 +34,14 @@ const ForgotPassword = lazy(() =>
 const Invite = lazy(() =>
     import('@/pages/Invite').then((m) => ({ default: m.Invite })),
 );
+const DesktopAuthorize = lazy(() =>
+    import('@/pages/DesktopAuthorize').then((m) => ({
+        default: m.DesktopAuthorize,
+    })),
+);
+const DesktopLogin = lazy(() =>
+    import('@/pages/DesktopLogin').then((m) => ({ default: m.DesktopLogin })),
+);
 const Login = lazy(() =>
     import('@/pages/Login').then((m) => ({ default: m.Login })),
 );
@@ -86,7 +94,18 @@ export const AppRoutes = (): React.ReactNode => (
             }
             path="/"
         />
-        <Route element={<Login />} path="/login" />
+        <Route
+            element={isTauri() ? <DesktopLogin /> : <Login />}
+            path="/login"
+        />
+        <Route
+            element={
+                <WebOnly>
+                    <DesktopAuthorize />
+                </WebOnly>
+            }
+            path="/desktop-login"
+        />
         <Route element={<Invite />} path="/invite/:inviteId" />
         <Route element={<TauriGateway />} path="/gateway" />
         <Route

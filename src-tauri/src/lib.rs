@@ -1,3 +1,5 @@
+mod browser_login;
+
 fn init_media_scan<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
     #[cfg(target_os = "android")]
     {
@@ -22,6 +24,8 @@ pub fn run() {
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(init_media_scan())
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![browser_login::browser_login])
         .setup(|app| {
             if cfg!(debug_assertions) {
                 app.handle().plugin(

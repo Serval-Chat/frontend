@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import type { NavigateFunction } from 'react-router-dom';
 
+import { takeDesktopLoginReturn } from '@/features/auth/desktopLogin';
 import {
     checkAndMigrateVapid,
     listenForSwNavigation,
@@ -23,5 +24,5 @@ export const completeLogin = async (
         void navigate(url);
     });
 
-    void navigate('/chat/@me');
+    void navigate(takeDesktopLoginReturn() ?? '/chat/@me');
 };
