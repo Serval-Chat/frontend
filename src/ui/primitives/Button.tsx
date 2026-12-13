@@ -7,6 +7,7 @@ import {
     type ButtonSize,
     type ButtonVariant,
     buttonBaseStyle,
+    buttonIconSizes,
     buttonSizeStyles,
     buttonSquareSizeStyles,
     buttonVariantStyles,
@@ -51,7 +52,7 @@ const ButtonComponent = ({
     justify,
     disabled,
     icon: Icon,
-    iconSize = 16,
+    iconSize: iconSizeProp,
     iconPosition = 'left',
     style,
     onMouseEnter,
@@ -86,6 +87,7 @@ const ButtonComponent = ({
         };
     }, [loading, retainSize, children]);
 
+    const iconSize = iconSizeProp ?? buttonIconSizes[size];
     const variantStyleSet = buttonVariantStyles[variant];
     const isActive = hovered && !disabled && !loading;
 

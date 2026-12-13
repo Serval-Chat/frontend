@@ -133,6 +133,10 @@
     --color-activity-indicator: var(--activity-indicator);
 }
 
+:root {
+    --button-padding-scale: 0.75;
+}
+
 .theme-serval {
     --primary: #362500;
     --primary-hover: #1a1200;

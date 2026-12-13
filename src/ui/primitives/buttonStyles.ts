@@ -80,7 +80,7 @@ export const buttonVariantStyles: Record<ButtonVariant, ButtonStyleSet> = {
             backgroundColor: colors.transparent,
             color: colors.foreground,
         },
-        hover: { backgroundColor: colors.bgSubtle },
+        hover: { backgroundColor: colors.bgSecondary },
     },
     nav: {
         base: {
@@ -100,22 +100,31 @@ export const buttonVariantStyles: Record<ButtonVariant, ButtonStyleSet> = {
     },
 };
 
+const scaledPadding = (value: string): string =>
+    `calc(${value} * var(--button-padding-scale, 0.75))`;
+
 export const buttonSizeStyles: Record<ButtonSize, CSSProperties> = {
     sm: {
-        paddingInline: spacing.xs,
-        paddingBlock: spacing.xs,
+        paddingInline: scaledPadding(spacing.sm),
+        paddingBlock: scaledPadding(spacing.xs),
         fontSize: fontSize.xs,
     },
     md: {
-        paddingInline: spacing.xs,
-        paddingBlock: spacing.xs,
+        paddingInline: scaledPadding('0.75rem'),
+        paddingBlock: scaledPadding('0.375rem'),
         fontSize: fontSize.sm,
     },
     lg: {
-        paddingInline: spacing.sm,
-        paddingBlock: spacing.sm,
+        paddingInline: scaledPadding(spacing.md),
+        paddingBlock: scaledPadding(spacing.sm),
         fontSize: fontSize.base,
     },
+};
+
+export const buttonIconSizes: Record<ButtonSize, number> = {
+    sm: 14,
+    md: 16,
+    lg: 18,
 };
 
 export const buttonSquareSizeStyles: Record<ButtonSize, CSSProperties> = {
