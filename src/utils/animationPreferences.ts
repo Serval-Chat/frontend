@@ -1,3 +1,6 @@
+export const isWebpUrl = (url: string | null | undefined): boolean =>
+    !!url && /\.webp(?:[?#].*)?$/i.test(url);
+
 export const isAnimatedImageUrl = (url: string | null | undefined): boolean => {
     if (!url) return false;
 

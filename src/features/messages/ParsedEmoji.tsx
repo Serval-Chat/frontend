@@ -6,8 +6,11 @@ import { emojiKeys, useEmoji } from '@/api/emojis/emojis.queries';
 import type { Emoji } from '@/api/emojis/emojis.types';
 import { EmojiInfoBox } from '@/features/emoji/EmojiInfoBox';
 import { useEmojiInfoBox } from '@/features/emoji/hooks/useEmojiInfoBox';
+import { useEmojiAnimationPaused } from '@/features/messages/hooks/useEmojiAnimationPaused';
 import { Box } from '@/ui/primitives/Box';
+import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
 import { Tooltip } from '@/ui/primitives/Tooltip';
+import { isAnimatedImageUrl, isWebpUrl } from '@/utils/animationPreferences';
 import { resolveApiUrl } from '@/utils/apiUrl';
 import { cn } from '@/utils/cn';
 
@@ -38,7 +41,9 @@ export const ParsedEmoji = ({
                 ?.find((e): boolean => e.id === emojiId)
         );
     const [inView, setInView] = useState(isEmojiCached);
-    const containerRef = useRef<HTMLDivElement | HTMLImageElement>(null);
+    const containerRef = useRef<HTMLDivElement>(null);
+    const [buttonEl, setButtonEl] = useState<HTMLElement | null>(null);
+    const animationPaused = useEmojiAnimationPaused(buttonEl);
 
     const {
         selectedEmoji,
@@ -84,7 +89,7 @@ export const ParsedEmoji = ({
                     sizeClasses,
                     className,
                 )}
-                ref={containerRef as React.RefObject<HTMLDivElement>}
+                ref={containerRef}
                 style={style}
             />
         );
@@ -95,10 +100,13 @@ export const ParsedEmoji = ({
     }
 
     const emojiUrl = resolveApiUrl(emoji.imageUrl);
+    const paused =
+        animationPaused &&
+        (isAnimatedImageUrl(emojiUrl) || isWebpUrl(emojiUrl));
 
     if (nonInteractive) {
         return (
-            <img
+            <PausedAnimatedImage
                 alt={emoji.name || 'emoji'}
                 className={cn(
                     'inline-block object-contain align-text-bottom',
@@ -106,7 +114,7 @@ export const ParsedEmoji = ({
                     className,
                 )}
                 draggable="false"
-                ref={containerRef as React.RefObject<HTMLImageElement>}
+                paused={paused}
                 src={emojiUrl || ''}
                 style={style}
                 onError={(e): void => {
@@ -126,6 +134,7 @@ export const ParsedEmoji = ({
                         sizeClasses,
                         className,
                     )}
+                    ref={setButtonEl}
                     onClick={(e: React.MouseEvent): void => {
                         showEmojiInfo(
                             {
@@ -138,11 +147,11 @@ export const ParsedEmoji = ({
                         );
                     }}
                 >
-                    <img
+                    <PausedAnimatedImage
                         alt={emoji.name || 'emoji'}
                         className="h-full w-full object-contain"
                         draggable="false"
-                        ref={containerRef as React.RefObject<HTMLImageElement>}
+                        paused={paused}
                         src={emojiUrl || ''}
                         style={style}
                         onError={(e): void => {

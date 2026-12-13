@@ -63,6 +63,7 @@ export const UserProfilePicture = ({
                 className={
                     noIndicator ? undefined : STATUS_CUTOUT_CLASSES[size]
                 }
+                paused={!isHovered}
                 size={size}
                 src={src}
                 username={username}

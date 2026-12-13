@@ -2,19 +2,19 @@ import React, { useState } from 'react';
 
 import { useLimitedAnimations } from '@/providers/limitedAnimationsContext';
 import { Box } from '@/ui/primitives/Box';
-import { isAnimatedImageUrl } from '@/utils/animationPreferences';
+import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
+import { Text } from '@/ui/primitives/Text';
+import { isAnimatedImageUrl, isWebpUrl } from '@/utils/animationPreferences';
 import { resolveApiUrl } from '@/utils/apiUrl';
 import { cn } from '@/utils/cn';
 import { getSafeUrl } from '@/utils/proxy';
-
-import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
-import { Text } from '@/ui/primitives/Text';
 
 interface UserProfilePictureIconProps {
     src?: string | null;
     username: string;
     size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
     className?: string;
+    paused?: boolean;
     onClick?: (e: React.MouseEvent) => void;
 }
 
@@ -40,6 +40,7 @@ export const UserProfilePictureIcon = ({
     username,
     size = 'md',
     className,
+    paused = false,
     onClick,
 }: UserProfilePictureIconProps) => {
     const limitedAnimations = useLimitedAnimations();
@@ -74,9 +75,8 @@ export const UserProfilePictureIcon = ({
                     alt={username}
                     className="h-full w-full object-cover"
                     paused={
-                        limitedAnimations
-                            ? isAnimatedImageUrl(iconUrl)
-                            : false
+                        (paused || limitedAnimations) &&
+                        (isAnimatedImageUrl(iconUrl) || isWebpUrl(iconUrl))
                     }
                     src={iconUrl}
                     onError={() => {

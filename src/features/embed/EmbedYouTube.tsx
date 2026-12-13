@@ -1,7 +1,13 @@
+import { useState } from 'react';
+
+import { Play } from 'lucide-react';
+
 import type { Embed } from '@/types/embed';
 import { Link } from '@/ui/primitives/Link';
+import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
+import { getSafeUrl } from '@/utils/proxy';
 
 interface EmbedYouTubeProps {
     embed: Embed;
@@ -11,6 +17,12 @@ interface EmbedYouTubeProps {
     onResize?: () => void;
 }
 
+const withAutoplay = (videoUrl: string): string => {
+    const url = new URL(videoUrl);
+    url.searchParams.set('autoplay', '1');
+    return url.toString();
+};
+
 export const EmbedYouTube = ({
     embed,
     videoUrl,
@@ -19,6 +31,11 @@ export const EmbedYouTube = ({
     onResize,
 }: EmbedYouTubeProps) => {
     const isShorts = embed.url?.includes('/shorts/') ?? false;
+    const [playing, setPlaying] = useState(false);
+    const thumbnailUrl = embed.image?.url
+        ? getSafeUrl(embed.image.url)
+        : undefined;
+    const title = embed.title ?? 'YouTube video';
     return (
         <div
             className={cn(
@@ -114,15 +131,37 @@ export const EmbedYouTube = ({
                         aspectRatio: isShorts ? '9 / 16' : '16 / 9',
                     }}
                 >
-                    <iframe
-                        allowFullScreen
-                        className="absolute inset-0 h-full w-full"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        sandbox="allow-presentation allow-scripts allow-popups"
-                        src={videoUrl}
-                        title={embed.title ?? 'YouTube video'}
-                        onLoad={onResize}
-                    />
+                    {playing ? (
+                        <iframe
+                            allowFullScreen
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            className="absolute inset-0 h-full w-full"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            sandbox="allow-presentation allow-scripts allow-popups"
+                            src={withAutoplay(videoUrl)}
+                            title={title}
+                            onLoad={onResize}
+                        />
+                    ) : (
+                        <Pressable
+                            aria-label={`Play ${title}`}
+                            className="group/play absolute inset-0 flex h-full w-full items-center justify-center bg-black"
+                            onClick={(): void => {
+                                setPlaying(true);
+                            }}
+                        >
+                            {thumbnailUrl ? (
+                                <img
+                                    alt=""
+                                    className="absolute inset-0 h-full w-full object-cover"
+                                    src={thumbnailUrl}
+                                />
+                            ) : null}
+                            <span className="relative flex h-12 w-16 items-center justify-center rounded-xl bg-black/70 text-white transition-colors group-hover/play:bg-black/90">
+                                <Play fill="currentColor" size={24} />
+                            </span>
+                        </Pressable>
+                    )}
                 </div>
             </div>
         </div>

@@ -22,9 +22,11 @@ vi.mock('@/features/chat/MessageItem', () => ({
     MessageItem: ({
         message,
         isHighlighted,
+        onReplyClick,
     }: {
         message: ProcessedChatMessage;
         isHighlighted: boolean;
+        onReplyClick?: (messageId: string) => void;
     }) => (
         <div
             data-highlighted={isHighlighted}
@@ -32,6 +34,15 @@ vi.mock('@/features/chat/MessageItem', () => ({
             id={`message-${message.id}`}
         >
             {message.text}
+            {message.replyTo ? (
+                <button
+                    data-testid={`reply-${message.id}`}
+                    type="button"
+                    onClick={(): void => {
+                        onReplyClick?.(message.replyTo!.id);
+                    }}
+                />
+            ) : null}
         </div>
     ),
 }));
@@ -127,7 +138,7 @@ describe('MessagesList', (): void => {
         }
     });
 
-    it('renders every loaded message, with no windowing', (): void => {
+    it('renders every loaded message while they fit in the window', (): void => {
         render(<MessagesList hasMore={false} messages={mockMessages} />);
 
         expect(screen.getByTestId('message-msg-1')).toBeInTheDocument();
@@ -710,6 +721,135 @@ describe('MessagesList', (): void => {
             });
 
             expect(scroller().scrollTop).toBe(interrupted);
+        });
+    });
+
+    describe('rendered window over long histories', (): void => {
+        const history = Array.from({ length: 300 }, (_, i) => msg(`msg-${i}`));
+        const rendered = (i: number): boolean =>
+            screen.queryByTestId(`message-msg-${i}`) !== null;
+
+        beforeEach((): void => {
+            history.forEach((_, i): void => {
+                offsetTops.set(`message-msg-${i}`, i * 50);
+            });
+        });
+
+        const renderHistory = ({
+            onLoadMore,
+            onAtBottomChange,
+            ref,
+        }: Pick<
+            React.ComponentProps<typeof MessagesList>,
+            'onLoadMore' | 'onAtBottomChange' | 'ref'
+        > = {}) => {
+            const view = render(
+                <MessagesList
+                    hasMore
+                    messages={[]}
+                    ref={ref}
+                    onAtBottomChange={onAtBottomChange}
+                    onLoadMore={onLoadMore}
+                />,
+            );
+            setScrollerGeometry(20000, 800);
+            view.rerender(
+                <MessagesList
+                    hasMore
+                    messages={history}
+                    ref={ref}
+                    onAtBottomChange={onAtBottomChange}
+                    onLoadMore={onLoadMore}
+                />,
+            );
+            return view;
+        };
+
+        it('renders only the newest part of a long history', (): void => {
+            renderHistory();
+            expect(rendered(299)).toBe(true);
+            expect(rendered(179)).toBe(true);
+            expect(rendered(178)).toBe(false);
+            expect(rendered(0)).toBe(false);
+        });
+
+        it('grows toward older messages from memory instead of fetching', (): void => {
+            const onLoadMore = vi.fn();
+            renderHistory({ onLoadMore });
+
+            act((): void => {
+                scrollTo(100);
+            });
+
+            expect(onLoadMore).not.toHaveBeenCalled();
+            expect(rendered(119)).toBe(true);
+            expect(rendered(118)).toBe(false);
+            expect(rendered(299)).toBe(false);
+        });
+
+        it('fetches older messages once the window reaches the oldest loaded', (): void => {
+            const onLoadMore = vi.fn();
+            renderHistory({ onLoadMore });
+
+            for (let i = 0; i < 4; i++) {
+                act((): void => {
+                    scrollTo(100);
+                });
+            }
+
+            expect(rendered(0)).toBe(true);
+            expect(onLoadMore).toHaveBeenCalled();
+        });
+
+        it('is not at the bottom while newer messages are outside the window', (): void => {
+            const onAtBottomChange = vi.fn();
+            renderHistory({ onAtBottomChange });
+            act((): void => {
+                scrollTo(100);
+            });
+
+            scrollTo(19200);
+
+            expect(onAtBottomChange).toHaveBeenLastCalledWith(false);
+        });
+
+        it('scrollToBottom() brings the newest messages back and then settles', (): void => {
+            const handleRef = {
+                current: null as null | {
+                    scrollToBottom: (onSettled?: () => void) => void;
+                },
+            };
+            renderHistory({ ref: handleRef });
+            act((): void => {
+                scrollTo(100);
+            });
+            expect(rendered(299)).toBe(false);
+
+            const onSettled = vi.fn();
+            act((): void => {
+                handleRef.current?.scrollToBottom(onSettled);
+            });
+
+            expect(rendered(299)).toBe(true);
+            expect(onSettled).toHaveBeenCalledTimes(1);
+        });
+
+        it('renders a loaded reply target that was outside the window', (): void => {
+            const replying = {
+                ...msg('msg-299'),
+                replyTo: { id: 'msg-10', user: { id: 'usr-msg-10' }, text: '' },
+            } as unknown as ProcessedChatMessage;
+            const messages = [...history.slice(0, 299), replying];
+            const view = render(<MessagesList hasMore messages={[]} />);
+            setScrollerGeometry(20000, 800);
+            view.rerender(<MessagesList hasMore messages={messages} />);
+            expect(rendered(10)).toBe(false);
+
+            act((): void => {
+                fireEvent.click(screen.getByTestId('reply-msg-299'));
+            });
+
+            expect(rendered(10)).toBe(true);
         });
     });
 });

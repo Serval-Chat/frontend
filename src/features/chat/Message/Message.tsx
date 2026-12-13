@@ -49,6 +49,7 @@ import {
 } from './Message.hooks';
 import type { MessageProps, Role } from './Message.types';
 import { MessageActions } from './MessageActions';
+import { MessageActionsMount } from './MessageActionsMount';
 import { useMessageContextMenu } from './MessageContextMenu';
 import { MessageEmojiPicker } from './MessageEmojiPicker';
 
@@ -118,6 +119,7 @@ export const Message = React.memo(
         const isDeleted = !!message.deletedAt;
 
         const [showProfile, setShowProfile] = React.useState(false);
+        const rowRef = React.useRef<HTMLElement>(null);
         const [showPicker, setShowPicker] = React.useState(false);
         const [isEditing, setIsEditing] = React.useState(false);
         const [, setIsContextMenuOpen] = React.useState(false);
@@ -643,46 +645,51 @@ export const Message = React.memo(
                 </Box>
 
                 {disableActions || isDeleted ? null : (
-                    <Box
-                        className={cn(
-                            'absolute top-0 right-4 z-[var(--z-index-effect-md)] -translate-y-1/2 opacity-0 transition-all group-hover:opacity-100',
-                            showPicker && 'opacity-100',
-                        )}
+                    <MessageActionsMount
+                        keepMounted={showPicker}
+                        rowRef={rowRef}
                     >
-                        <MessageActions
-                            canDelete={canDelete}
-                            canEdit={canEdit}
-                            canPin={canPin}
-                            canReact={!isDeleted}
-                            message={message}
-                            quickReactions={quickReactions}
-                            reactRef={reactRef}
-                            showPicker={showPicker}
-                            onDelete={handleDelete}
-                            onDiscard={handleDiscard}
-                            onEdit={handleEdit}
-                            onQuickReact={handleQuickReact}
-                            onReplyToMessage={
-                                isDeleted ? undefined : onReplyToMessage
-                            }
-                            onRetry={handleRetry}
-                            onTogglePicker={handleTogglePicker}
-                            onTogglePin={handleTogglePin}
-                            onToggleSticky={handleToggleSticky}
-                        />
-
-                        {showPicker ? (
-                            <MessageEmojiPicker
-                                channelId={message.channelId}
-                                coords={pickerCoords}
-                                pickerRef={pickerRef}
-                                serverId={message.serverId}
-                                onClose={handleClosePicker}
-                                onCustomSelect={handleCustomEmojiSelect}
-                                onSelect={handleEmojiSelect}
+                        <Box
+                            className={cn(
+                                'absolute top-0 right-4 z-[var(--z-index-effect-md)] -translate-y-1/2 opacity-0 transition-all group-focus-within:opacity-100 group-hover:opacity-100',
+                                showPicker && 'opacity-100',
+                            )}
+                        >
+                            <MessageActions
+                                canDelete={canDelete}
+                                canEdit={canEdit}
+                                canPin={canPin}
+                                canReact={!isDeleted}
+                                message={message}
+                                quickReactions={quickReactions}
+                                reactRef={reactRef}
+                                showPicker={showPicker}
+                                onDelete={handleDelete}
+                                onDiscard={handleDiscard}
+                                onEdit={handleEdit}
+                                onQuickReact={handleQuickReact}
+                                onReplyToMessage={
+                                    isDeleted ? undefined : onReplyToMessage
+                                }
+                                onRetry={handleRetry}
+                                onTogglePicker={handleTogglePicker}
+                                onTogglePin={handleTogglePin}
+                                onToggleSticky={handleToggleSticky}
                             />
-                        ) : null}
-                    </Box>
+
+                            {showPicker ? (
+                                <MessageEmojiPicker
+                                    channelId={message.channelId}
+                                    coords={pickerCoords}
+                                    pickerRef={pickerRef}
+                                    serverId={message.serverId}
+                                    onClose={handleClosePicker}
+                                    onCustomSelect={handleCustomEmojiSelect}
+                                    onSelect={handleEmojiSelect}
+                                />
+                            ) : null}
+                        </Box>
+                    </MessageActionsMount>
                 )}
             </>
         );
@@ -691,6 +698,8 @@ export const Message = React.memo(
             <Box
                 className={cn(
                     'group relative flex flex-col px-4 py-0.5 transition-all duration-500 hover:bg-white/2',
+                    '[contain-intrinsic-size:auto_64px] [content-visibility:auto] focus-within:[content-visibility:visible] hover:[content-visibility:visible]',
+                    showPicker && '[content-visibility:visible]',
                     isGroupStart ? 'mt-1' : 'mt-0',
                     message.isEphemeral && 'bg-[var(--primary-muted)]/30',
                     isHighlighted &&
@@ -699,6 +708,7 @@ export const Message = React.memo(
                     message._pending === 'sending' && 'opacity-50',
                 )}
                 id={`message-${message.id}`}
+                ref={rowRef}
                 onDoubleClick={handleDoubleClick}
                 onMouseLeave={handleClosePicker}
             >

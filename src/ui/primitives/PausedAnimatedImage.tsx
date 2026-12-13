@@ -2,6 +2,8 @@ import React from 'react';
 
 import { decompressFrames, parseGIF } from 'gifuct-js';
 
+import { isWebpUrl } from '@/utils/animationPreferences';
+
 interface PausedAnimatedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
     fallbackSrc?: string;
     paused: boolean;
@@ -77,13 +79,33 @@ export const PausedAnimatedImage = ({
     ...props
 }: PausedAnimatedImageProps) => {
     const canvasRef = React.useRef<HTMLCanvasElement>(null);
+    const imgRef = React.useRef<HTMLImageElement>(null);
     const [isGif, setIsGif] = React.useState<boolean | null>(null);
+    const isWebp = isWebpUrl(src);
+    const [stillSrc, setStillSrc] = React.useState<string | null>(null);
+    const webpStillDrawn = isWebp && stillSrc === src;
+
+    const drawWebpStill = React.useCallback((): void => {
+        const img = imgRef.current;
+        const canvas = canvasRef.current;
+        if (!src || !img || !canvas || img.naturalWidth === 0) return;
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const context = canvas.getContext('2d');
+        if (!context) return;
+        context.drawImage(img, 0, 0);
+        setStillSrc(src);
+    }, [src]);
+
+    React.useEffect(() => {
+        if (paused && isWebp && imgRef.current?.complete) drawWebpStill();
+    }, [paused, isWebp, drawWebpStill]);
     const [firstFrameDrawn, setFirstFrameDrawn] = React.useState(false);
     const [failedToLoad, setFailedToLoad] = React.useState(false);
 
     // react-doctor-disable-next-line react-doctor/no-fetch-in-effect, react-doctor/no-effect-event-handler
     React.useEffect(() => {
-        if (!src || !paused) return;
+        if (!src || !paused || isWebp) return;
 
         let cancelled = false;
 
@@ -132,27 +154,44 @@ export const PausedAnimatedImage = ({
         return () => {
             cancelled = true;
         };
-    }, [paused, src, isGif]);
+    }, [paused, src, isGif, isWebp]);
 
-    const showImg =
-        !paused ||
-        isGif === false ||
-        (isGif === true && !firstFrameDrawn) ||
-        isGif === null;
+    const showImg = isWebp
+        ? !paused || !webpStillDrawn
+        : !paused ||
+          isGif === false ||
+          (isGif === true && !firstFrameDrawn) ||
+          isGif === null;
 
     return (
         <>
             <img
                 alt={alt}
                 className={className}
+                ref={imgRef}
                 src={isGif === false && failedToLoad ? fallbackSrc || src : src}
                 style={{ ...style, display: showImg ? undefined : 'none' }}
                 onError={() => {
                     setFailedToLoad(true);
                 }}
-                onLoad={onLoad}
+                onLoad={(event) => {
+                    if (paused && isWebp) drawWebpStill();
+                    onLoad?.(event);
+                }}
                 {...props}
             />
+            {isWebp ? (
+                <canvas
+                    aria-label={alt}
+                    className={className}
+                    ref={canvasRef}
+                    role={alt ? 'img' : undefined}
+                    style={{
+                        ...style,
+                        display: paused && webpStillDrawn ? undefined : 'none',
+                    }}
+                />
+            ) : null}
             {paused && isGif === true ? (
                 <canvas
                     aria-label={alt}

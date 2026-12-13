@@ -1,3 +1,5 @@
+import { isTauri } from '@/utils/tauri';
+
 const LOCAL_API_HOSTS = new Set(['localhost', '127.0.0.1']);
 
 export const getConfiguredApiBaseUrl = (): string =>
@@ -10,7 +12,7 @@ export const getWebBaseUrl = (): string =>
     );
 
 const isLocalDevApiBaseUrl = (baseUrl: string): boolean => {
-    if (!import.meta.env.DEV || baseUrl === '') return false;
+    if (!import.meta.env.DEV || isTauri() || baseUrl === '') return false;
 
     try {
         const parsed = new URL(baseUrl);

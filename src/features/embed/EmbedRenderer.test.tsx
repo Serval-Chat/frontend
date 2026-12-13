@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import type { MessagePayload } from '@/types/embed';
@@ -12,8 +12,11 @@ vi.mock('@/api/users/users.queries', () => ({
 const renderPayload = (payload: MessagePayload): HTMLElement =>
     render(<EmbedRenderer payload={payload} />).container;
 
+const playButton = (container: HTMLElement): HTMLElement | null =>
+    container.querySelector('button[aria-label^="Play"]');
+
 describe('EmbedRenderer video/youtube embeds', (): void => {
-    it('renders an iframe for a safe youtube.com embed URL', (): void => {
+    it('renders a click-to-play iframe for a safe youtube.com embed URL', (): void => {
         const container = renderPayload({
             embeds: [
                 {
@@ -23,10 +26,11 @@ describe('EmbedRenderer video/youtube embeds', (): void => {
             ],
         });
 
+        fireEvent.click(playButton(container)!);
         const iframe = container.querySelector('iframe');
         expect(iframe).not.toBeNull();
         expect(iframe?.getAttribute('src')).toBe(
-            'https://www.youtube.com/embed/abc123',
+            'https://www.youtube.com/embed/abc123?autoplay=1',
         );
     });
 
@@ -41,6 +45,7 @@ describe('EmbedRenderer video/youtube embeds', (): void => {
         });
 
         expect(container.querySelector('iframe')).toBeNull();
+        expect(playButton(container)).toBeNull();
     });
 
     it('does not render an iframe for a youtube-type embed with a javascript: URL', (): void => {
@@ -54,6 +59,7 @@ describe('EmbedRenderer video/youtube embeds', (): void => {
         });
 
         expect(container.querySelector('iframe')).toBeNull();
+        expect(playButton(container)).toBeNull();
     });
 
     it('renders a video element for a safe https video URL', (): void => {

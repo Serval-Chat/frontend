@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { rmSync } from 'fs';
+import { appendFileSync, mkdirSync, rmSync } from 'fs';
 import path from 'path';
 import { type Plugin, defineConfig, loadEnv } from 'vite';
 
@@ -11,9 +11,10 @@ export default defineConfig(({ mode }) => {
     const apiTarget = env.VITE_API_BASE_URL || 'http://127.0.0.1:3000';
     const hasPackage = (id: string, packageName: string): boolean =>
         id.includes(`/node_modules/${packageName}/`);
+    const isTauriBuild = Boolean(process.env.TAURI_ENV_PLATFORM);
     const reactScanDev: Plugin = {
         name: 'react-scan-dev',
-        apply: 'serve',
+        apply: (_, { command }) => command === 'serve' && !isTauriBuild,
         transformIndexHtml: {
             order: 'pre',
             handler: () => [
@@ -28,8 +29,47 @@ export default defineConfig(({ mode }) => {
             ],
         },
     };
-
-    const isTauriBuild = Boolean(process.env.TAURI_ENV_PLATFORM);
+    const perfLogDir = path.resolve(__dirname, 'perf-logs');
+    const perfLog: Plugin = {
+        name: 'perf-log',
+        apply: 'serve',
+        configureServer: (server) => {
+            server.middlewares.use('/__perf-log', (req, res) => {
+                if (req.method !== 'POST') {
+                    res.statusCode = 405;
+                    res.end();
+                    return;
+                }
+                let body = '';
+                req.on('data', (chunk: Buffer) => {
+                    body += chunk.toString();
+                    if (body.length > 4096) req.destroy();
+                });
+                req.on('end', () => {
+                    try {
+                        const record: unknown = JSON.parse(body);
+                        if (
+                            typeof record !== 'object' ||
+                            record === null ||
+                            Array.isArray(record)
+                        ) {
+                            throw new Error('not an object');
+                        }
+                        mkdirSync(perfLogDir, { recursive: true });
+                        const day = new Date().toISOString().slice(0, 10);
+                        appendFileSync(
+                            path.join(perfLogDir, `perf-${day}.jsonl`),
+                            `${JSON.stringify(record)}\n`,
+                        );
+                        res.statusCode = 204;
+                    } catch {
+                        res.statusCode = 400;
+                    }
+                    res.end();
+                });
+            });
+        },
+    };
     const tauriWebOnlyFiles = [
         'emoji-sheet.png',
         'sw.js',
@@ -63,9 +103,16 @@ export default defineConfig(({ mode }) => {
     };
 
     return {
-        plugins: [reactScanDev, react(), tailwindcss(), stripWebOnlyFromTauri],
+        plugins: [
+            perfLog,
+            reactScanDev,
+            react(),
+            tailwindcss(),
+            stripWebOnlyFromTauri,
+        ],
         server: {
             host: '0.0.0.0',
+            strictPort: isTauriBuild,
             proxy: {
                 '/api': {
                     target: apiTarget,

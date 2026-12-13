@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useEmoji } from '@/api/emojis/emojis.queries';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
@@ -104,5 +104,86 @@ describe('ParsedEmoji', () => {
         } as unknown as ReturnType<typeof useEmoji>);
         rerender(<ParsedEmoji isLarge nonInteractive emojiId="e1" />);
         expect(screen.getByAltText('party').className).toContain('h-16');
+    });
+});
+
+describe('ParsedEmoji animation', () => {
+    let windowFocused = true;
+
+    beforeEach(() => {
+        windowFocused = true;
+        vi.mocked(useEmoji).mockReturnValue({
+            data: {
+                id: 'e1',
+                name: 'party',
+                imageUrl: '/emoji/e1.webp',
+                serverId: 's1',
+            },
+            isLoading: false,
+        } as unknown as ReturnType<typeof useEmoji>);
+        vi.spyOn(document, 'hasFocus').mockImplementation(
+            (): boolean => windowFocused,
+        );
+        vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+            drawImage: vi.fn(),
+        } as unknown as CanvasRenderingContext2D);
+        vi.spyOn(
+            HTMLImageElement.prototype,
+            'naturalWidth',
+            'get',
+        ).mockReturnValue(64);
+        vi.spyOn(
+            HTMLImageElement.prototype,
+            'naturalHeight',
+            'get',
+        ).mockReturnValue(64);
+        vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(
+            true,
+        );
+    });
+
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
+    it('keeps emoji in a message still until the message is hovered', () => {
+        let rowHovered = false;
+        const matches = Element.prototype.matches;
+        vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
+            this: Element,
+            selector: string,
+        ): boolean {
+            if (selector === ':hover') return rowHovered;
+            return matches.call(this, selector);
+        });
+        const { container } = render(
+            <div id="message-m1">
+                <ParsedEmoji emojiId="e1" />
+            </div>,
+        );
+        const row = container.firstElementChild!;
+        const img = screen.getByAltText('party');
+        fireEvent.load(img);
+        expect(img.style.display).toBe('none');
+
+        rowHovered = true;
+        fireEvent.mouseEnter(row);
+        expect(img.style.display).toBe('');
+
+        rowHovered = false;
+        fireEvent.mouseLeave(row);
+        expect(img.style.display).toBe('none');
+    });
+
+    it('animates emoji outside messages until the window loses focus', () => {
+        render(<ParsedEmoji emojiId="e1" />);
+        const img = screen.getByAltText('party');
+        expect(img.style.display).toBe('');
+
+        windowFocused = false;
+        act((): void => {
+            window.dispatchEvent(new Event('blur'));
+        });
+        expect(img.style.display).toBe('none');
     });
 });

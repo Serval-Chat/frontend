@@ -27,3 +27,4 @@ dist-ssr
 releases/
 
 google-services.json
+perf-logs/

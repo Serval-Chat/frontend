@@ -40,6 +40,7 @@ import type {
     MessageChannelData,
     MessagePermissionFlags,
 } from './Message/Message.types';
+import { getMessageWindow } from './messageWindow';
 
 export interface MessagesListHandle {
     scrollToBottom: (onSettled?: () => void) => void;
@@ -80,6 +81,7 @@ export interface MessagesListProps {
 const AT_BOTTOM_TOLERANCE_PX = 2;
 const LOAD_MORE_TRIGGER_PX = 500;
 const CORRECTION_THRESHOLD_PX = 1;
+const WINDOW_EDGE_PX = 1200;
 
 const maxScrollTop = (el: HTMLElement): number =>
     Math.max(0, el.scrollHeight - el.clientHeight);
@@ -106,13 +108,15 @@ type VirtualItemData =
           type: 'message';
           message: ProcessedChatMessage;
           prevMessage?: ProcessedChatMessage;
+          index: number;
       }
     | {
           type: 'blocked-group';
           messages: ProcessedChatMessage[];
           id: string;
+          index: number;
       }
-    | { type: 'date-separator'; date: string; id: string }
+    | { type: 'date-separator'; date: string; id: string; index: number }
     | { type: 'loader-older' }
     | { type: 'loader-newer' };
 
@@ -243,16 +247,36 @@ export const MessagesList = React.memo(
 
         const [hasSettled, setHasSettled] = useState(false);
 
-        const items = useMemo((): VirtualItemData[] => {
+        const [windowCenterId, setWindowCenterId] = useState<string | null>(
+            null,
+        );
+        const [windowHighlightId, setWindowHighlightId] = useState(
+            activeHighlightId ?? null,
+        );
+        if ((activeHighlightId ?? null) !== windowHighlightId) {
+            setWindowHighlightId(activeHighlightId ?? null);
+            setWindowCenterId(null);
+        }
+        const [, startWindowTransition] = useTransition();
+        const centerId = windowCenterId ?? activeHighlightId ?? null;
+        const { start: windowStart, end: windowEnd } = useMemo(
+            () =>
+                getMessageWindow(
+                    messages.length,
+                    centerId
+                        ? messages.findIndex((m): boolean => m.id === centerId)
+                        : null,
+                ),
+            [messages, centerId],
+        );
+        const windowAtOldest = windowStart === 0;
+        const windowAtNewest = windowEnd === messages.length;
+
+        const messageItems = useMemo((): VirtualItemData[] => {
             const list: VirtualItemData[] = [];
 
-            if (hasMore) {
-                list.push({ type: 'loader-older' });
-            } else if (selectedChannel || friendUser) {
-                list.push({ type: 'channel-start' });
-            }
-
             let currentBlockedGroup: ProcessedChatMessage[] = [];
+            let blockedGroupIndex = 0;
             let prevMsg: ProcessedChatMessage | undefined;
 
             const flushBlockedGroup = (): void => {
@@ -262,11 +286,12 @@ export const MessagesList = React.memo(
                     messages: [...currentBlockedGroup],
                     // safe: guarded by the length === 0 early-return above.
                     id: `blocked-${currentBlockedGroup[0]!.id}`,
+                    index: blockedGroupIndex,
                 });
                 currentBlockedGroup = [];
             };
 
-            for (const msg of messages) {
+            for (const [index, msg] of messages.entries()) {
                 const senderBlocks = blocks[msg.senderId] || 0;
                 const isSenderBlocked = !!(
                     senderBlocks & BlockFlags.HIDE_MESSAGES
@@ -280,6 +305,9 @@ export const MessagesList = React.memo(
                     );
 
                 if (isSenderBlocked || isReplyToBlocked) {
+                    if (currentBlockedGroup.length === 0) {
+                        blockedGroupIndex = index;
+                    }
                     currentBlockedGroup.push(msg);
                 } else {
                     flushBlockedGroup();
@@ -291,6 +319,7 @@ export const MessagesList = React.memo(
                             type: 'date-separator',
                             date: msg.createdAt,
                             id: `date-${msg.id}`,
+                            index,
                         });
                     }
                     const lastItem = list.at(-1);
@@ -301,6 +330,7 @@ export const MessagesList = React.memo(
                             lastItem?.type === 'message'
                                 ? lastItem.message
                                 : undefined,
+                        index,
                     });
                 }
 
@@ -309,14 +339,37 @@ export const MessagesList = React.memo(
 
             flushBlockedGroup();
 
-            if (hasMoreNewer) {
+            return list;
+        }, [messages, blocks]);
+
+        const items = useMemo((): VirtualItemData[] => {
+            const list: VirtualItemData[] = [];
+            if (windowAtOldest) {
+                if (hasMore) {
+                    list.push({ type: 'loader-older' });
+                } else if (selectedChannel || friendUser) {
+                    list.push({ type: 'channel-start' });
+                }
+            }
+            for (const item of messageItems) {
+                if (
+                    'index' in item &&
+                    item.index >= windowStart &&
+                    item.index < windowEnd
+                ) {
+                    list.push(item);
+                }
+            }
+            if (windowAtNewest && hasMoreNewer) {
                 list.push({ type: 'loader-newer' });
             }
-
             return list;
         }, [
-            messages,
-            blocks,
+            messageItems,
+            windowStart,
+            windowEnd,
+            windowAtOldest,
+            windowAtNewest,
             hasMore,
             hasMoreNewer,
             selectedChannel,
@@ -414,32 +467,66 @@ export const MessagesList = React.memo(
             prevMessageCountForNewerRef.current = messages.length;
         }, [isLoadingMoreNewer, messages.length, hasMoreNewer]);
 
+        const fetchOlder = !!hasMore && windowAtOldest;
+        const fetchNewer = !!hasMoreNewer && windowAtNewest;
         const onLoadMoreRef = useRef(onLoadMore);
-        const loadMoreStateRef = useRef({ hasMore, isLoadingMore });
+        const loadMoreStateRef = useRef({
+            hasMore: fetchOlder,
+            isLoadingMore,
+        });
         const onLoadMoreNewerRef = useRef(onLoadMoreNewer);
         const loadMoreNewerStateRef = useRef({
-            hasMoreNewer,
+            hasMoreNewer: fetchNewer,
             isLoadingMoreNewer,
         });
+        const windowStateRef = useRef({ windowAtOldest, windowAtNewest });
         useLayoutEffect((): void => {
             onLoadMoreRef.current = onLoadMore;
-            loadMoreStateRef.current = { hasMore, isLoadingMore };
+            loadMoreStateRef.current = { hasMore: fetchOlder, isLoadingMore };
             onLoadMoreNewerRef.current = onLoadMoreNewer;
             loadMoreNewerStateRef.current = {
-                hasMoreNewer,
+                hasMoreNewer: fetchNewer,
                 isLoadingMoreNewer,
             };
+            windowStateRef.current = { windowAtOldest, windowAtNewest };
         });
 
         const syncScrollState = useCallback((): void => {
             const el = scrollerElRef.current;
             if (!el) return;
             const atBottom =
+                windowStateRef.current.windowAtNewest &&
                 maxScrollTop(el) - el.scrollTop <= AT_BOTTOM_TOLERANCE_PX;
             pinnedRef.current = atBottom && !activeHighlightId;
             setIsAtBottom(pinnedRef.current);
             captureAnchor();
         }, [activeHighlightId, captureAnchor]);
+
+        const windowCenterIdRef = useRef(windowCenterId);
+        useLayoutEffect((): void => {
+            windowCenterIdRef.current = windowCenterId;
+        });
+        const recenterWindow = useCallback((el: HTMLElement): void => {
+            if (pinnedRef.current) {
+                if (windowCenterIdRef.current !== null) {
+                    setWindowCenterId(null);
+                }
+                return;
+            }
+            const anchorId = anchorRef.current?.id;
+            if (!anchorId) return;
+            const { windowAtOldest: atOldest, windowAtNewest: atNewest } =
+                windowStateRef.current;
+            const nearTop = !atOldest && el.scrollTop < WINDOW_EDGE_PX;
+            const nearBottom =
+                !atNewest && maxScrollTop(el) - el.scrollTop < WINDOW_EDGE_PX;
+            if (windowCenterIdRef.current === null || nearTop || nearBottom) {
+                windowCenterIdRef.current = anchorId;
+                startWindowTransition((): void => {
+                    setWindowCenterId(anchorId);
+                });
+            }
+        }, []);
 
         const handleScroll = useCallback((): void => {
             const el = scrollerElRef.current;
@@ -447,6 +534,7 @@ export const MessagesList = React.memo(
             if (springRef.current?.isAnimating()) return;
 
             syncScrollState();
+            recenterWindow(el);
 
             if (el.scrollTop > LOAD_MORE_TRIGGER_PX) {
                 loadMorePausedRef.current = false;
@@ -473,7 +561,7 @@ export const MessagesList = React.memo(
                     onLoadMoreNewerRef.current?.();
                 }
             }
-        }, [syncScrollState]);
+        }, [syncScrollState, recenterWindow]);
 
         const cancelSpring = useCallback((): void => {
             if (!springRef.current?.isAnimating()) return;
@@ -624,6 +712,14 @@ export const MessagesList = React.memo(
             };
         }, [cancelSpring]);
 
+        const pendingSettleRef = useRef<(() => void) | null>(null);
+        useLayoutEffect((): void => {
+            if (!windowAtNewest || !pendingSettleRef.current) return;
+            const onSettled = pendingSettleRef.current;
+            pendingSettleRef.current = null;
+            onSettled();
+        }, [windowAtNewest]);
+
         const scrollToBottom = useCallback(
             (onSettled?: () => void): void => {
                 const el = scrollerElRef.current;
@@ -634,6 +730,12 @@ export const MessagesList = React.memo(
                 pinnedRef.current = true;
                 anchorRef.current = null;
                 setIsAtBottom(true);
+                if (!windowStateRef.current.windowAtNewest) {
+                    windowCenterIdRef.current = null;
+                    setWindowCenterId(null);
+                    pendingSettleRef.current = onSettled ?? null;
+                    return;
+                }
                 springTo(maxScrollTop(el), onSettled);
             },
             [springTo],
@@ -650,29 +752,54 @@ export const MessagesList = React.memo(
             onReplyClickRef.current = onReplyClick;
         });
 
-        const handleReplyClick = useCallback(
-            (messageId: string): void => {
+        const springToMessage = useCallback(
+            (messageId: string): boolean => {
                 const el = scrollerElRef.current;
                 const node = el?.querySelector<HTMLElement>(
                     `[id="message-${CSS.escape(messageId)}"]`,
                 );
-                if (el && node) {
+                if (!el || !node) return false;
+                pinnedRef.current = false;
+                springTo(
+                    Math.max(
+                        0,
+                        node.offsetTop -
+                            el.clientHeight / 2 +
+                            node.offsetHeight / 2,
+                    ),
+                );
+                startTransitionHighlight((): void => {
+                    setInternalHighlightId(messageId);
+                });
+                return true;
+            },
+            [springTo],
+        );
+
+        const messagesRef = useRef(messages);
+        const pendingReplyRef = useRef<string | null>(null);
+        useLayoutEffect((): void => {
+            messagesRef.current = messages;
+            const pending = pendingReplyRef.current;
+            if (pending && springToMessage(pending)) {
+                pendingReplyRef.current = null;
+            }
+        });
+
+        const handleReplyClick = useCallback(
+            (messageId: string): void => {
+                if (
+                    !springToMessage(messageId) &&
+                    messagesRef.current.some((m): boolean => m.id === messageId)
+                ) {
                     pinnedRef.current = false;
-                    springTo(
-                        Math.max(
-                            0,
-                            node.offsetTop -
-                                el.clientHeight / 2 +
-                                node.offsetHeight / 2,
-                        ),
-                    );
-                    startTransitionHighlight((): void => {
-                        setInternalHighlightId(messageId);
-                    });
+                    pendingReplyRef.current = messageId;
+                    windowCenterIdRef.current = messageId;
+                    setWindowCenterId(messageId);
                 }
                 onReplyClickRef.current?.(messageId);
             },
-            [springTo],
+            [springToMessage],
         );
 
         const renderItem = (item: VirtualItemData): React.ReactNode => {

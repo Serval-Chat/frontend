@@ -18,6 +18,9 @@ import '@/sentry';
 import '@/styles/index.css';
 import { ToastProvider } from '@/ui/primitives/Toast';
 import { hasAuthToken } from '@/utils/authToken';
+import { isTauri } from '@/utils/tauri';
+
+if (isTauri()) document.documentElement.classList.add('tauri');
 
 globalThis.addEventListener('auth-change', (): void => {
     if (!hasAuthToken()) {
@@ -31,6 +34,15 @@ if (
 ) {
     void import('@/dev/wcagProfiler').then((m): void => {
         m.startWcagProfiler(import.meta.env);
+    });
+}
+
+if (
+    import.meta.env.DEV &&
+    import.meta.env.VITE_ENABLE_PERF_MONITOR !== 'false'
+) {
+    void import('@/dev/perfMonitor').then((m): void => {
+        m.startPerfMonitor();
     });
 }
 
