@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { MessageAttachment } from '@/api/chat/chat.types';
 import { FileEmbed } from '@/features/chat/FileEmbed';
@@ -33,12 +33,9 @@ vi.mock('@/api/files/files.queries', () => ({
     }),
 }));
 
-vi.mock(
-    '@/ui/primitives/ImageLightbox',
-    (): { ImageLightbox: () => null } => ({
-        ImageLightbox: (): null => null,
-    }),
-);
+vi.mock('@/ui/primitives/ImageLightbox', (): { ImageLightbox: () => null } => ({
+    ImageLightbox: (): null => null,
+}));
 
 vi.mock('@/features/messages/CodeBlock', () => ({
     CodeBlock: ({ content }: { content: string }) => (
@@ -49,6 +46,10 @@ vi.mock('@/features/messages/CodeBlock', () => ({
 beforeEach((): void => {
     useFileContentMock.mockClear();
     useProxyContentMock.mockClear();
+});
+
+afterEach((): void => {
+    vi.unstubAllEnvs();
 });
 
 const imageAttachment: MessageAttachment = {
@@ -85,6 +86,17 @@ describe('FileEmbed', (): void => {
         fireEvent.load(image);
 
         expect(onResize).toHaveBeenCalled();
+    });
+
+    it('loads attachments from the configured API host, not the page origin', (): void => {
+        vi.stubEnv('VITE_API_BASE_URL', 'https://api.example.test/');
+
+        render(<FileEmbed attachment={imageAttachment} />);
+
+        expect(screen.getByRole('img', { name: 'image.png' })).toHaveAttribute(
+            'src',
+            'https://api.example.test/api/v1/files/download/image-1',
+        );
     });
 
     it('sizes spoiler placeholders from attachment dimensions', (): void => {
@@ -204,9 +216,7 @@ describe('FileEmbed', (): void => {
             name: 'small.txt',
             size: 80,
         };
-        const { unmount } = render(
-            <FileEmbed attachment={smallAttachment} />,
-        );
+        const { unmount } = render(<FileEmbed attachment={smallAttachment} />);
         const smallLineCount = screen.getAllByTestId(
             'code-embed-skeleton-line',
         ).length;

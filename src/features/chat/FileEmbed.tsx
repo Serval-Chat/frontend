@@ -26,6 +26,7 @@ import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
 import { Text } from '@/ui/primitives/Text';
 import { isAnimatedImageUrl } from '@/utils/animationPreferences';
+import { getConfiguredApiBaseUrl } from '@/utils/apiBaseUrl';
 import { cn } from '@/utils/cn';
 import { getSafeUrl, isInternalUrl } from '@/utils/proxy';
 import { svgDataUrl } from '@/utils/svgDataUrl';
@@ -45,7 +46,7 @@ export const FileEmbed = ({ url, attachment, onResize }: FileEmbedProps) => {
     const attachmentUrl =
         attachment === undefined
             ? undefined
-            : `/api/v1/files/download/${encodeURIComponent(attachment.attachmentId)}${attachment.spoiler === true ? '#spoiler' : ''}`;
+            : `${getConfiguredApiBaseUrl()}/api/v1/files/download/${encodeURIComponent(attachment.attachmentId)}${attachment.spoiler === true ? '#spoiler' : ''}`;
     const resolvedUrl = attachmentUrl ?? url;
     const baseUrl = (resolvedUrl ?? '').split('#')[0] ?? '';
     const isLocal =
