@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Download, ExternalLink, Maximize } from 'lucide-react';
 
 import { buildGodboltUrl, getGodboltLanguageId } from '@/lib/godbolt';
-import { addToCache, getCachedHighlight } from '@/lib/syntax-highlighter';
+import { addToCache, getCachedHighlight } from '@/lib/syntaxHighlightCache';
 import { Button } from '@/ui/primitives/Button';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';

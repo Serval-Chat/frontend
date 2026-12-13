@@ -1,8 +1,8 @@
 import React, { useMemo, useRef } from 'react';
 
 import { Check, Eye, EyeOff, X } from 'lucide-react';
-import { getIcon } from 'material-file-icons';
 
+import { useFileIconLookup } from '@/features/chat/hooks/useFileIconLookup';
 import type { QueuedFile } from '@/features/chat/hooks/useFileQueue';
 import { formatFileSize } from '@/lib/autosizer';
 import { Box } from '@/ui/primitives/Box';
@@ -53,10 +53,10 @@ const FileQueueItem = ({
 }) => {
     const isImage = file.file.type.startsWith('image/');
     const previewRef = useRef<HTMLImageElement>(null);
+    const getFileIcon = useFileIconLookup();
     const fileTypeIcon = useMemo(
-        (): ReturnType<typeof getIcon> | undefined =>
-            isImage ? undefined : getIcon(file.file.name),
-        [file.file.name, isImage],
+        () => (isImage ? undefined : getFileIcon?.(file.file.name)),
+        [file.file.name, isImage, getFileIcon],
     );
 
     React.useLayoutEffect((): (() => void) | undefined => {

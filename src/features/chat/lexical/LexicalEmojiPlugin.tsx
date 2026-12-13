@@ -4,7 +4,7 @@ import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext
 import { TextNode } from 'lexical';
 
 import { $createChipNode } from '@/features/chat/lexical/ChipNode';
-import { emojiRegex } from '@/utils/emoji';
+import { findEmoji } from '@/utils/emoji';
 
 /**
  * @description A Lexical plugin that automatically transforms Unicode emojis into ChipNodes.
@@ -15,10 +15,10 @@ export const LexicalEmojiPlugin = (): null => {
     useEffect((): (() => void) => {
         const emojiTransform = (node: TextNode): void => {
             const text = node.getTextContent();
-            const match = emojiRegex.exec(text);
+            const match = findEmoji(text);
 
             if (match) {
-                const emoji = match[0];
+                const { emoji } = match;
                 const startIndex = match.index;
                 const endIndex = startIndex + emoji.length;
 

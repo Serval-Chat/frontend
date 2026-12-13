@@ -1,10 +1,9 @@
 import React, { memo, useEffect, useState } from 'react';
 
+import { addToCache, getCachedHighlight } from '@/lib/syntaxHighlightCache';
 import { customSyntaxTheme } from '@/styles/syntax-theme';
-import { addToCache, getCachedHighlight } from '@/lib/syntax-highlighter';
-import SyntaxWorker from '@/workers/syntax.worker?worker';
-
 import { Modal } from '@/ui/primitives/Modal';
+import SyntaxWorker from '@/workers/syntax.worker?worker';
 
 interface CodeModalProps {
     isOpen: boolean;
@@ -44,7 +43,8 @@ export const AstRenderer = memo(
                     );
                 }
                 if (node.type === 'element' && node.tagName) {
-                    const Tag = node.tagName as keyof React.JSX.IntrinsicElements;
+                    const Tag =
+                        node.tagName as keyof React.JSX.IntrinsicElements;
                     const className = node.properties?.className?.join(' ');
 
                     let style = {};

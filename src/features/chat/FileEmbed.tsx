@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { Download, EyeOff, File as FileIcon } from 'lucide-react';
-import { getIcon } from 'material-file-icons';
 
 import type { MessageAttachment } from '@/api/chat/chat.types';
 import {
@@ -11,6 +10,7 @@ import {
     useProxyMetadata,
 } from '@/api/files/files.queries';
 import type { FileMetadata, ProxyMetadata } from '@/api/files/files.types';
+import { useFileIconLookup } from '@/features/chat/hooks/useFileIconLookup';
 import {
     getMediaBoxStyle,
     getMediaDimensions,
@@ -41,6 +41,7 @@ const CODE_PREVIEW_MAX_LINES = 30;
 
 export const FileEmbed = ({ url, attachment, onResize }: FileEmbedProps) => {
     const limitedAnimations = useLimitedAnimations();
+    const getFileIcon = useFileIconLookup();
     const attachmentUrl =
         attachment === undefined
             ? undefined
@@ -281,7 +282,7 @@ export const FileEmbed = ({ url, attachment, onResize }: FileEmbedProps) => {
     }
 
     // Generic file rendering
-    const fileTypeIcon = displayName ? getIcon(displayName) : undefined;
+    const fileTypeIcon = displayName ? getFileIcon?.(displayName) : undefined;
     const archiveExtension =
         fileTypeIcon?.name === 'zip'
             ? displayName?.split('.').pop()?.toUpperCase().slice(0, 4)

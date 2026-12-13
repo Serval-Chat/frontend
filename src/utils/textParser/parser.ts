@@ -1,6 +1,6 @@
 import { FLAGS } from '@/flags';
 import { censorText } from '@/utils/censorship';
-import { emojiRegex } from '@/utils/emoji';
+import { matchEmojiAt } from '@/utils/emoji';
 import { serchatOriginPattern } from '@/utils/serchatHosts';
 
 import {
@@ -9,7 +9,6 @@ import {
     type ParserFeature as ParserFeatureType,
 } from './types';
 
-const STARTS_WITH_EMOJI_REGEX = new RegExp('^' + emojiRegex.source);
 const featureSetCache = new WeakMap<
     readonly ParserFeatureType[],
     ReadonlySet<ParserFeatureType>
@@ -826,12 +825,9 @@ class TextParser {
     }
 
     private tryParseUnicodeEmoji(): ASTNode | null {
-        // Optimization: use slice to create a substring for matching
-        const remaining = this.text.slice(this.index);
-        const match = remaining.match(STARTS_WITH_EMOJI_REGEX);
+        const content = matchEmojiAt(this.text, this.index);
 
-        if (match) {
-            const content = match[0];
+        if (content) {
             this.index += content.length;
             return { type: 'unicode_emoji', content };
         }

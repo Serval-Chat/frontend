@@ -128,7 +128,6 @@ export const categoryIconMap: Record<string, EmojiData | undefined> = {
     ),
 };
 
-
 const TOTAL_COLS = 62;
 const TOTAL_ROWS = 62;
 
@@ -148,15 +147,12 @@ export const getSpriteStyle = (emoji?: {
     };
 };
 
-
 export const getUnicode = (emoji: { unified: string }): string =>
     String.fromCodePoint(
         ...emoji.unified.split('-').map((u): number => Number.parseInt(u, 16)),
     );
 
-
 export const emojiMap = new Map<string, EmojiData>();
-const emojiUnicodeList: string[] = [];
 
 for (const emoji of emojiData as EmojiData[]) {
     if (!emoji.has_img_apple) continue;
@@ -164,7 +160,6 @@ for (const emoji of emojiData as EmojiData[]) {
     const unicode = getUnicode(emoji);
     if (!emojiMap.has(unicode)) {
         emojiMap.set(unicode, emoji);
-        emojiUnicodeList.push(unicode);
     }
 
     if (emoji.non_qualified) {
@@ -175,7 +170,6 @@ for (const emoji of emojiData as EmojiData[]) {
         );
         if (!emojiMap.has(nqUnicode)) {
             emojiMap.set(nqUnicode, emoji);
-            emojiUnicodeList.push(nqUnicode);
         }
     }
 
@@ -190,19 +184,35 @@ for (const emoji of emojiData as EmojiData[]) {
                     sheet_x: sv.sheet_x,
                     sheet_y: sv.sheet_y,
                 });
-                emojiUnicodeList.push(svUnicode);
             }
         }
     }
 }
 
-emojiUnicodeList.sort((a, b): number => b.length - a.length);
+let maxEmojiLength = 0;
+const emojiFirstCodeUnits = new Set<number>();
+for (const unicode of emojiMap.keys()) {
+    maxEmojiLength = Math.max(maxEmojiLength, unicode.length);
+    emojiFirstCodeUnits.add(unicode.charCodeAt(0));
+}
 
-// Escape special regex characters
-const escapeRegex = (string: string): string =>
-    string.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
+// this is faster on jscore
+export const matchEmojiAt = (text: string, index: number): string | null => {
+    if (!emojiFirstCodeUnits.has(text.charCodeAt(index))) return null;
+    const longest = Math.min(maxEmojiLength, text.length - index);
+    for (let length = longest; length > 0; length--) {
+        const candidate = text.slice(index, index + length);
+        if (emojiMap.has(candidate)) return candidate;
+    }
+    return null;
+};
 
-// Create a regex that matches any of the emojis
-export const emojiRegex = new RegExp(
-    `(${emojiUnicodeList.map((unicode): string => escapeRegex(unicode)).join('|')})`,
-);
+export const findEmoji = (
+    text: string,
+): { emoji: string; index: number } | null => {
+    for (let index = 0; index < text.length; index++) {
+        const emoji = matchEmojiAt(text, index);
+        if (emoji) return { emoji, index };
+    }
+    return null;
+};
