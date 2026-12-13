@@ -55,7 +55,7 @@ export const MessageHeader = React.memo(
         if (!isGroupStart) return null;
 
         return (
-            <Box className="mb-0.5 flex items-baseline gap-2">
+            <Box className="flex items-baseline gap-2">
                 <Box
                     className={cn(
                         onClickName &&
