@@ -49,7 +49,7 @@ export const StickyMessageBar = ({
     const dispatch = useAppDispatch();
     const [viewState, setViewState] = useState<ViewState>('expanded');
     const contentRef = React.useRef<HTMLDivElement>(null);
-    const lastStickyId = React.useRef<string | null>(null);
+    const userToggledRef = React.useRef(false);
 
     const { data: pins } = usePinnedMessages(serverId, channelId);
     const { data: members } = useMembers(serverId, { enabled: !!serverId });
@@ -92,18 +92,27 @@ export const StickyMessageBar = ({
         } as ProcessedChatMessage;
     }, [pins, members, serverRoles, serverId, channelId]);
 
-    React.useLayoutEffect((): void => {
-        if (!latestSticky) return;
+    const stickyId = latestSticky?.id;
 
-        if (lastStickyId.current !== latestSticky.id) {
-            if (contentRef.current && contentRef.current.scrollHeight > 80) {
-                setViewState('compact');
-            } else {
-                setViewState('expanded');
-            }
-            lastStickyId.current = latestSticky.id;
-        }
-    }, [latestSticky]);
+    // The message can still grow after the first measurement, so keep fitting
+    // the default view until the user picks one themselves.
+    React.useLayoutEffect((): (() => void) | undefined => {
+        const content = contentRef.current;
+        if (!stickyId || !content) return undefined;
+
+        userToggledRef.current = false;
+        const fitToContent = (): void => {
+            if (userToggledRef.current) return;
+            setViewState(content.scrollHeight > 80 ? 'compact' : 'expanded');
+        };
+        fitToContent();
+
+        const observer = new ResizeObserver(fitToContent);
+        observer.observe(content);
+        return (): void => {
+            observer.disconnect();
+        };
+    }, [stickyId]);
 
     const hasVisibleStickyMessage = Boolean(
         latestSticky && viewState !== 'hidden',
@@ -122,6 +131,7 @@ export const StickyMessageBar = ({
         Boolean(contentRef.current && contentRef.current.scrollHeight > 80);
 
     const handleNext = (): void => {
+        userToggledRef.current = true;
         if (viewState === 'expanded') {
             setViewState(isExceeding() ? 'compact' : 'hidden');
         } else if (viewState === 'compact') {
@@ -130,6 +140,7 @@ export const StickyMessageBar = ({
     };
 
     const handlePrev = (): void => {
+        userToggledRef.current = true;
         if (viewState === 'hidden') {
             setViewState(isExceeding() ? 'compact' : 'expanded');
         } else if (viewState === 'compact') {

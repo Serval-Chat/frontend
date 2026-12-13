@@ -113,7 +113,7 @@ export const ChannelItem = React.memo(
                             />
                             <Text
                                 className={cn(
-                                    'truncate text-left text-[15px] font-semibold',
+                                    'truncate text-left font-display text-[15px] font-semibold',
                                     (isActive || isUnread) && 'text-foreground',
                                 )}
                             >

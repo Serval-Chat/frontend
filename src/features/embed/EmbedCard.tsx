@@ -197,6 +197,7 @@ export const EmbedCard = memo(
                                 <Link
                                     className="hover:underline"
                                     href={embed.provider.url}
+                                    size="inherit"
                                 >
                                     <ParsedEmbedText
                                         preset={ParserPresets.EMBED_INLINE}
@@ -246,6 +247,7 @@ export const EmbedCard = memo(
                                     <Link
                                         className="hover:underline"
                                         href={embed.author.url}
+                                        size="inherit"
                                     >
                                         <ParsedEmbedText
                                             preset={ParserPresets.EMBED_INLINE}
@@ -292,6 +294,7 @@ export const EmbedCard = memo(
                                         <Link
                                             className="text-primary hover:underline"
                                             href={embed.url}
+                                            size="inherit"
                                         >
                                             <ParsedEmbedText
                                                 preset={

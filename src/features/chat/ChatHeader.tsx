@@ -381,7 +381,10 @@ export const ChatHeader = ({
                         )}
                     </Box>
                     <Box
-                        className="min-w-0 flex-1 truncate text-[15px] leading-5 font-semibold text-foreground"
+                        className={cn(
+                            'min-w-0 flex-1 truncate text-[15px] leading-5 font-semibold text-foreground',
+                            !selectedFriendId && 'font-display',
+                        )}
                         ref={channelNameRef}
                     >
                         {selectedFriendId

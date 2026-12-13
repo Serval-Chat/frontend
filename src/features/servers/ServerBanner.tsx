@@ -56,7 +56,7 @@ export const ServerBanner = ({
             ) : null}
             <Text
                 className={cn(
-                    'min-w-0 flex-1 truncate text-[15px] drop-shadow-lg transition-colors',
+                    'min-w-0 flex-1 truncate font-display text-[15px] drop-shadow-lg transition-colors',
                     loading
                         ? 'text-muted-foreground'
                         : banner

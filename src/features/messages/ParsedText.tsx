@@ -409,7 +409,7 @@ export const ParsedText = React.memo<ParsedTextProps>(
                                 <Link
                                     href={node.url}
                                     key={idx}
-                                    size={size}
+                                    size={size ?? 'inherit'}
                                     variant={
                                         variant === 'danger'
                                             ? 'danger'
@@ -589,7 +589,7 @@ export const ParsedText = React.memo<ParsedTextProps>(
                                     <Link
                                         href={node.url}
                                         key={idx}
-                                        size={size}
+                                        size={size ?? 'inherit'}
                                         variant={
                                             variant === 'danger'
                                                 ? 'danger'

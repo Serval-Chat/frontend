@@ -67,6 +67,7 @@ export const EmbedYouTube = ({
                             <Link
                                 className="hover:underline"
                                 href={embed.provider.url}
+                                size="inherit"
                             >
                                 {embed.provider.name ?? 'YouTube'}
                             </Link>
@@ -88,6 +89,7 @@ export const EmbedYouTube = ({
                                 <Link
                                     className="text-primary hover:underline"
                                     href={embed.url}
+                                    size="inherit"
                                 >
                                     {embed.title}
                                 </Link>
@@ -112,6 +114,7 @@ export const EmbedYouTube = ({
                                 <Link
                                     className="hover:underline"
                                     href={embed.author.url}
+                                    size="inherit"
                                 >
                                     {embed.author.name}
                                 </Link>

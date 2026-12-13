@@ -8,7 +8,15 @@ import { colors } from '@/ui/theme';
 import { cn } from '@/utils/cn';
 import { isSerchatUrl } from '@/utils/serchatHosts';
 
-export type LinkSize = '2xs' | 'xs' | 'sm' | 'base' | 'lg' | 'xl' | '2xl';
+export type LinkSize =
+    | '2xs'
+    | 'xs'
+    | 'sm'
+    | 'base'
+    | 'lg'
+    | 'xl'
+    | '2xl'
+    | 'inherit';
 
 const sizeClasses: Record<LinkSize, string> = {
     '2xs': 'text-[10px] leading-normal',
@@ -18,6 +26,7 @@ const sizeClasses: Record<LinkSize, string> = {
     lg: 'text-lg leading-normal',
     xl: 'text-xl leading-normal',
     '2xl': 'text-2xl leading-normal',
+    inherit: 'text-[length:inherit]',
 };
 
 export type LinkVariant = 'default' | 'danger';

@@ -46,4 +46,12 @@ describe('EmbedYouTube', () => {
             'allow-presentation allow-scripts allow-popups',
         );
     });
+
+    it('sizes the title link like the surrounding text', () => {
+        renderEmbed();
+        const titleLink = screen.getByRole('link', { name: 'Some video' });
+
+        expect(titleLink).toHaveClass('text-[length:inherit]');
+        expect(titleLink).not.toHaveClass('text-base');
+    });
 });

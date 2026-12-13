@@ -20,7 +20,7 @@ export interface HeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
 
 const headingClassMap: Record<HeadingVariant, string> = {
     page: 'text-3xl tracking-tight text-foreground font-bold',
-    section: 'my-md font-sans text-xl font-bold',
+    section: 'my-md text-xl font-bold',
     sub: 'mb-md text-lg font-semibold',
     'chat-h1': 'mt-1 mb-0.5 text-2xl font-bold',
     'chat-h2': 'mt-0.5 mb-0 text-xl font-bold',
@@ -41,7 +41,7 @@ export const Heading = ({
     const Tag = `h${level}` as React.ElementType;
     return (
         <Tag
-            className={cn(headingClassMap[variant], className)}
+            className={cn('font-display', headingClassMap[variant], className)}
             style={style}
             // eslint-disable-next-line react/jsx-props-no-spreading
             {...props}
