@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
         'feature-colorful-usernames.png',
         'feature-role-freedom.png',
         'feature-vanity-links.png',
+        'docs',
     ];
     let outDir = '';
     const stripWebOnlyFromTauri: Plugin = {

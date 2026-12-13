@@ -1,4 +1,4 @@
-import { getConfiguredApiBaseUrl } from '@/utils/apiBaseUrl';
+import { getWebBaseUrl } from '@/utils/apiBaseUrl';
 
 export const DESKTOP_LOGIN_PATH = '/desktop-login';
 
@@ -42,18 +42,11 @@ export const createPkce = async (): Promise<Pkce> => {
     };
 };
 
-export const desktopAuthorizeUrl = (
-    challenge: string,
-    state: string,
-): string => {
-    const webUrl = (
-        import.meta.env.VITE_WEB_URL || getConfiguredApiBaseUrl()
-    ).replace(/\/$/, '');
-    return `${webUrl}${DESKTOP_LOGIN_PATH}?${new URLSearchParams({
+export const desktopAuthorizeUrl = (challenge: string, state: string): string =>
+    `${getWebBaseUrl()}${DESKTOP_LOGIN_PATH}?${new URLSearchParams({
         challenge,
         state,
     }).toString()}`;
-};
 
 export const parseDesktopLoginRequest = (
     search: string,

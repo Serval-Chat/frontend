@@ -5,7 +5,12 @@ import { NavLink } from 'react-router-dom';
 
 import { Link } from '@/ui/primitives/Link';
 import { Text } from '@/ui/primitives/Text';
+import { getWebBaseUrl } from '@/utils/apiBaseUrl';
 import { cn } from '@/utils/cn';
+
+const SDK_DOCS_URL = __TAURI_BUILD__
+    ? `${getWebBaseUrl()}/docs/index.html`
+    : '/docs/index.html';
 
 const navItems = [
     { to: '/developer/bots', label: 'My Bots', icon: Bot },
@@ -41,7 +46,7 @@ export const DevSidebar = (): ReactNode => (
                 <div className="my-2 h-px bg-border-subtle" />
                 <Link
                     className="flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-bg-subtle hover:text-foreground hover:no-underline"
-                    href="/docs/index.html"
+                    href={SDK_DOCS_URL}
                     rel="noreferrer"
                     target="_blank"
                 >
