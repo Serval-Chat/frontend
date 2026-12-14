@@ -61,7 +61,7 @@ const DesktopChatLayout = ({
                 <PrimaryNavBar />
                 <SecondaryNavBar />
             </Box>
-            <Box className="border-r border-[var(--channel-sidebar-border,var(--border-subtle))]">
+            <Box className="border-r border-[var(--channel-sidebar-border,var(--border-subtle))] contain-inline-size">
                 <ActiveVoicePanel />
                 <MiniProfile />
             </Box>
