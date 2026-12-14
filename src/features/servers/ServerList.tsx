@@ -18,6 +18,11 @@ import { Pressable } from '@/ui/primitives/Pressable';
 
 import { ServerFolder } from './ServerFolder';
 import { ServerItem } from './ServerItem';
+import {
+    buildServerOrder,
+    insertServerIntoFolder,
+    removeServer,
+} from './serverOrder';
 
 type MobileReorderItem =
     | { type: 'server'; id: string; sourceFolderId?: string }
@@ -98,30 +103,10 @@ export const ServerList = () => {
     const orderedItems = React.useMemo((): (string | IServerFolder)[] => {
         if (!me || !servers) return [];
 
-        const serverIds = servers.map((s): string => s.id);
-        const savedOrder = me.serverSettings?.order || [];
-
-        const filteredOrder = savedOrder.filter((item): boolean => {
-            if (typeof item === 'string') {
-                return serverIds.includes(item);
-            }
-            return true;
-        });
-
-        const orderedServerIds = new Set<string>();
-        for (const item of filteredOrder) {
-            if (typeof item === 'string') {
-                orderedServerIds.add(item);
-            } else {
-                for (const id of item.serverIds) orderedServerIds.add(id);
-            }
-        }
-
-        const newServers = serverIds.filter(
-            (id): boolean => !orderedServerIds.has(id),
+        return buildServerOrder(
+            me.serverSettings?.order || [],
+            servers.map((s): string => s.id),
         );
-
-        return [...filteredOrder, ...newServers];
     }, [me, servers]);
     const [items, setItems] =
         React.useState<(string | IServerFolder)[]>(orderedItems);
@@ -144,35 +129,6 @@ export const ServerList = () => {
         updateSettings({ order: items });
     }, [items, updateSettings]);
 
-    const removePickedItem = React.useCallback(
-        (
-            order: (string | IServerFolder)[],
-            picked: MobileReorderItem,
-        ): (string | IServerFolder)[] =>
-            order.flatMap((item): (string | IServerFolder)[] => {
-                if (picked.type === 'folder') {
-                    if (typeof item !== 'string' && item.id === picked.id) {
-                        return [];
-                    }
-                    return [item];
-                }
-
-                if (typeof item === 'string') {
-                    return item === picked.id ? [] : [item];
-                }
-
-                return [
-                    {
-                        ...item,
-                        serverIds: item.serverIds.filter(
-                            (serverId): boolean => serverId !== picked.id,
-                        ),
-                    },
-                ];
-            }),
-        [],
-    );
-
     const handleConfirmTopLevelPosition = React.useCallback(
         (index: number): void => {
             if (!mobileReorderItem) return;
@@ -188,15 +144,17 @@ export const ServerList = () => {
 
             if (!picked) return;
 
-            const withoutPicked = removePickedItem(items, mobileReorderItem);
-            const nextOrder = [...withoutPicked];
+            const nextOrder =
+                mobileReorderItem.type === 'folder'
+                    ? items.filter((item): boolean => item !== picked)
+                    : removeServer(items, mobileReorderItem.id);
             nextOrder.splice(index, 0, picked);
 
             setItems(nextOrder);
             updateSettings({ order: nextOrder });
             setMobileReorderItem(null);
         },
-        [items, mobileReorderItem, removePickedItem, updateSettings],
+        [items, mobileReorderItem, updateSettings],
     );
 
     const handleConfirmFolderPosition = React.useCallback(
@@ -205,22 +163,18 @@ export const ServerList = () => {
                 return;
             }
 
-            const withoutPicked = removePickedItem(items, mobileReorderItem);
-            const nextOrder = withoutPicked.map((item) => {
-                if (typeof item === 'string' || item.id !== folderId) {
-                    return item;
-                }
-
-                const nextServerIds = [...item.serverIds];
-                nextServerIds.splice(index, 0, mobileReorderItem.id);
-                return { ...item, serverIds: nextServerIds };
-            });
+            const nextOrder = insertServerIntoFolder(
+                items,
+                folderId,
+                mobileReorderItem.id,
+                index,
+            );
 
             setItems(nextOrder);
             updateSettings({ order: nextOrder });
             setMobileReorderItem(null);
         },
-        [items, mobileReorderItem, removePickedItem, updateSettings],
+        [items, mobileReorderItem, updateSettings],
     );
 
     const handleServerClick = useCallback(

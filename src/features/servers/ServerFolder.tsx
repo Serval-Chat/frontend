@@ -16,9 +16,7 @@ import {
     Palette,
 } from 'lucide-react';
 
-import { useUpdateServerSettings } from '@/api/servers/servers.queries';
 import type { Server } from '@/api/servers/servers.types';
-import { useMe } from '@/api/users/users.queries';
 import type { ServerFolder as IServerFolder } from '@/api/users/users.types';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleFolder } from '@/store/slices/navSlice';
@@ -29,7 +27,9 @@ import { cn } from '@/utils/cn';
 
 import { ServerIcon } from './ServerIcon';
 import { ServerItem } from './ServerItem';
+import { useUpdateServerOrder } from './hooks/useUpdateServerOrder';
 import { RenameFolderModal } from './modals/RenameFolderModal';
+import { updateFolder } from './serverOrder';
 
 const CONTEXT_MENU_TAP_SUPPRESSION_MS = 2000;
 
@@ -188,8 +188,7 @@ export const ServerFolder = ({
     const suppressTapTimeoutRef = React.useRef<ReturnType<
         typeof setTimeout
     > | null>(null);
-    const { data: me } = useMe();
-    const { mutate: updateSettings } = useUpdateServerSettings();
+    const updateOrder = useUpdateServerOrder();
     const dispatch = useAppDispatch();
     const openedFolders = useAppSelector(
         (state): string[] => state.nav.openedFolders,
@@ -230,17 +229,10 @@ export const ServerFolder = ({
     );
 
     const handleReorderServers = (newServers: Server[]): void => {
-        if (!me) return;
-        const newServerIds = newServers.map((s): string => s.id);
-        const currentOrder = me.serverSettings?.order || [];
-        const newOrder = currentOrder.map((item): string | IServerFolder => {
-            if (typeof item !== 'string' && item.id === folder.id) {
-                return { ...item, serverIds: newServerIds };
-            }
-            return item;
-        });
-
-        updateSettings({ order: newOrder });
+        const serverIds = newServers.map((s): string => s.id);
+        updateOrder((order) =>
+            updateFolder(order, folder.id, (f) => ({ ...f, serverIds })),
+        );
     };
 
     const handleToggleFolder = (): void => {
@@ -288,45 +280,25 @@ export const ServerFolder = ({
     };
 
     const onRenameConfirm = (newName: string): void => {
-        if (!me) return;
-
-        const currentOrder = me.serverSettings?.order || [];
-        const newOrder = currentOrder.map((item): string | IServerFolder => {
-            if (typeof item !== 'string' && item.id === folder.id) {
-                return { ...item, name: newName };
-            }
-            return item;
-        });
-
-        updateSettings({ order: newOrder });
+        updateOrder((order) =>
+            updateFolder(order, folder.id, (f) => ({ ...f, name: newName })),
+        );
     };
 
     const handleUngroupFolder = (): void => {
-        if (!me) return;
-        const currentOrder = me.serverSettings?.order || [];
-        const folderIndex = currentOrder.findIndex(
-            (item): boolean =>
-                typeof item !== 'string' && item.id === folder.id,
+        updateOrder((order) =>
+            order.flatMap((item) =>
+                typeof item !== 'string' && item.id === folder.id
+                    ? folder.serverIds
+                    : [item],
+            ),
         );
-        if (folderIndex === -1) return;
-
-        const newOrder = [...currentOrder];
-        newOrder.splice(folderIndex, 1, ...folder.serverIds);
-
-        updateSettings({ order: newOrder });
     };
 
     const handleSetColor = (color: string): void => {
-        if (!me) return;
-        const currentOrder = me.serverSettings?.order || [];
-        const newOrder = currentOrder.map((item): string | IServerFolder => {
-            if (typeof item !== 'string' && item.id === folder.id) {
-                return { ...item, color };
-            }
-            return item;
-        });
-
-        updateSettings({ order: newOrder });
+        updateOrder((order) =>
+            updateFolder(order, folder.id, (f) => ({ ...f, color })),
+        );
     };
 
     const contextMenuItems: ContextMenuItem[] = [

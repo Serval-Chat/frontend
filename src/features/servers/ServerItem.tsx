@@ -17,7 +17,6 @@ import { serversApi } from '@/api/servers/servers.api';
 import {
     SERVERS_QUERY_KEYS,
     useMarkServerRead,
-    useUpdateServerSettings,
 } from '@/api/servers/servers.queries';
 import type { Server } from '@/api/servers/servers.types';
 import { useMe } from '@/api/users/users.queries';
@@ -28,6 +27,8 @@ import { Tooltip } from '@/ui/primitives/Tooltip';
 import { cn } from '@/utils/cn';
 
 import { ServerIcon } from './ServerIcon';
+import { useUpdateServerOrder } from './hooks/useUpdateServerOrder';
+import { addServerToFolder } from './serverOrder';
 
 const LeaveServerModal = React.lazy(() =>
     import('./modals/LeaveServerModal').then((m) => ({
@@ -85,7 +86,7 @@ export const ServerItem = React.memo(
         });
         const { mutate: markAsRead } = useMarkServerRead();
         const { data: me } = useMe();
-        const { mutate: updateSettings } = useUpdateServerSettings();
+        const updateOrder = useUpdateServerOrder();
 
         const canManageServer =
             isOwner ||
@@ -141,52 +142,30 @@ export const ServerItem = React.memo(
             ) || [];
 
         const handleCreateFolder = (): void => {
-            if (!me) return;
-            const currentOrder = me.serverSettings?.order || [];
-            const newFolderId = Math.random().toString(36).slice(2, 9);
-            const newFolder: IServerFolder = {
-                id: newFolderId,
-                name: 'New Folder',
-                color: '#5865f2',
-                serverIds: [server.id],
-            };
-
-            const newOrder = currentOrder.filter(
-                (id): boolean => id !== server.id,
-            );
-            const serverIndex = currentOrder.indexOf(server.id);
-            if (serverIndex === -1) {
-                newOrder.push(newFolder);
-            } else {
-                newOrder.splice(serverIndex, 0, newFolder);
-            }
-
-            updateSettings({ order: newOrder });
+            updateOrder((order) => {
+                const newFolder: IServerFolder = {
+                    id: Math.random().toString(36).slice(2, 9),
+                    name: 'New Folder',
+                    color: '#5865f2',
+                    serverIds: [server.id],
+                };
+                const newOrder = order.filter(
+                    (id): boolean => id !== server.id,
+                );
+                const serverIndex = order.indexOf(server.id);
+                if (serverIndex === -1) {
+                    newOrder.unshift(newFolder);
+                } else {
+                    newOrder.splice(serverIndex, 0, newFolder);
+                }
+                return newOrder;
+            });
         };
 
         const handleAddToFolder = (folderId: string): void => {
-            if (!me) return;
-            const currentOrder = me.serverSettings?.order || [];
-            const newOrder = currentOrder.flatMap(
-                (item): (string | IServerFolder)[] => {
-                    if (typeof item === 'string') {
-                        if (item === server.id) return [];
-                        return [item];
-                    }
-                    if (item.id === folderId) {
-                        if (item.serverIds.includes(server.id)) return [item];
-                        return [
-                            {
-                                ...item,
-                                serverIds: [...item.serverIds, server.id],
-                            },
-                        ];
-                    }
-                    return [item];
-                },
+            updateOrder((order) =>
+                addServerToFolder(order, folderId, server.id),
             );
-
-            updateSettings({ order: newOrder });
         };
 
         contextMenuItems.push(
