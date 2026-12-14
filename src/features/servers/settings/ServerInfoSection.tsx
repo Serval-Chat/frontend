@@ -1,9 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
-import { Plus, Tag, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 
 import { useServerDiscoveryStatus } from '@/api/servers/servers.queries';
-import { Button } from '@/ui/primitives/Button';
 import { CalloutBox } from '@/ui/primitives/CalloutBox';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
@@ -15,6 +14,29 @@ import { Toggle } from '@/ui/primitives/Toggle';
 const DESCRIPTION_BLOCKER = 'Server must have a description.';
 const TAGS_BLOCKER = 'Server must have at least one tag.';
 const OPT_IN_BLOCKER = 'Server must opt in to discovery.';
+const MAX_TAGS = 8;
+const focusOnMount = (el: HTMLInputElement | null): void => {
+    el?.focus();
+};
+
+const PRESET_TAGS = [
+    'hangout',
+    'gaming',
+    'art',
+    'music',
+    'anime',
+    'memes',
+    'tech',
+    'programming',
+    'study',
+    'roleplay',
+    'writing',
+    'chill',
+    'friends',
+    'sports',
+    'language',
+    'community',
+];
 
 interface ServerInfoSectionProps {
     name: string;
@@ -26,7 +48,7 @@ interface ServerInfoSectionProps {
     onChangeName: (value: string) => void;
     onChangeDescription: (value: string) => void;
     onChangeTagInput: (value: string) => void;
-    onAddTag: () => void;
+    onAddTag: (tag: string) => void;
     onRemoveTag: (tag: string) => void;
     onToggleDiscovery: (value: boolean) => void;
 }
@@ -46,6 +68,12 @@ export const ServerInfoSection = ({
     onToggleDiscovery,
 }: ServerInfoSectionProps): React.ReactNode => {
     const { data: discoveryStatus } = useServerDiscoveryStatus(serverId);
+    const [isAddingCustom, setIsAddingCustom] = useState(false);
+    const tagLimitReached = tags.length >= MAX_TAGS;
+    const suggestedTags = useMemo((): string[] => {
+        const selected = new Set(tags.map((t): string => t.toLowerCase()));
+        return PRESET_TAGS.filter((t): boolean => !selected.has(t));
+    }, [tags]);
 
     const effectiveDiscoveryBlockers = useMemo((): string[] => {
         if (!discoveryStatus) return [];
@@ -117,72 +145,129 @@ export const ServerInfoSection = ({
                 />
             </div>
 
-            <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                    <Label htmlFor="serverTags">Server Tags</Label>
-                    <Text size="2xs" variant="muted" weight="bold">
-                        {tags.length}/8 Tags
+            <div
+                aria-labelledby="serverTagsLabel"
+                className="space-y-3"
+                role="group"
+            >
+                <div className="flex items-center justify-between gap-3">
+                    <Text
+                        id="serverTagsLabel"
+                        size="xs"
+                        tracking="wider"
+                        transform="uppercase"
+                        variant="muted"
+                        weight="bold"
+                    >
+                        Server Tags
+                    </Text>
+                    <Text
+                        size="2xs"
+                        variant={tagLimitReached ? 'caution' : 'muted'}
+                        weight="bold"
+                    >
+                        {tags.length}/{MAX_TAGS}
                     </Text>
                 </div>
-                <div className="space-y-3">
-                    <div className="flex gap-2">
-                        <Input
-                            className="flex-1"
-                            id="serverTags"
-                            maxLength={25}
-                            placeholder="Add a tag..."
-                            value={tagInput}
-                            onChange={(e): void => {
-                                onChangeTagInput(e.target.value);
-                            }}
-                            onKeyDown={(e): void => {
-                                if (e.key === 'Enter') {
-                                    e.preventDefault();
-                                    onAddTag();
-                                }
-                            }}
-                        />
-                        <Button
-                            square
-                            aria-label="Add tag"
-                            disabled={!tagInput.trim() || tags.length >= 8}
-                            variant="primary"
-                            onClick={onAddTag}
-                        >
-                            <Plus size={16} />
-                        </Button>
-                    </div>
 
-                    <div className="flex flex-wrap gap-2">
-                        {tags.map((tag) => (
-                            <div
-                                className="group flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 py-1 pr-1 pl-3 text-xs font-bold text-primary"
-                                key={tag}
-                            >
-                                <Tag className="opacity-60" size={12} />
+                <div className="flex min-h-9 flex-wrap items-center gap-2">
+                    {tags.map((tag) => (
+                        <div
+                            className="flex h-8 items-center gap-1 rounded-md bg-primary/15 pr-1 pl-2.5"
+                            key={tag}
+                        >
+                            <Text size="sm" variant="primary" weight="semibold">
                                 {tag}
+                            </Text>
+                            <Pressable
+                                aria-label={`Remove tag ${tag}`}
+                                className="rounded p-1 text-primary/70 transition-colors hover:bg-primary/20 hover:text-primary"
+                                onClick={(): void => {
+                                    onRemoveTag(tag);
+                                }}
+                            >
+                                <X size={14} />
+                            </Pressable>
+                        </div>
+                    ))}
+                    {tags.length === 0 ? (
+                        <Text size="sm" variant="muted">
+                            No tags yet. Pick a few below so people can find
+                            your server.
+                        </Text>
+                    ) : null}
+                </div>
+
+                {tagLimitReached ? (
+                    <Text as="p" size="xs" variant="muted">
+                        Tag limit reached. Remove one to add another.
+                    </Text>
+                ) : (
+                    <div className="space-y-2">
+                        <Text
+                            as="p"
+                            size="2xs"
+                            tracking="wider"
+                            transform="uppercase"
+                            variant="muted"
+                            weight="bold"
+                        >
+                            Suggestions
+                        </Text>
+                        <div className="flex flex-wrap items-center gap-2">
+                            {suggestedTags.map((tag) => (
                                 <Pressable
-                                    aria-label={`Remove tag ${tag}`}
-                                    className="rounded-full p-1 opacity-60 transition hover:bg-primary/20 hover:opacity-100"
+                                    className="flex h-8 items-center gap-1 rounded-md border border-border-subtle bg-bg-subtle px-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                                    key={tag}
                                     onClick={(): void => {
-                                        onRemoveTag(tag);
+                                        onAddTag(tag);
                                     }}
                                 >
-                                    <X size={12} />
+                                    <Plus size={14} />
+                                    {tag}
                                 </Pressable>
-                            </div>
-                        ))}
-                        {tags.length === 0 ? (
-                            <Text
-                                className="py-1 italic"
-                                size="xs"
-                                variant="muted"
-                            >
-                                No tags added yet. Try "Hangout" or "Gaming".
-                            </Text>
-                        ) : null}
+                            ))}
+                            {isAddingCustom ? (
+                                <div className="w-44">
+                                    <Input
+                                        aria-label="Custom tag"
+                                        maxLength={25}
+                                        placeholder="Custom tag"
+                                        ref={focusOnMount}
+                                        size="sm"
+                                        style={{ height: '2rem' }}
+                                        value={tagInput}
+                                        onBlur={(): void => {
+                                            if (tagInput.trim()) {
+                                                onAddTag(tagInput);
+                                            }
+                                            setIsAddingCustom(false);
+                                        }}
+                                        onChange={(e): void => {
+                                            onChangeTagInput(e.target.value);
+                                        }}
+                                        onKeyDown={(e): void => {
+                                            if (e.key === 'Enter') {
+                                                e.preventDefault();
+                                                onAddTag(tagInput);
+                                            }
+                                        }}
+                                    />
+                                </div>
+                            ) : (
+                                <Pressable
+                                    className="flex h-8 items-center gap-1 rounded-md border border-dashed border-border-subtle px-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                                    onClick={(): void => {
+                                        setIsAddingCustom(true);
+                                    }}
+                                >
+                                    <Plus size={14} />
+                                    Custom tag
+                                </Pressable>
+                            )}
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
 
             <div className="space-y-2 rounded-lg border border-border-subtle bg-bg-subtle p-4">

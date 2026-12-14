@@ -122,9 +122,12 @@ export const ServerOverviewSettings = ({
         );
     };
 
-    const handleAddTag = (): void => {
-        const trimmed = tagInput.trim();
-        if (!trimmed || tags.includes(trimmed) || tags.length >= 8) return;
+    const handleAddTag = (tag: string): void => {
+        const trimmed = tag.trim();
+        const isDuplicate = tags.some(
+            (t): boolean => t.toLowerCase() === trimmed.toLowerCase(),
+        );
+        if (!trimmed || isDuplicate || tags.length >= 8) return;
         patch({ tags: [...tags, trimmed], tagInput: '' });
     };
 

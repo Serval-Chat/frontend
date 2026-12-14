@@ -209,11 +209,7 @@ describe('ServerOverviewSettings', (): void => {
         fireEvent.change(screen.getByLabelText(/Server Description/i), {
             target: { value: 'A freshly typed description.' },
         });
-        const tagInput = screen.getByLabelText(/Server Tags/i);
-        fireEvent.change(tagInput, {
-            target: { value: 'Gaming' },
-        });
-        fireEvent.keyDown(tagInput, { key: 'Enter' });
+        fireEvent.click(screen.getByRole('button', { name: 'gaming' }));
         fireEvent.click(
             screen.getByRole('checkbox', {
                 name: /Show in Server Discovery/i,
@@ -232,5 +228,62 @@ describe('ServerOverviewSettings', (): void => {
         expect(
             screen.getByText('Server must be verified.'),
         ).toBeInTheDocument();
+    });
+
+    it('moves a suggested tag into the selected list and back', (): void => {
+        render(<ServerOverviewSettings serverId="server123" />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'art' }));
+
+        expect(
+            screen.getByRole('button', { name: 'Remove tag art' }),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByRole('button', { name: 'art' }),
+        ).not.toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Remove tag art' }));
+
+        expect(screen.getByRole('button', { name: 'art' })).toBeInTheDocument();
+    });
+
+    it('adds a custom tag and ignores case-insensitive duplicates', (): void => {
+        render(<ServerOverviewSettings serverId="server123" />);
+
+        fireEvent.click(screen.getByRole('button', { name: 'Custom tag' }));
+        const input = screen.getByRole('textbox', { name: 'Custom tag' });
+        fireEvent.change(input, { target: { value: 'Servals' } });
+        fireEvent.keyDown(input, { key: 'Enter' });
+        fireEvent.change(input, { target: { value: 'servals' } });
+        fireEvent.keyDown(input, { key: 'Enter' });
+
+        expect(
+            screen.getAllByRole('button', { name: /^Remove tag/ }),
+        ).toHaveLength(1);
+        expect(
+            screen.getByRole('button', { name: 'Remove tag Servals' }),
+        ).toBeInTheDocument();
+    });
+
+    it('hides suggestions once the tag limit is reached', (): void => {
+        vi.mocked(ServerQueries.useServerDetails).mockReturnValue({
+            data: {
+                id: 'server123',
+                icon: 'icon.png',
+                name: 'Test Server',
+                ownerId: 'user123',
+                tags: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'],
+            },
+            isLoading: false,
+        } as never);
+
+        render(<ServerOverviewSettings serverId="server123" />);
+
+        expect(
+            screen.getByText('Tag limit reached. Remove one to add another.'),
+        ).toBeInTheDocument();
+        expect(
+            screen.queryByRole('button', { name: 'Custom tag' }),
+        ).not.toBeInTheDocument();
     });
 });

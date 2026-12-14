@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useReducer, useState } from 'react';
 
-import { BadgeCheck, Search, Tag, Users, X } from 'lucide-react';
+import { BadgeCheck, Search, Users, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import {
@@ -14,11 +14,12 @@ import { useDebounce } from '@/hooks/useDebounce';
 import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Input } from '@/ui/primitives/Input';
-import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Modal } from '@/ui/primitives/Modal';
 import { Pressable } from '@/ui/primitives/Pressable';
+import { Skeleton } from '@/ui/primitives/Skeleton';
 import { Text } from '@/ui/primitives/Text';
 import { resolveApiUrl } from '@/utils/apiUrl';
+import { cn } from '@/utils/cn';
 
 interface ServerDiscoveryModalProps {
     isOpen: boolean;
@@ -46,6 +47,7 @@ interface DiscoveryPaginationState {
     resetKey: string;
     cursor?: string;
     items: DiscoveryServer[];
+    stale?: boolean;
 }
 
 type DiscoveryPaginationAction =
@@ -65,12 +67,17 @@ const discoveryPaginationReducer = (
     switch (action.type) {
         case 'reset': {
             if (state.resetKey === action.resetKey) return state;
-            return { resetKey: action.resetKey, items: [] };
+            return {
+                resetKey: action.resetKey,
+                items: state.items,
+                stale: true,
+            };
         }
         case 'receive': {
             if (state.resetKey !== action.resetKey) return state;
             return {
                 ...state,
+                stale: false,
                 items:
                     action.cursor === undefined
                         ? action.data
@@ -123,11 +130,9 @@ export const ServerDiscoveryModal = ({
     );
     const activeCursor =
         pagination.resetKey === resetKey ? pagination.cursor : undefined;
-    const items = useMemo(
-        (): DiscoveryServer[] =>
-            pagination.resetKey === resetKey ? pagination.items : [],
-        [pagination.resetKey, pagination.items, resetKey],
-    );
+    const items = pagination.items;
+    const showingStaleResults =
+        pagination.resetKey !== resetKey || pagination.stale === true;
 
     const { data, isFetching } = useDiscoveryServers({
         q: debouncedSearch,
@@ -158,6 +163,12 @@ export const ServerDiscoveryModal = ({
             .filter(Boolean)
             .slice(0, 24);
     }, [data?.tagFacets, items, selectedTags]);
+
+    const hasFilters = search !== '' || selectedTags.length > 0;
+    const clearFilters = (): void => {
+        setSearch('');
+        setSelectedTags([]);
+    };
 
     const toggleTag = (tag: string): void => {
         setSelectedTags((current): string[] =>
@@ -227,21 +238,32 @@ export const ServerDiscoveryModal = ({
                                     const selected = selectedTags.includes(tag);
                                     return (
                                         <Pressable
-                                            className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-bold transition-colors ${
+                                            aria-pressed={selected}
+                                            className={`inline-flex h-8 items-center gap-1 rounded-md border px-2.5 text-sm transition-colors ${
                                                 selected
-                                                    ? 'border-primary bg-primary text-foreground-inverse'
-                                                    : 'border-border-subtle bg-background text-muted-foreground hover:border-primary/50 hover:text-foreground'
+                                                    ? 'border-transparent bg-primary/15 pr-1.5 font-semibold text-primary hover:bg-primary/25'
+                                                    : 'border-border-subtle bg-bg-subtle text-muted-foreground hover:border-primary/40 hover:text-foreground'
                                             }`}
                                             key={tag}
                                             onClick={(): void => {
                                                 toggleTag(tag);
                                             }}
                                         >
-                                            <Tag size={12} />
                                             {tag}
+                                            {selected ? <X size={14} /> : null}
                                         </Pressable>
                                     );
                                 })}
+                                {selectedTags.length > 0 ? (
+                                    <Pressable
+                                        className="inline-flex h-8 items-center px-2 text-sm text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+                                        onClick={(): void => {
+                                            setSelectedTags([]);
+                                        }}
+                                    >
+                                        Clear tags
+                                    </Pressable>
+                                ) : null}
                             </div>
                         ) : null}
                     </div>
@@ -250,8 +272,13 @@ export const ServerDiscoveryModal = ({
                 <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 md:px-8">
                     <div className="mx-auto max-w-6xl">
                         {items.length === 0 && isFetching ? (
-                            <div className="flex h-[40vh] items-center justify-center">
-                                <LoadingSpinner size="lg" />
+                            <div
+                                aria-busy="true"
+                                className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"
+                            >
+                                {SKELETON_CARD_KEYS.map((key) => (
+                                    <DiscoveryServerCardSkeleton key={key} />
+                                ))}
                             </div>
                         ) : items.length === 0 ? (
                             <div className="flex h-[40vh] flex-col items-center justify-center text-center">
@@ -262,9 +289,26 @@ export const ServerDiscoveryModal = ({
                                     Try a different search or clear selected
                                     tags.
                                 </Text>
+                                {hasFilters ? (
+                                    <Button
+                                        className="mt-4"
+                                        variant="normal"
+                                        onClick={clearFilters}
+                                    >
+                                        Clear search and tags
+                                    </Button>
+                                ) : null}
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                            <div
+                                aria-busy={showingStaleResults && isFetching}
+                                className={cn(
+                                    'grid grid-cols-1 gap-4 transition-opacity md:grid-cols-2 xl:grid-cols-3',
+                                    showingStaleResults &&
+                                        isFetching &&
+                                        'pointer-events-none opacity-50',
+                                )}
+                            >
                                 {items.map((server) => (
                                     <DiscoveryServerCard
                                         isJoined={joinedServerIds.has(
@@ -276,6 +320,7 @@ export const ServerDiscoveryModal = ({
                                                 : false
                                         }
                                         key={server.id}
+                                        selectedTags={selectedTags}
                                         server={server}
                                         onJoin={handleJoin}
                                         onTagClick={toggleTag}
@@ -311,6 +356,7 @@ export const ServerDiscoveryModal = ({
 
 interface DiscoveryServerCardProps {
     server: DiscoveryServer;
+    selectedTags: string[];
     isJoined: boolean;
     isJoining: boolean;
     onJoin: (server: DiscoveryServer) => void;
@@ -319,6 +365,7 @@ interface DiscoveryServerCardProps {
 
 const DiscoveryServerCard = ({
     server,
+    selectedTags,
     isJoined,
     isJoining,
     onJoin,
@@ -375,7 +422,13 @@ const DiscoveryServerCard = ({
                 <div className="flex flex-wrap gap-1.5">
                     {server.tags.map((tag) => (
                         <Pressable
-                            className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-bold text-primary hover:bg-primary/20"
+                            aria-pressed={selectedTags.includes(tag)}
+                            className={cn(
+                                'inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold transition-colors',
+                                selectedTags.includes(tag)
+                                    ? 'bg-primary text-foreground-inverse hover:bg-primary/85'
+                                    : 'bg-primary/10 text-primary hover:bg-primary/20',
+                            )}
                             key={tag}
                             onClick={(): void => {
                                 onTagClick(tag);
@@ -402,3 +455,28 @@ const DiscoveryServerCard = ({
         </Box>
     );
 };
+
+const SKELETON_CARD_KEYS = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+const DiscoveryServerCardSkeleton = () => (
+    <Box className="flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle">
+        <Skeleton className="h-28 rounded-none" />
+        <div className="flex flex-1 flex-col gap-4 p-4">
+            <div className="space-y-2">
+                <Skeleton className="h-5 w-1/2" />
+                <Skeleton className="h-3 w-1/4" />
+            </div>
+            <div className="space-y-2">
+                <Skeleton variant="text" />
+                <Skeleton variant="text" />
+                <Skeleton className="w-2/3" variant="text" />
+            </div>
+            <div className="flex gap-1.5">
+                <Skeleton className="h-5 w-14" />
+                <Skeleton className="h-5 w-12" />
+                <Skeleton className="h-5 w-16" />
+            </div>
+            <Skeleton className="mt-auto h-10" />
+        </div>
+    </Box>
+);
