@@ -285,11 +285,11 @@ export const StyledUserName = React.memo(
                 )}
                 style={containerStyle}
             >
-                {content}
+                <Text className="min-w-0 truncate">{content}</Text>
                 {showIcon && (iconRole?.icon || role?.icon) ? (
                     <img
                         alt=""
-                        className="ml-1.5 h-4 w-4 object-contain"
+                        className="ml-1.5 h-4 w-4 shrink-0 object-contain"
                         src={
                             resolveApiUrl(
                                 `/api/v1/servers/${(iconRole || role!).serverId}/roles/icon/${iconRole?.icon || role?.icon}`,
