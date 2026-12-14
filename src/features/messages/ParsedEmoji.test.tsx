@@ -3,11 +3,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useEmoji } from '@/api/emojis/emojis.queries';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
+import { isTauri } from '@/utils/tauri';
 
 vi.mock('@/api/emojis/emojis.queries', () => ({
     useEmoji: vi.fn(),
     emojiKeys: { detail: (id: string): string[] => ['emoji', id] },
 }));
+
+vi.mock('@/utils/tauri', () => ({ isTauri: vi.fn((): boolean => false) }));
 
 vi.mock('@tanstack/react-query', () => ({
     useQueryClient: (): { getQueryData: () => unknown } => ({
@@ -112,6 +115,7 @@ describe('ParsedEmoji animation', () => {
 
     beforeEach(() => {
         windowFocused = true;
+        vi.mocked(isTauri).mockReturnValue(false);
         vi.mocked(useEmoji).mockReturnValue({
             data: {
                 id: 'e1',
@@ -146,7 +150,8 @@ describe('ParsedEmoji animation', () => {
         vi.restoreAllMocks();
     });
 
-    it('keeps emoji in a message still until the message is hovered', () => {
+    it('keeps emoji in a message still until the message is hovered on Tauri', () => {
+        vi.mocked(isTauri).mockReturnValue(true);
         let rowHovered = false;
         const matches = Element.prototype.matches;
         vi.spyOn(Element.prototype, 'matches').mockImplementation(function (
@@ -173,6 +178,18 @@ describe('ParsedEmoji animation', () => {
         rowHovered = false;
         fireEvent.mouseLeave(row);
         expect(img.style.display).toBe('none');
+    });
+
+    it('animates emoji in an unhovered message on web', () => {
+        vi.spyOn(Element.prototype, 'matches').mockReturnValue(false);
+        render(
+            <div id="message-m1">
+                <ParsedEmoji emojiId="e1" />
+            </div>,
+        );
+        const img = screen.getByAltText('party');
+        fireEvent.load(img);
+        expect(img.style.display).toBe('');
     });
 
     it('animates emoji outside messages until the window loses focus', () => {

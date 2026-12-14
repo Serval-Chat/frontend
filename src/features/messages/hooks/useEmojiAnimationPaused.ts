@@ -2,6 +2,7 @@ import { useMemo, useSyncExternalStore } from 'react';
 
 import { useHoverWithin } from '@/hooks/useHoverWithin';
 import { useLimitedAnimations } from '@/providers/limitedAnimationsContext';
+import { isTauri } from '@/utils/tauri';
 
 const subscribeToWindowFocus = (onChange: () => void): (() => void) => {
     window.addEventListener('focus', onChange);
@@ -24,7 +25,9 @@ export const useEmojiAnimationPaused = (
     );
     const rowRef = useMemo(
         () => ({
-            current: anchor?.closest<HTMLElement>('[id^="message-"]') ?? null,
+            current: isTauri()
+                ? (anchor?.closest<HTMLElement>('[id^="message-"]') ?? null)
+                : null,
         }),
         [anchor],
     );
