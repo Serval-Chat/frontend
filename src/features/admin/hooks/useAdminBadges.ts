@@ -15,10 +15,7 @@ export const useCreateAdminBadge = () => {
 
     return useMutation({
         mutationFn: (
-            payload: Pick<
-                Badge,
-                'id' | 'name' | 'description' | 'icon' | 'color'
-            >,
+            payload: Pick<Badge, 'id' | 'name' | 'description' | 'icon'>,
         ) => adminBadgesApi.createBadge(payload),
         onSuccess: (): void => {
             void queryClient.invalidateQueries({ queryKey: ['admin-badges'] });
@@ -35,10 +32,26 @@ export const useUpdateAdminBadge = () => {
             patch,
         }: {
             badgeId: string;
-            patch: Partial<
-                Pick<Badge, 'name' | 'description' | 'icon' | 'color'>
-            >;
+            patch: Partial<Pick<Badge, 'name' | 'description' | 'icon'>>;
         }) => adminBadgesApi.updateBadge(badgeId, patch),
+        onSuccess: (): void => {
+            void queryClient.invalidateQueries({ queryKey: ['admin-badges'] });
+        },
+    });
+};
+
+export const useSetAdminBadgeIcon = (): UseMutationResult<
+    Badge,
+    Error,
+    { badgeId: string; file: File | null }
+> => {
+    const queryClient = useQueryClient();
+
+    return useMutation({
+        mutationFn: ({ badgeId, file }): Promise<Badge> =>
+            file
+                ? adminBadgesApi.uploadBadgeIcon(badgeId, file)
+                : adminBadgesApi.removeBadgeIcon(badgeId),
         onSuccess: (): void => {
             void queryClient.invalidateQueries({ queryKey: ['admin-badges'] });
         },

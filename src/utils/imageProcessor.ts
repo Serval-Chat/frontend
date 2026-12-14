@@ -2,6 +2,10 @@ import GIF from 'gif.js';
 import { decompressFrames, parseGIF } from 'gifuct-js';
 
 import { STICKER_MAX_HEIGHT, STICKER_MAX_WIDTH } from '@/constants/stickers';
+import {
+    type ProfileImageType,
+    isSquareImageType,
+} from '@/utils/profileImageType';
 
 interface ImageSize {
     width: number;
@@ -368,23 +372,15 @@ export async function processImage(
 
 export async function processProfileImage(
     file: File,
-    type:
-        | 'avatar'
-        | 'banner'
-        | 'server-banner'
-        | 'emoji'
-        | 'role-icon'
-        | 'sticker',
+    type: ProfileImageType,
     crop?: CropSelection,
 ): Promise<File> {
-    const isAvatar =
-        type === 'avatar' || type === 'emoji' || type === 'role-icon';
     const isServerBanner = type === 'server-banner';
     const isSticker = type === 'sticker';
 
     let maxWidth: number;
     let maxHeight: number;
-    if (isAvatar) {
+    if (isSquareImageType(type)) {
         maxWidth = 256;
         maxHeight = 256;
     } else if (isServerBanner) {

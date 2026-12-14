@@ -121,6 +121,7 @@ export interface Badge {
     name: string;
     description: string;
     icon: BadgeIcon;
+    iconImage?: string;
     color: string;
     createdAt: string;
 }

@@ -428,12 +428,7 @@ export const UserProfileCard = ({
                     {user?.badges && user?.badges.length > 0 ? (
                         <Box className="mt-2 flex flex-wrap gap-1.5">
                             {user?.badges?.map((badge) => (
-                                <UserBadge
-                                    badge={badge}
-                                    darkCard={cardOnDark}
-                                    key={badge.id}
-                                    solidBg={hasCustomColors}
-                                />
+                                <UserBadge badge={badge} key={badge.id} />
                             ))}
                         </Box>
                     ) : null}

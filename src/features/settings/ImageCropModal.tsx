@@ -7,6 +7,10 @@ import { Modal } from '@/ui/primitives/Modal';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
 import type { CropSelection } from '@/utils/imageProcessor';
+import {
+    type ProfileImageType,
+    isSquareImageType,
+} from '@/utils/profileImageType';
 
 import { ImageCropper } from './ImageCropper';
 
@@ -14,13 +18,7 @@ interface ImageCropModalProps {
     isOpen: boolean;
     onClose: () => void;
     imageFile: File | null;
-    type:
-        | 'avatar'
-        | 'banner'
-        | 'server-banner'
-        | 'emoji'
-        | 'role-icon'
-        | 'sticker';
+    type: ProfileImageType;
     onConfirm: (processedFile: File) => void;
 }
 
@@ -37,14 +35,13 @@ export const ImageCropModal = ({
 
     if (!imageFile) return null;
 
-    const aspectRatio =
-        type === 'avatar' || type === 'emoji' || type === 'role-icon'
-            ? 1
-            : type === 'sticker'
-              ? undefined
-              : type === 'server-banner'
-                ? 16 / 9
-                : 1136 / 400;
+    const aspectRatio = isSquareImageType(type)
+        ? 1
+        : type === 'sticker'
+          ? undefined
+          : type === 'server-banner'
+            ? 16 / 9
+            : 1136 / 400;
 
     const handleConfirm = async (): Promise<void> => {
         if (!crop) return;
@@ -83,6 +80,9 @@ export const ImageCropModal = ({
             }
             case 'role-icon': {
                 return 'Crop your role icon';
+            }
+            case 'badge-icon': {
+                return 'Crop your badge icon';
             }
             case 'sticker': {
                 return 'Crop your sticker';
