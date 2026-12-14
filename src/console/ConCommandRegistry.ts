@@ -1,6 +1,8 @@
+import type { QueryClient } from '@tanstack/react-query';
+
 import type { DosFileSystem } from '@/console/DosFileSystem';
 import type { Terminal } from '@/console/Terminal';
-import type { AppDispatch } from '@/store';
+import type { AppDispatch, RootState } from '@/store';
 
 export interface ConsoleKeyEvent {
     altKey: boolean;
@@ -27,6 +29,8 @@ export interface CopyFileResult {
 
 export interface CommandContext {
     dispatch: AppDispatch;
+    getState?: () => RootState;
+    queryClient?: QueryClient;
     endProgram?: () => void;
     filesystem?: DosFileSystem;
     startProgram?: (program: ConsoleProgram) => void;

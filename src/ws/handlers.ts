@@ -148,7 +148,7 @@ const updateCachedFriend = <T extends Friend | User>(
     return changed ? next : old;
 };
 
-const addMessageToInfiniteCache = (
+export const addMessageToInfiniteCache = (
     queryClient: QueryClient,
     queryKey: readonly unknown[],
     newMessage: ChatMessage,
@@ -173,6 +173,8 @@ const addMessageToInfiniteCache = (
 
 const convertDmToChatMessage = (message: IMessageDm): ChatMessage => ({
     id: message.id ?? message.messageId,
+    type: message.type,
+    variant: message.variant,
     text: message.text,
     createdAt: message.createdAt,
     senderId: message.senderId,
@@ -207,6 +209,10 @@ const convertServerMessageToChatMessage = (
     message: IMessageServer,
 ): ChatMessage => ({
     id: message.id ?? message.messageId,
+    type: message.type,
+    variant: message.variant,
+    referencedMessageId: message.referencedMessageId,
+    specialUser: message.specialUser,
     text: message.text,
     createdAt: message.createdAt,
     senderId: message.senderId,
@@ -763,6 +769,7 @@ export const setupGlobalWsHandlers = (
             );
 
             if (
+                !payload.type &&
                 payload.senderId !== currentUser?.id &&
                 !isReadingDm(payload.senderId)
             ) {

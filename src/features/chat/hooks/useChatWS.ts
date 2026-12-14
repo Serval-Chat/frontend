@@ -75,6 +75,8 @@ export function useChatWS(
     const convertDmToChatMessage = useCallback(
         (message: IMessageDm): ChatMessage => ({
             id: message.id,
+            type: message.type,
+            variant: message.variant,
             channelId: message.channelId,
             text: message.text,
             createdAt: message.createdAt,
@@ -101,6 +103,14 @@ export function useChatWS(
     const convertServerMessageToChatMessage = useCallback(
         (message: IMessageServer | IMessageServerSent): ChatMessage => ({
             id: message.id,
+            type: 'type' in message ? message.type : undefined,
+            variant: 'variant' in message ? message.variant : undefined,
+            referencedMessageId:
+                'referencedMessageId' in message
+                    ? message.referencedMessageId
+                    : undefined,
+            specialUser:
+                'specialUser' in message ? message.specialUser : undefined,
             text: message.text,
             createdAt: message.createdAt,
             senderId: message.senderId,
@@ -349,6 +359,7 @@ export function useChatWS(
                     const confirmed = convertDmToChatMessage(message);
                     const qk = CHAT_QUERY_KEYS.userMessages(selectedFriendId);
                     if (
+                        !message.type &&
                         user?.id &&
                         message.senderId === user.id &&
                         pendingMapRef.current.size > 0
@@ -410,6 +421,7 @@ export function useChatWS(
                     if (
                         user?.id &&
                         message.senderId === user.id &&
+                        !message.type &&
                         pendingMapRef.current.size > 0
                     ) {
                         resolveOptimisticMessage(qk, confirmed);

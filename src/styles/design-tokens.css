@@ -77,6 +77,12 @@
     --color-caution-muted-text: var(--caution-muted-text);
     --color-success-muted: var(--success-muted);
     --color-success-muted-text: var(--success-muted-text);
+    --color-pastel-pink: var(--pastel-pink);
+    --color-pastel-peach: var(--pastel-peach);
+    --color-pastel-butter: var(--pastel-butter);
+    --color-pastel-mint: var(--pastel-mint);
+    --color-pastel-sky: var(--pastel-sky);
+    --color-pastel-lavender: var(--pastel-lavender);
     --color-background: var(--background);
     --color-bg-primary: var(--background);
     --color-status-ring: var(--background);
@@ -135,6 +141,12 @@
 
 :root {
     --button-padding-scale: 0.75;
+    --pastel-pink: #f7b2cf;
+    --pastel-peach: #fbc4a4;
+    --pastel-butter: #f3df98;
+    --pastel-mint: #a8e6cf;
+    --pastel-sky: #a9cdf4;
+    --pastel-lavender: #c9b2f4;
 }
 
 .theme-serval {

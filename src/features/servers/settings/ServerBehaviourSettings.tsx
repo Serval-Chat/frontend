@@ -1,11 +1,14 @@
 import { useMemo, useReducer } from 'react';
 
+import { Hash } from 'lucide-react';
+
 import {
+    useChannels,
     useRoles,
     useServerDetails,
     useUpdateServer,
 } from '@/api/servers/servers.queries';
-import type { Role, Server } from '@/api/servers/servers.types';
+import type { Channel, Role, Server } from '@/api/servers/servers.types';
 import { RoleDot } from '@/features/servers/RoleDot';
 import { DropdownWithSearch } from '@/ui/primitives/DropdownWithSearch';
 import { Heading } from '@/ui/primitives/Heading';
@@ -24,12 +27,14 @@ interface ServerBehaviourSettingsProps {
 interface ServerBehaviourSettingsFormProps {
     server: Server;
     roles: Role[];
+    channels: Channel[];
     serverId: string;
 }
 
 const ServerBehaviourSettingsForm = ({
     server,
     roles,
+    channels,
     serverId,
 }: ServerBehaviourSettingsFormProps) => {
     const { mutate: updateServer, isPending: isUpdating } =
@@ -42,6 +47,12 @@ const ServerBehaviourSettingsForm = ({
         originalFonts: boolean;
         disableUsernameGlowAndCustomColor: boolean;
         originalGlow: boolean;
+        systemChannelId: string | null;
+        originalSystemChannelId: string | null;
+        joinMessagesEnabled: boolean;
+        originalJoinMessages: boolean;
+        leaveMessagesEnabled: boolean;
+        originalLeaveMessages: boolean;
     }
     const [state, patch] = useReducer(mergeReducer<BehaviourState>, {
         selectedRoleId: server.defaultRoleId || null,
@@ -51,6 +62,12 @@ const ServerBehaviourSettingsForm = ({
         disableUsernameGlowAndCustomColor:
             server.disableUsernameGlowAndCustomColor || false,
         originalGlow: server.disableUsernameGlowAndCustomColor || false,
+        systemChannelId: server.systemChannelId ?? null,
+        originalSystemChannelId: server.systemChannelId ?? null,
+        joinMessagesEnabled: server.joinMessagesEnabled ?? true,
+        originalJoinMessages: server.joinMessagesEnabled ?? true,
+        leaveMessagesEnabled: server.leaveMessagesEnabled ?? true,
+        originalLeaveMessages: server.leaveMessagesEnabled ?? true,
     });
     const {
         selectedRoleId,
@@ -59,6 +76,12 @@ const ServerBehaviourSettingsForm = ({
         originalFonts,
         disableUsernameGlowAndCustomColor,
         originalGlow,
+        systemChannelId,
+        originalSystemChannelId,
+        joinMessagesEnabled,
+        originalJoinMessages,
+        leaveMessagesEnabled,
+        originalLeaveMessages,
     } = state;
     const setSelectedRoleId = (v: string | null): void => {
         patch({ selectedRoleId: v });
@@ -82,7 +105,10 @@ const ServerBehaviourSettingsForm = ({
     const hasChanges =
         selectedRoleId !== originalRoleId ||
         disableCustomFonts !== originalFonts ||
-        disableUsernameGlowAndCustomColor !== originalGlow;
+        disableUsernameGlowAndCustomColor !== originalGlow ||
+        systemChannelId !== originalSystemChannelId ||
+        joinMessagesEnabled !== originalJoinMessages ||
+        leaveMessagesEnabled !== originalLeaveMessages;
 
     const handleSave = (): void => {
         if (!hasChanges) return;
@@ -91,12 +117,22 @@ const ServerBehaviourSettingsForm = ({
                 defaultRoleId: selectedRoleId ?? undefined,
                 disableCustomFonts,
                 disableUsernameGlowAndCustomColor,
+                ...(systemChannelId === originalSystemChannelId
+                    ? {}
+                    : { systemChannelId }),
+                joinMessagesEnabled,
+                leaveMessagesEnabled,
             },
             {
                 onSuccess: (): void => {
                     setOriginalRoleId(selectedRoleId);
                     setOriginalFonts(disableCustomFonts);
                     setOriginalGlow(disableUsernameGlowAndCustomColor);
+                    patch({
+                        originalSystemChannelId: systemChannelId,
+                        originalJoinMessages: joinMessagesEnabled,
+                        originalLeaveMessages: leaveMessagesEnabled,
+                    });
                 },
             },
         );
@@ -106,7 +142,30 @@ const ServerBehaviourSettingsForm = ({
         setSelectedRoleId(originalRoleId);
         setDisableCustomFonts(originalFonts);
         setDisableUsernameGlowAndCustomColor(originalGlow);
+        patch({
+            systemChannelId: originalSystemChannelId,
+            joinMessagesEnabled: originalJoinMessages,
+            leaveMessagesEnabled: originalLeaveMessages,
+        });
     };
+
+    const systemChannelOptions = useMemo(
+        () => [
+            {
+                id: 'none',
+                label: 'None',
+                description: 'No system messages will be sent.',
+            },
+            ...channels
+                .filter((channel): boolean => channel.type === 'text')
+                .map((channel) => ({
+                    id: channel.id,
+                    label: channel.name,
+                    icon: <Hash size={14} />,
+                })),
+        ],
+        [channels],
+    );
 
     // Filter out @everyone
     const selectableRoles = useMemo(
@@ -214,6 +273,72 @@ const ServerBehaviourSettingsForm = ({
                     </div>
                 </div>
 
+                <div className="space-y-4 border-t border-border-subtle pt-6">
+                    <div className="space-y-1">
+                        <Text as="p" weight="semibold">
+                            System Messages Channel
+                        </Text>
+                        <Text as="p" size="xs" variant="muted">
+                            Where friendly little notes, like a new member
+                            arriving, get posted.
+                        </Text>
+                    </div>
+
+                    <div className="max-w-md">
+                        <DropdownWithSearch
+                            noOptionsMessage="No text channels found"
+                            options={systemChannelOptions}
+                            placeholder="Select a channel..."
+                            searchPlaceholder="Search channels..."
+                            value={systemChannelId ?? 'none'}
+                            onChange={(value): void => {
+                                patch({
+                                    systemChannelId:
+                                        value === 'none' ? null : value,
+                                });
+                            }}
+                        />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                        <div className="space-y-1">
+                            <Text as="p" weight="semibold">
+                                Welcome New Members
+                            </Text>
+                            <Text as="p" size="xs" variant="muted">
+                                Post a cozy hello when someone joins.
+                            </Text>
+                        </div>
+                        <Toggle
+                            aria-label="Welcome New Members"
+                            checked={joinMessagesEnabled}
+                            disabled={systemChannelId === null}
+                            onCheckedChange={(checked): void => {
+                                patch({ joinMessagesEnabled: checked });
+                            }}
+                        />
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                        <div className="space-y-1">
+                            <Text as="p" weight="semibold">
+                                Say Goodbye to Members
+                            </Text>
+                            <Text as="p" size="xs" variant="muted">
+                                Post a gentle farewell when someone leaves.
+                            </Text>
+                        </div>
+                        <Toggle
+                            aria-label="Say Goodbye to Members"
+                            checked={leaveMessagesEnabled}
+                            disabled={systemChannelId === null}
+                            onCheckedChange={(checked): void => {
+                                patch({ leaveMessagesEnabled: checked });
+                            }}
+                        />
+                    </div>
+                </div>
+
                 <MarkdownBlockadeSettings
                     isPending={isUpdating}
                     rules={server.markdownBlockadeRules}
@@ -240,8 +365,10 @@ export const ServerBehaviourSettings = ({
     const { data: server, isLoading: isServerLoading } =
         useServerDetails(serverId);
     const { data: roles, isLoading: isRolesLoading } = useRoles(serverId);
+    const { data: channels, isLoading: isChannelsLoading } =
+        useChannels(serverId);
 
-    if (isServerLoading || isRolesLoading) {
+    if (isServerLoading || isRolesLoading || isChannelsLoading) {
         return (
             <div className="flex h-full items-center justify-center">
                 <LoadingSpinner />
@@ -253,6 +380,7 @@ export const ServerBehaviourSettings = ({
 
     return (
         <ServerBehaviourSettingsForm
+            channels={channels ?? []}
             key={server.id}
             roles={roles}
             server={server}

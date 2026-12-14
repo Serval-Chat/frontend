@@ -6,6 +6,9 @@ import React, {
     useState,
 } from 'react';
 
+import { useQueryClient } from '@tanstack/react-query';
+import { useStore } from 'react-redux';
+
 import {
     type ConsoleProgram,
     DosFileSystem,
@@ -17,6 +20,7 @@ import { CopyDialog } from '@/dev/nt/CopyDialog';
 import { NTScrollArea } from '@/dev/nt/NTScrollArea';
 import { Window } from '@/dev/nt/Window';
 import { useCopyDialog } from '@/dev/nt/hooks/useCopyDialog';
+import type { RootState } from '@/store';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { toggleConsole } from '@/store/slices/debugOptionsSlice';
 import { mergeReducer } from '@/utils/mergeReducer';
@@ -87,6 +91,8 @@ const useNtTerminalAutosize = (
 
 export const NTConsole = () => {
     const dispatch = useAppDispatch();
+    const store = useStore<RootState>();
+    const queryClient = useQueryClient();
     const isOpen = useAppSelector(
         (state): boolean => state.debugOptions.isConsoleOpen,
     );
@@ -235,6 +241,8 @@ export const NTConsole = () => {
             const result = await registry.execute(input, {
                 copyFile: runCopy,
                 dispatch,
+                getState: store.getState,
+                queryClient,
                 endProgram: (): void => {
                     activeProgramRef.current = null;
                     setActiveProgram(null);

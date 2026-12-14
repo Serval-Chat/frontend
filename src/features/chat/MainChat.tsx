@@ -19,6 +19,7 @@ import {
     MessagesList,
     type MessagesListHandle,
 } from '@/features/chat/MessagesList';
+import { OpenPinsProvider } from '@/features/chat/OpenPinsContext';
 import { TypingIndicator } from '@/features/chat/TypingIndicator';
 import { useChatConversationActions } from '@/features/chat/hooks/useChatConversationActions';
 import { useChatDebugKeybinds } from '@/features/chat/hooks/useChatDebugKeybinds';
@@ -413,6 +414,9 @@ export const MainChat = ({
         debugTypingCount: 0,
         isAtBottom: true,
     });
+    const openPins = useCallback((): void => {
+        patchUi({ showPins: true });
+    }, []);
     const {
         isDragging,
         replyingTo,
@@ -696,59 +700,61 @@ export const MainChat = ({
                 className="flex min-h-0 flex-1 overflow-hidden"
                 style={{ paddingTop: 'var(--chat-header-height, 0px)' }}
             >
-                <ChatMainColumn
-                    canBypassSlowMode={canBypassSlowMode}
-                    canSendMessages={canSendMessages}
-                    chatContainerRef={chatContainerRef}
-                    cooldown={cooldown}
-                    discardMessage={discardMessage}
-                    fileQueueResult={fileQueueResult}
-                    friendUser={friendUser}
-                    hasNextPage={hasNextPage}
-                    hasVisibleStickyMessage={
-                        isServerContext && hasVisibleStickyMessage
-                    }
-                    isAtBottom={isAtBottom}
-                    isDragging={isDragging}
-                    isFetchingNewerMessages={isFetchingNewerMessages}
-                    isFetchingNextPage={isFetchingNextPage}
-                    isLoading={isLoading}
-                    isOwner={isOwner}
-                    isServerContext={isServerContext}
-                    isViewingOlderMessages={isViewingOlderMessages}
-                    me={currentUser}
-                    memberMaps={memberMaps}
-                    messageChannelData={messageChannelData}
-                    messagePermissions={messagePermissions}
-                    messages={messages}
-                    messagesListRef={messagesListRef}
-                    quickReactions={quickReactions}
-                    replyingTo={replyingTo}
-                    resolvedTypingUsers={resolvedTypingUsers}
-                    retryMessage={retryMessage}
-                    selectedChannel={selectedChannel}
-                    selectedChannelId={selectedChannelId}
-                    selectedFriendId={selectedFriendId}
-                    selectedServerId={selectedServerId}
-                    sendMessage={sendMessage}
-                    sendTyping={sendTyping}
-                    serverDetails={serverDetails}
-                    setCooldown={setCooldown}
-                    targetMessageId={targetMessageId}
-                    usernameStyle={usernameStyle}
-                    onAtBottomChange={(atBottom): void => {
-                        patchUi({ isAtBottom: atBottom });
-                    }}
-                    onCancelReply={(): void => {
-                        patchUi({ replyingTo: null });
-                    }}
-                    onJumpToLatest={handleJumpToLatestSmooth}
-                    onLoadMore={handleLoadMore}
-                    onLoadNewer={handleLoadNewer}
-                    onReplyClick={handleReplyClick}
-                    onReplyToMessage={handleReplyToMessage}
-                    onStickyVisibilityChange={handleStickyVisibilityChange}
-                />
+                <OpenPinsProvider openPins={openPins}>
+                    <ChatMainColumn
+                        canBypassSlowMode={canBypassSlowMode}
+                        canSendMessages={canSendMessages}
+                        chatContainerRef={chatContainerRef}
+                        cooldown={cooldown}
+                        discardMessage={discardMessage}
+                        fileQueueResult={fileQueueResult}
+                        friendUser={friendUser}
+                        hasNextPage={hasNextPage}
+                        hasVisibleStickyMessage={
+                            isServerContext && hasVisibleStickyMessage
+                        }
+                        isAtBottom={isAtBottom}
+                        isDragging={isDragging}
+                        isFetchingNewerMessages={isFetchingNewerMessages}
+                        isFetchingNextPage={isFetchingNextPage}
+                        isLoading={isLoading}
+                        isOwner={isOwner}
+                        isServerContext={isServerContext}
+                        isViewingOlderMessages={isViewingOlderMessages}
+                        me={currentUser}
+                        memberMaps={memberMaps}
+                        messageChannelData={messageChannelData}
+                        messagePermissions={messagePermissions}
+                        messages={messages}
+                        messagesListRef={messagesListRef}
+                        quickReactions={quickReactions}
+                        replyingTo={replyingTo}
+                        resolvedTypingUsers={resolvedTypingUsers}
+                        retryMessage={retryMessage}
+                        selectedChannel={selectedChannel}
+                        selectedChannelId={selectedChannelId}
+                        selectedFriendId={selectedFriendId}
+                        selectedServerId={selectedServerId}
+                        sendMessage={sendMessage}
+                        sendTyping={sendTyping}
+                        serverDetails={serverDetails}
+                        setCooldown={setCooldown}
+                        targetMessageId={targetMessageId}
+                        usernameStyle={usernameStyle}
+                        onAtBottomChange={(atBottom): void => {
+                            patchUi({ isAtBottom: atBottom });
+                        }}
+                        onCancelReply={(): void => {
+                            patchUi({ replyingTo: null });
+                        }}
+                        onJumpToLatest={handleJumpToLatestSmooth}
+                        onLoadMore={handleLoadMore}
+                        onLoadNewer={handleLoadNewer}
+                        onReplyClick={handleReplyClick}
+                        onReplyToMessage={handleReplyToMessage}
+                        onStickyVisibilityChange={handleStickyVisibilityChange}
+                    />
+                </OpenPinsProvider>
 
                 <ChatSearchSidebar
                     channelId={selectedChannelId}

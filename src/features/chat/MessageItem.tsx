@@ -8,6 +8,7 @@ import type {
 } from '@/api/servers/servers.types';
 import type { User } from '@/api/users/users.types';
 import { Message } from '@/features/chat/Message';
+import { SystemMessage } from '@/features/chat/SystemMessage';
 import type { QuickReactionEmoji } from '@/hooks/useFrequentlyUsedEmojis';
 import type { ProcessedChatMessage } from '@/types/chat.ui';
 import { shouldGroupMessages } from '@/utils/timestamp';
@@ -126,8 +127,34 @@ export const MessageItem = React.memo(
                 .filter((candidate): candidate is Role => !!candidate);
         }, [senderMember, roleMap]);
 
+        if (message.type) {
+            return (
+                <SystemMessage
+                    canDelete={
+                        !!isOwner ||
+                        hasPermission('administrator') ||
+                        hasPermission('manageMessages') ||
+                        hasPermission('deleteMessagesOfOthers')
+                    }
+                    disableColors={disableColors}
+                    disableCustomFonts={disableCustomFonts}
+                    disableGlow={disableGlow}
+                    disableGlowAndColors={disableGlowAndColors}
+                    iconRole={iconRole || message.iconRole}
+                    isHighlighted={isHighlighted}
+                    localNickname={localNickname}
+                    message={message}
+                    role={role || message.role}
+                    type={message.type}
+                    use24HourTime={me?.settings?.use24HourTime}
+                    onJumpToMessage={onReplyClick}
+                />
+            );
+        }
+
         const isGroupStart =
             !prevMessage ||
+            !!prevMessage.type ||
             !!message.replyTo ||
             !!message.replyToId ||
             !!message.repliedToMessageId ||

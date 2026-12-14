@@ -29,7 +29,7 @@ export async function initTauriNotifications(
             WsEvents.MESSAGE_DM,
             (payload): void => {
                 const me = queryClient.getQueryData<{ id: string }>(['me']);
-                if (payload.senderId === me?.id) return;
+                if (payload.type || payload.senderId === me?.id) return;
 
                 sendNotification({
                     title: payload.senderUsername,

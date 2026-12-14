@@ -37,6 +37,9 @@ export interface Server {
     verificationRequested?: boolean;
     discoveryEnabled?: boolean;
     deletedMessageRetentionMinutes?: number;
+    systemChannelId?: string | null;
+    joinMessagesEnabled?: boolean;
+    leaveMessagesEnabled?: boolean;
     tags?: string[];
     createdAt?: string;
     updatedAt?: string;

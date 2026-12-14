@@ -141,6 +141,132 @@ describe('useChatWS embeds mapping', (): void => {
     });
 });
 
+describe('useChatWS system messages', (): void => {
+    beforeEach((): void => {
+        webSocketHandlers.clear();
+    });
+
+    it('does not let my own join message resolve a pending send', (): void => {
+        const queryClient = new QueryClient();
+        const queryKey = CHAT_QUERY_KEYS.channelMessages('s1', 'c1', null);
+        queryClient.setQueryData(queryKey, {
+            pages: [[]],
+            pageParams: [undefined],
+        });
+        const wrapper = ({
+            children,
+        }: {
+            children: React.ReactNode;
+        }): React.JSX.Element => (
+            <MemoryRouter>
+                <QueryClientProvider client={queryClient}>
+                    {children}
+                </QueryClientProvider>
+            </MemoryRouter>
+        );
+
+        const { result } = renderHook(() => useChatWS(undefined, 's1', 'c1'), {
+            wrapper,
+        });
+        act((): void => {
+            result.current.sendMessage('hello');
+        });
+
+        act((): void => {
+            void webSocketHandlers.get(WsEvents.MESSAGE_SERVER)?.({
+                messageId: 'join1',
+                id: 'join1',
+                serverId: 's1',
+                channelId: 'c1',
+                senderId: 'me',
+                senderUsername: 'me',
+                type: 'member_join',
+                text: '',
+                createdAt: new Date().toISOString(),
+                isEdited: false,
+                isWebhook: false,
+                embeds: [],
+                attachments: [],
+                reactions: [],
+            });
+        });
+
+        const messages =
+            queryClient.getQueryData<{ pages: ChatMessage[][] }>(queryKey)
+                ?.pages[0] ?? [];
+        expect(
+            messages.find((m): boolean => m.text === 'hello')?._pending,
+        ).toBe('sending');
+        expect(messages.find((m): boolean => m.id === 'join1')?.type).toBe(
+            'member_join',
+        );
+    });
+
+    it('does not let my own friend note resolve a pending DM send', (): void => {
+        const queryClient = new QueryClient();
+        const queryKey = CHAT_QUERY_KEYS.userMessages('friend1');
+        queryClient.setQueryData(queryKey, {
+            pages: [[]],
+            pageParams: [undefined],
+        });
+        const wrapper = ({
+            children,
+        }: {
+            children: React.ReactNode;
+        }): React.JSX.Element => (
+            <MemoryRouter>
+                <QueryClientProvider client={queryClient}>
+                    {children}
+                </QueryClientProvider>
+            </MemoryRouter>
+        );
+
+        const { result } = renderHook(() => useChatWS('friend1'), {
+            wrapper,
+        });
+        act((): void => {
+            result.current.sendMessage('hello');
+        });
+
+        act((): void => {
+            void webSocketHandlers.get(WsEvents.MESSAGE_DM)?.({
+                messageId: 'fa1',
+                id: 'fa1',
+                channelId: 'dm1',
+                senderId: 'me',
+                senderUsername: 'me',
+                receiverId: 'friend1',
+                receiverUsername: 'friend',
+                type: 'friend_accepted',
+                text: '',
+                createdAt: new Date().toISOString(),
+                isEdited: false,
+                isPinned: false,
+                isSticky: false,
+                isWebhook: false,
+                stickerId: null,
+                poll: null,
+                embeds: [],
+                components: [],
+                attachments: [],
+                reactions: [],
+                interaction: null,
+                senderIsBot: false,
+            });
+        });
+
+        const messages =
+            queryClient.getQueryData<{ pages: ChatMessage[][] }>(queryKey)
+                ?.pages[0] ?? [];
+        expect(
+            messages.find((m): boolean => m.text === 'hello')?._pending,
+        ).toBe('sending');
+        expect(messages.find((m): boolean => m.id === 'fa1')?.type).toBe(
+            'friend_accepted',
+        );
+    });
+});
+
 describe('useChatWS bulk delete by author', (): void => {
     beforeEach((): void => {
         webSocketHandlers.clear();

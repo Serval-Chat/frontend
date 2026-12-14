@@ -3,6 +3,7 @@ import type {
     MessagePoll,
     MessageReaction,
     OutgoingPoll,
+    SystemMessageType,
 } from '@/api/chat/chat.types';
 import type {
     Category,
@@ -105,6 +106,8 @@ export interface IMessageDm {
     reactions: [];
     interaction: null;
     senderIsBot: boolean;
+    type?: SystemMessageType;
+    variant?: number;
 }
 
 /**
@@ -116,6 +119,10 @@ export interface IMessageServer {
     serverId: string;
     channelId: string;
     senderId: string;
+    type?: SystemMessageType;
+    variant?: number;
+    referencedMessageId?: string;
+    specialUser?: boolean;
     senderUsername: string;
     senderProfilePicture?: string | null;
     text: string;

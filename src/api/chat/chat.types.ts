@@ -128,10 +128,23 @@ export interface MessageSearchResponse {
     total: number;
 }
 
+export const SYSTEM_MESSAGE_TYPES = [
+    'member_join',
+    'member_leave',
+    'friend_accepted',
+    'message_pinned',
+] as const;
+
+export type SystemMessageType = (typeof SYSTEM_MESSAGE_TYPES)[number];
+
 export interface ChatMessage {
     id: string;
     _pending?: 'sending' | 'failed';
     _localId?: string;
+    type?: SystemMessageType;
+    variant?: number;
+    referencedMessageId?: string;
+    specialUser?: boolean;
     text: string;
     createdAt: string;
     senderId: string;

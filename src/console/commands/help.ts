@@ -41,13 +41,7 @@ const HELP_DETAILS: Record<string, string[]> = {
     ],
     run: ['Runs a file or script in the console.', '', 'RUN [filename]'],
     snake: ['Plays snake game'],
-    meow: [
-        'Displays a random ASCII art cat.',
-        '',
-        'MEOW',
-        '',
-        'Meow',
-    ],
+    meow: ['Displays a random ASCII art cat.', '', 'MEOW', '', 'Meow'],
     ansitest: ['Displays all supported ANSI color and style codes.'],
     fastfetch: [
         'Displays a summary of system information.',
@@ -85,6 +79,13 @@ const HELP_DETAILS: Record<string, string[]> = {
         '',
         'Wipes the console filesystem and system identity, giving',
         'a fresh install on next FASTFETCH/DIR.',
+    ],
+    sysmsg: [
+        'Shows a system message in the open channel or DM, on this client only.',
+        '',
+        'SYSMSG type [/as:userId] [/ref:messageId]',
+        'SYSMSG /all [/as:userId] [/ref:messageId]',
+        'SYSMSG /list',
     ],
 };
 
@@ -148,6 +149,7 @@ export const helpCommand: ConCommandReactor = {
                 '  FASTFETCH - Displays a summary of system information',
                 '  BASIC    - Starts the Serchat BASIC interpreter',
                 '  FORMAT   - Formats a disk (resets the console to a fresh install)',
+                '  SYSMSG   - Shows a system message in the open channel or DM',
             ],
         };
     },
