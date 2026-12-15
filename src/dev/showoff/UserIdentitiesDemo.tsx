@@ -1,25 +1,12 @@
-import type { User, UsernameFont } from '@/api/users/users.types';
+import { USERNAME_FONTS, type User } from '@/api/users/users.types';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
+import { Link } from '@/ui/primitives/Link';
 import { Text } from '@/ui/primitives/Text';
 
 import { DemoItem } from './DemoItem';
 import { DemoSection } from './DemoSection';
 import { SHOWOFF_SECTIONS } from './config';
-
-const ALL_FONTS: UsernameFont[] = [
-    'default',
-    'Audiowide',
-    'Bebas Neue',
-    'Betania Patmos',
-    'Google Sans Code',
-    'Noto Sans',
-    'Pacifico',
-    'Playpen Sans Deva',
-    'Rampart One',
-    'Roboto',
-    'Workbench',
-];
 
 const mockUsers: Record<'normal' | 'glowing' | 'gradient' | 'fancy', User> = {
     normal: {
@@ -117,6 +104,9 @@ export const UserIdentitiesDemo = () => (
 
         <DemoItem id="styled-usernames" title="Styled Usernames">
             <div className="flex flex-col gap-4">
+                <Link to="/showoff/usernames">
+                    Open the username render lab →
+                </Link>
                 <div className="flex items-center gap-2">
                     <Text className="w-24" size="sm" variant="muted">
                         Default:
@@ -154,7 +144,7 @@ export const UserIdentitiesDemo = () => (
 
         <DemoItem id="all-fonts" title="All Username Fonts">
             <div className="flex flex-col gap-4">
-                {ALL_FONTS.map((font) => (
+                {USERNAME_FONTS.map((font) => (
                     <div className="flex items-center gap-2" key={font}>
                         <Text className="w-32" size="sm" variant="muted">
                             {font}:

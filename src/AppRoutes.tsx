@@ -57,6 +57,11 @@ const ResetPassword = lazy(() =>
 const Showoff = lazy(() =>
     import('@/pages/Showoff').then((m) => ({ default: m.Showoff })),
 );
+const ShowoffUsernames = lazy(() =>
+    import('@/pages/ShowoffUsernames').then((m) => ({
+        default: m.ShowoffUsernames,
+    })),
+);
 const TauriGateway = lazy(
     (): Promise<{ default: never } | { default: () => React.ReactElement }> =>
         import('@/pages/TauriGateway').then(
@@ -188,6 +193,14 @@ export const AppRoutes = (): React.ReactNode => (
                     </WebOnly>
                 }
                 path="/showoff"
+            />
+            <Route
+                element={
+                    <WebOnly>
+                        <ShowoffUsernames />
+                    </WebOnly>
+                }
+                path="/showoff/usernames"
             />
             <Route element={<EmbedBuilder />} path="/embed-builder" />
             {import.meta.env.DEV && (

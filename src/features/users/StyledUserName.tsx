@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 
 import type { Role } from '@/api/servers/servers.types';
-import type { User } from '@/api/users/users.types';
+import { USERNAME_FONTS, type User } from '@/api/users/users.types';
 import { Text } from '@/ui/primitives/Text';
 import { resolveApiUrl } from '@/utils/apiUrl';
 import { cn } from '@/utils/cn';
@@ -23,49 +23,10 @@ interface StyledUserNameProps {
 
 const glowIntensity = 0.7;
 
-const SUPPORTED_USERNAME_FONTS = [
-    'default',
-    'Audiowide',
-    'Bebas Neue',
-    'Betania Patmos',
-    'Google Sans Code',
-    'Noto Sans',
-    'Pacifico',
-    'Playpen Sans Deva',
-    'Rampart One',
-    'Roboto',
-    'Workbench',
-] as const;
-
-const FONT_IMPORTS: Partial<
-    Record<(typeof SUPPORTED_USERNAME_FONTS)[number], string>
-> = {
-    Audiowide:
-        'https://fonts.googleapis.com/css2?family=Audiowide&display=swap',
-    'Bebas Neue':
-        'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap',
-    'Betania Patmos':
-        'https://fonts.googleapis.com/css2?family=Betania+Patmos&display=swap',
-    'Google Sans Code':
-        'https://fonts.googleapis.com/css2?family=Google+Sans+Code&display=swap',
-    'Noto Sans':
-        'https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap',
-    Pacifico: 'https://fonts.googleapis.com/css2?family=Pacifico&display=swap',
-    'Playpen Sans Deva':
-        'https://fonts.googleapis.com/css2?family=Playpen+Sans+Deva&display=swap',
-    'Rampart One':
-        'https://fonts.googleapis.com/css2?family=Rampart+One&display=swap',
-    Roboto: 'https://fonts.googleapis.com/css2?family=Roboto&display=swap',
-    Workbench:
-        'https://fonts.googleapis.com/css2?family=Workbench&display=swap',
-};
-
 const loadedUsernameFonts = new Set<string>();
 
 const loadUsernameFont = (font: string): void => {
-    const href =
-        FONT_IMPORTS[font as keyof typeof FONT_IMPORTS] ||
-        `https://fonts.googleapis.com/css2?family=${encodeURIComponent(font).replaceAll('%20', '+')}&display=swap`;
+    const href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(font).replaceAll('%20', '+')}&display=swap`;
 
     if (loadedUsernameFonts.has(href)) return;
 
@@ -98,12 +59,7 @@ export const StyledUserName = React.memo(
     }: StyledUserNameProps) => {
         let usernameFont = disableCustomFonts ? undefined : user?.usernameFont;
 
-        if (
-            usernameFont &&
-            !SUPPORTED_USERNAME_FONTS.includes(
-                usernameFont as (typeof SUPPORTED_USERNAME_FONTS)[number],
-            )
-        ) {
+        if (usernameFont && !USERNAME_FONTS.includes(usernameFont)) {
             usernameFont = undefined;
         }
 

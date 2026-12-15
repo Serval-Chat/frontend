@@ -1,18 +1,21 @@
 import type { PresenceStatus } from '@/types/presence';
 import type { BadgeIcon } from '@/ui/utils/iconMap';
 
-export type UsernameFont =
-    | 'default'
-    | 'Audiowide'
-    | 'Bebas Neue'
-    | 'Betania Patmos'
-    | 'Google Sans Code'
-    | 'Noto Sans'
-    | 'Pacifico'
-    | 'Playpen Sans Deva'
-    | 'Rampart One'
-    | 'Roboto'
-    | 'Workbench';
+export const USERNAME_FONTS = [
+    'default',
+    'Audiowide',
+    'Bebas Neue',
+    'Betania Patmos',
+    'Google Sans Code',
+    'Noto Sans',
+    'Pacifico',
+    'Playpen Sans Deva',
+    'Rampart One',
+    'Roboto',
+    'Workbench',
+] as const;
+
+export type UsernameFont = (typeof USERNAME_FONTS)[number];
 
 export type MessageAlignment = 'left' | 'right';
 

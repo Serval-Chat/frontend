@@ -1,5 +1,9 @@
 import { useMe } from '@/api/users/users.queries';
-import type { User, UsernameFont } from '@/api/users/users.types';
+import {
+    USERNAME_FONTS,
+    type User,
+    type UsernameFont,
+} from '@/api/users/users.types';
 import { useAppearanceForm } from '@/features/settings/hooks/useAppearanceForm';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfileCard } from '@/features/users/profile/UserProfileCard';
@@ -17,43 +21,11 @@ import { ProfileColorsSection } from './ProfileColorsSection';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { UsernameGradientSection } from './UsernameGradientSection';
 
-const FONT_OPTIONS = [
-    {
-        id: 'default',
-        label: 'Default (Noto Sans)',
-        style: { fontFamily: 'default' },
-    },
-    { id: 'Audiowide', label: 'Audiowide', style: { fontFamily: 'Audiowide' } },
-    {
-        id: 'Bebas Neue',
-        label: 'Bebas Neue',
-        style: { fontFamily: 'Bebas Neue' },
-    },
-    {
-        id: 'Betania Patmos',
-        label: 'Betania Patmos',
-        style: { fontFamily: 'Betania Patmos' },
-    },
-    {
-        id: 'Google Sans Code',
-        label: 'Google Sans Code',
-        style: { fontFamily: 'Google Sans Code' },
-    },
-    { id: 'Noto Sans', label: 'Noto Sans', style: { fontFamily: 'Noto Sans' } },
-    { id: 'Pacifico', label: 'Pacifico', style: { fontFamily: 'Pacifico' } },
-    {
-        id: 'Playpen Sans Deva',
-        label: 'Playpen Sans Deva',
-        style: { fontFamily: 'Playpen Sans Deva' },
-    },
-    {
-        id: 'Rampart One',
-        label: 'Rampart One',
-        style: { fontFamily: 'Rampart One' },
-    },
-    { id: 'Roboto', label: 'Roboto', style: { fontFamily: 'Roboto' } },
-    { id: 'Workbench', label: 'Workbench', style: { fontFamily: 'Workbench' } },
-];
+const FONT_OPTIONS = USERNAME_FONTS.map((font) => ({
+    id: font,
+    label: font === 'default' ? 'Default (Noto Sans)' : font,
+    style: { fontFamily: font },
+}));
 
 const AppearanceSettingsForm = ({ user }: { user: User }) => {
     const f = useAppearanceForm(user);
