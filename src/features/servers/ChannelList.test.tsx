@@ -127,6 +127,9 @@ vi.mock('@tanstack/react-virtual', () => ({
                     key: i,
                 })),
             getTotalSize: (): number => options.count * 32,
+            measurementsCache: Array.from({ length: options.count }).map(
+                (_, i) => ({ index: i, start: i * 32, end: (i + 1) * 32 }),
+            ),
             measureElement: vi.fn(),
         })),
 }));
@@ -267,6 +270,29 @@ describe('ChannelList state cluster', (): void => {
         expect(screen.getByText('General')).toBeInTheDocument();
         expect(screen.getByText('general')).toBeInTheDocument();
         expect(screen.getByText('random')).toBeInTheDocument();
+    });
+
+    it('draws a category background behind the category and its channels, and none for categories without one', (): void => {
+        renderChannelList({
+            channels: [channel1, channel2, channel3],
+            categories: [
+                {
+                    ...category1,
+                    backgroundImage: '/api/v1/servers/banner/cat-1-bg.webp',
+                },
+                category2,
+            ],
+        });
+
+        const background = screen.getByTestId('category-background-cat-1');
+        expect(background.style.backgroundImage).toContain(
+            '/api/v1/servers/banner/cat-1-bg.webp',
+        );
+        expect(background.style.top).toBe('0px');
+        expect(background.style.height).toBe('96px');
+        expect(
+            screen.queryByTestId('category-background-cat-2'),
+        ).not.toBeInTheDocument();
     });
 
     it('renders channels when categories/channels are already loaded on the very first render', (): void => {

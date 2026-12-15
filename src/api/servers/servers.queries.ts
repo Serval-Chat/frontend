@@ -1024,6 +1024,29 @@ export const useUpdateCategory = (
     });
 };
 
+export const useSetCategoryBackground = (
+    serverId: string,
+    categoryId: string,
+): UseMutationResult<string | null, Error, File | null> => {
+    const queryClient = useQueryClient();
+    const { showToast } = useToast();
+    return useMutation({
+        mutationFn: (background: File | null): Promise<string | null> =>
+            serversApi.setCategoryBackground(serverId, categoryId, background),
+        onSuccess: (): void => {
+            void queryClient.invalidateQueries({
+                queryKey: SERVERS_QUERY_KEYS.categories(serverId),
+            });
+        },
+        onError: (error): void => {
+            showToast(
+                extractApiError(error, 'Failed to update category background'),
+                'error',
+            );
+        },
+    });
+};
+
 export const useDeleteCategory = (
     serverId: string,
 ): UseMutationResult<void, Error, string> => {

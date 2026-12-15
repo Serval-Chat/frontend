@@ -18,8 +18,10 @@ import { ContextMenu } from '@/ui/primitives/ContextMenu';
 import { mergeReducer } from '@/utils/mergeReducer';
 import { wsMessages } from '@/ws/messages';
 
+import { CategoryBackgrounds } from './CategoryBackgrounds';
 import { ChannelListModals } from './ChannelListModals';
 import { ChannelListRow } from './ChannelListRow';
+import { getCategoryBackgrounds } from './channelListModel';
 
 interface ChannelListProps {
     channels: Channel[];
@@ -279,88 +281,106 @@ export const ChannelList = ({
               const item = visibleItems[virtualRow.index];
               return item ? [{ item, virtualRow }] : [];
           });
+    const categoryBackgrounds = isReordering
+        ? []
+        : getCategoryBackgrounds(
+              visibleItems,
+              rowVirtualizer.measurementsCache,
+          );
 
     return (
         <ContextMenu className="flex-1" items={getGlobalMenuItems()}>
             <div className="flex min-h-full flex-col space-y-0.5 px-2">
-                <Reorder.Group
-                    axis="y"
-                    className="relative space-y-0.5"
-                    style={{
-                        height: isReordering
-                            ? 'auto'
-                            : `${rowVirtualizer.getTotalSize()}px`,
-                    }}
-                    values={visibleItems}
-                    onReorder={handleReorder}
-                >
-                    {renderedItems.map(
-                        ({ item, virtualRow }, index): React.ReactNode => {
-                            const channelAccess =
-                                item.type === 'channel'
-                                    ? accessByChannelId.get(item.id)
-                                    : undefined;
+                <div className="relative">
+                    <CategoryBackgrounds backgrounds={categoryBackgrounds} />
+                    <Reorder.Group
+                        axis="y"
+                        className="relative space-y-0.5"
+                        style={{
+                            height: isReordering
+                                ? 'auto'
+                                : `${rowVirtualizer.getTotalSize()}px`,
+                        }}
+                        values={visibleItems}
+                        onReorder={handleReorder}
+                    >
+                        {renderedItems.map(
+                            ({ item, virtualRow }, index): React.ReactNode => {
+                                const channelAccess =
+                                    item.type === 'channel'
+                                        ? accessByChannelId.get(item.id)
+                                        : undefined;
 
-                            return (
-                                <React.Fragment key={item.id}>
-                                    {dropIndicatorIndex === index ? (
-                                        <motion.div
-                                            layout
-                                            className="mx-2 h-0.5 shrink-0 rounded-full bg-success"
-                                            data-testid="drop-indicator"
+                                return (
+                                    <React.Fragment key={item.id}>
+                                        {dropIndicatorIndex === index ? (
+                                            <motion.div
+                                                layout
+                                                className="mx-2 h-0.5 shrink-0 rounded-full bg-success"
+                                                data-testid="drop-indicator"
+                                            />
+                                        ) : null}
+                                        <ChannelListRow
+                                            canConnect={
+                                                channelAccess?.canConnect ??
+                                                false
+                                            }
+                                            canManageChannels={
+                                                canManageChannels
+                                            }
+                                            canViewChannels={
+                                                channelAccess?.canViewChannels ??
+                                                false
+                                            }
+                                            channelPings={channelPings}
+                                            collapsedCategories={
+                                                collapsedCategories
+                                            }
+                                            draggingCategoryId={
+                                                draggingCategoryId
+                                            }
+                                            existingCategoryIds={
+                                                existingCategoryIds
+                                            }
+                                            getCategoryMenuItems={
+                                                getCategoryMenuItems
+                                            }
+                                            getChannelMenuItems={
+                                                getChannelMenuItems
+                                            }
+                                            isMobile={isMobile}
+                                            isPermissionLoading={
+                                                isPermissionLoading
+                                            }
+                                            isReordering={isReordering}
+                                            item={item}
+                                            measureElement={
+                                                rowVirtualizer.measureElement
+                                            }
+                                            selectedChannelId={
+                                                selectedChannelId
+                                            }
+                                            selectedServerId={selectedServerId}
+                                            virtualRow={virtualRow}
+                                            voiceParticipants={
+                                                voiceParticipants
+                                            }
+                                            onChannelClick={handleChannelClick}
+                                            onCreateChannelInCategory={
+                                                handleCreateChannelInCategory
+                                            }
+                                            onDragEnd={handleRowDragEnd}
+                                            onDragStart={handleDragStartItem}
+                                            onEditCategory={handleEditCategory}
+                                            onEditChannel={handleEditChannel}
+                                            onToggleCategory={toggleCategory}
                                         />
-                                    ) : null}
-                                    <ChannelListRow
-                                        canConnect={
-                                            channelAccess?.canConnect ?? false
-                                        }
-                                        canManageChannels={canManageChannels}
-                                        canViewChannels={
-                                            channelAccess?.canViewChannels ??
-                                            false
-                                        }
-                                        channelPings={channelPings}
-                                        collapsedCategories={
-                                            collapsedCategories
-                                        }
-                                        draggingCategoryId={draggingCategoryId}
-                                        existingCategoryIds={
-                                            existingCategoryIds
-                                        }
-                                        getCategoryMenuItems={
-                                            getCategoryMenuItems
-                                        }
-                                        getChannelMenuItems={
-                                            getChannelMenuItems
-                                        }
-                                        isMobile={isMobile}
-                                        isPermissionLoading={
-                                            isPermissionLoading
-                                        }
-                                        isReordering={isReordering}
-                                        item={item}
-                                        measureElement={
-                                            rowVirtualizer.measureElement
-                                        }
-                                        selectedChannelId={selectedChannelId}
-                                        selectedServerId={selectedServerId}
-                                        virtualRow={virtualRow}
-                                        voiceParticipants={voiceParticipants}
-                                        onChannelClick={handleChannelClick}
-                                        onCreateChannelInCategory={
-                                            handleCreateChannelInCategory
-                                        }
-                                        onDragEnd={handleRowDragEnd}
-                                        onDragStart={handleDragStartItem}
-                                        onEditCategory={handleEditCategory}
-                                        onEditChannel={handleEditChannel}
-                                        onToggleCategory={toggleCategory}
-                                    />
-                                </React.Fragment>
-                            );
-                        },
-                    )}
-                </Reorder.Group>
+                                    </React.Fragment>
+                                );
+                            },
+                        )}
+                    </Reorder.Group>
+                </div>
 
                 <ChannelListModals
                     createCategoryId={createCategoryId}

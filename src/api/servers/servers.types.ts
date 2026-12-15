@@ -116,6 +116,7 @@ export interface Category {
     position: number;
     permissions?: Record<string, Record<string, boolean>>;
     markdownBlockadeRules?: MarkdownBlockadeRule[];
+    backgroundImage?: string | null;
 }
 
 export interface RolePermissions {

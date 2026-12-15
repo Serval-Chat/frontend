@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
-import { Trash2 } from 'lucide-react';
+import { ImagePlus, Trash2 } from 'lucide-react';
 
 import {
+    useCategories,
     useDeleteCategory,
+    useSetCategoryBackground,
     useUpdateCategory,
 } from '@/api/servers/servers.queries';
 import type { Category } from '@/api/servers/servers.types';
 import { Button } from '@/ui/primitives/Button';
+import { FileInput } from '@/ui/primitives/FileInput';
 import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
 import { Label } from '@/ui/primitives/Label';
@@ -15,6 +18,7 @@ import { Modal } from '@/ui/primitives/Modal';
 import { ModalFooter } from '@/ui/primitives/ModalFooter';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { Text } from '@/ui/primitives/Text';
+import { resolveApiUrl } from '@/utils/apiUrl';
 
 interface CategoryOverviewSettingsProps {
     category: Category;
@@ -39,6 +43,15 @@ export const CategoryOverviewSettings = ({
     );
     const { mutate: deleteCategory, isPending: isDeleting } = useDeleteCategory(
         category.serverId,
+    );
+    const { mutate: setBackground, isPending: isSavingBackground } =
+        useSetCategoryBackground(category.serverId, category.id);
+    const backgroundInputRef = useRef<HTMLInputElement>(null);
+    const { data: categories } = useCategories(category.serverId);
+    const liveCategory =
+        categories?.find((c): boolean => c.id === category.id) ?? category;
+    const backgroundUrl = resolveApiUrl(
+        liveCategory.backgroundImage ?? undefined,
     );
 
     const [syncedCategoryId, setSyncedCategoryId] = useState(category.id);
@@ -81,7 +94,9 @@ export const CategoryOverviewSettings = ({
                 <Heading className="mb-1" level={2} variant="section">
                     Category Overview
                 </Heading>
-                <Text variant="muted">Update your category's name.</Text>
+                <Text variant="muted">
+                    Update your category's name and appearance.
+                </Text>
             </div>
 
             <div className="space-y-8">
@@ -95,6 +110,68 @@ export const CategoryOverviewSettings = ({
                             setName(e.target.value);
                         }}
                     />
+                </div>
+
+                <div className="space-y-2">
+                    <Label htmlFor="category-background-upload">
+                        Background Image
+                    </Label>
+                    <Text as="p" size="xs" variant="muted">
+                        Shown behind this category and its channels in the
+                        channel list.
+                    </Text>
+                    <FileInput
+                        accept="image/*"
+                        id="category-background-upload"
+                        ref={backgroundInputRef}
+                        onChange={(e): void => {
+                            const file = e.target.files?.[0];
+                            if (file) setBackground(file);
+                            e.target.value = '';
+                        }}
+                    />
+                    <div className="flex items-center gap-4">
+                        <div
+                            className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-bg-subtle bg-cover bg-center"
+                            data-testid="category-background-preview"
+                            style={
+                                backgroundUrl
+                                    ? {
+                                          backgroundImage: `url("${backgroundUrl}")`,
+                                      }
+                                    : undefined
+                            }
+                        >
+                            {backgroundUrl ? null : (
+                                <Text size="xs" variant="muted">
+                                    No image
+                                </Text>
+                            )}
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                loading={isSavingBackground}
+                                variant="normal"
+                                onClick={(): void => {
+                                    backgroundInputRef.current?.click();
+                                }}
+                            >
+                                <ImagePlus className="mr-2 h-4 w-4" />
+                                {backgroundUrl ? 'Change' : 'Upload'}
+                            </Button>
+                            {backgroundUrl ? (
+                                <Button
+                                    disabled={isSavingBackground}
+                                    variant="ghost"
+                                    onClick={(): void => {
+                                        setBackground(null);
+                                    }}
+                                >
+                                    Remove
+                                </Button>
+                            ) : null}
+                        </div>
+                    </div>
                 </div>
             </div>
 

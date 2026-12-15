@@ -57,6 +57,41 @@ export const buildListItems = ({
     return newList;
 };
 
+export interface CategoryBackground {
+    categoryId: string;
+    image: string;
+    top: number;
+    height: number;
+}
+
+// Spans each category header plus the channel rows under it (items arrive
+// grouped by buildListItems, with collapsed channels already filtered out).
+export const getCategoryBackgrounds = (
+    items: ListItem[],
+    measurements: readonly { start: number; end: number }[],
+): CategoryBackground[] => {
+    const backgrounds: CategoryBackground[] = [];
+    let current: CategoryBackground | null = null;
+    for (const [index, item] of items.entries()) {
+        const measurement = measurements[index];
+        if (!measurement) break;
+        if (item.type === 'category') {
+            current = item.data.backgroundImage
+                ? {
+                      categoryId: item.id,
+                      image: item.data.backgroundImage,
+                      top: measurement.start,
+                      height: measurement.end - measurement.start,
+                  }
+                : null;
+            if (current) backgrounds.push(current);
+        } else if (current) {
+            current.height = measurement.end - current.top;
+        }
+    }
+    return backgrounds;
+};
+
 // items/collapsedCategories/isReordering/activeItemId/syncLock all transition
 // together (reset on server change, settle together at drag end, etc.), so
 // they're one reducer instead of 5 separately-set useState calls.

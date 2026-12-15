@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Animations } from '@/dev/showoff/Animations';
 import { CalloutBoxDemo } from '@/dev/showoff/CalloutBoxDemo';
+import { CategoryBackgroundDemo } from '@/dev/showoff/CategoryBackgroundDemo';
 import { ChatDemo } from '@/dev/showoff/ChatDemo';
 import { ColorPalette } from '@/dev/showoff/ColorPalette';
 import { ContextMenuDemo } from '@/dev/showoff/ContextMenuDemo';
@@ -50,6 +51,10 @@ const sections: TOCProps['sections'] = [
             },
             { id: 'friend-items', title: 'Friend List Items' },
         ],
+    },
+    {
+        id: SHOWOFF_SECTIONS.categoryBackground,
+        title: 'Category Background (local preview)',
     },
     {
         id: SHOWOFF_SECTIONS.chatMessages,
@@ -180,6 +185,7 @@ export const Showoff = (): ReactNode => (
         <TypographyDemo />
         <UserIdentitiesDemo />
         <NavigationDemo />
+        <CategoryBackgroundDemo />
         <ChatDemo />
         <FlashButtons />
         <ProcessingButtons />

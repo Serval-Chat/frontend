@@ -354,6 +354,26 @@ export const serversApi = {
         return response.data;
     },
 
+    setCategoryBackground: async (
+        serverId: string,
+        categoryId: string,
+        background: File | null,
+    ): Promise<string | null> => {
+        const url = `/api/v1/servers/${serverId}/categories/${categoryId}/background`;
+        if (background === null) {
+            await apiClient.delete(url);
+            return null;
+        }
+        const formData = new FormData();
+        formData.append('background', background);
+        const response = await apiClient.post<{ backgroundImage: string }>(
+            url,
+            formData,
+            { headers: { 'Content-Type': 'multipart/form-data' } },
+        );
+        return response.data.backgroundImage;
+    },
+
     deleteCategory: async (
         serverId: string,
         categoryId: string,

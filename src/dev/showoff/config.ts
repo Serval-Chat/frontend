@@ -11,6 +11,7 @@ export const SHOWOFF_SECTIONS = {
     userIdentities: 'user-identities',
     navigation: 'navigation',
     serverItems: 'server-items',
+    categoryBackground: 'category-background',
     chatMessages: 'chat-messages',
     loadingSpinner: 'loading-spinner',
     colorPalette: 'color-palette',
