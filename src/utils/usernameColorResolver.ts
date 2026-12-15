@@ -9,6 +9,7 @@ interface UsernameColorResolverInput {
     disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
+    trace?: boolean;
 }
 
 interface ResolverStep {
@@ -39,12 +40,13 @@ const isDefaultRoleColor = (color: string): boolean =>
     color.toLowerCase() === DEFAULT_ROLE_COLOR;
 
 const pushStep = (
-    steps: ResolverStep[],
+    steps: ResolverStep[] | undefined,
     source: string,
     outcome: string,
     reason: string,
     data?: unknown,
 ): void => {
+    if (!steps) return;
     steps.push({
         order: steps.length + 1,
         source,
@@ -60,13 +62,15 @@ export const resolveUsernameColor = ({
     disableGlowAndColors,
     disableColors,
     disableGlow,
+    trace = false,
 }: UsernameColorResolverInput): UsernameColorResolution => {
     const effectiveDisableColors = Boolean(
         disableGlowAndColors || disableColors,
     );
     const effectiveDisableGlow = Boolean(disableGlowAndColors || disableGlow);
     const usernameGlow = user?.usernameGlow;
-    const steps: ResolverStep[] = [];
+    // Every username renders through here; only the debug report reads steps.
+    const steps: ResolverStep[] | undefined = trace ? [] : undefined;
 
     let gradientFunction = 'linear-gradient';
     let gradientArgs = '90deg, transparent, transparent';
@@ -342,7 +346,7 @@ export const resolveUsernameColor = ({
         colorSource,
         hasGlow,
         glowColor,
-        steps,
+        steps: steps ?? [],
     };
 };
 
@@ -353,7 +357,7 @@ export const buildUsernameColorResolverReport = (
         extraData?: Record<string, unknown>;
     },
 ): string => {
-    const resolution = resolveUsernameColor(input);
+    const resolution = resolveUsernameColor({ ...input, trace: true });
 
     return JSON.stringify(
         {

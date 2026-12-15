@@ -23,6 +23,24 @@ interface StyledUserNameProps {
 
 const glowIntensity = 0.7;
 
+const GLOW_LAYERS = [
+    { blur: 1, brightness: 1, opacity: 0.8, maxOpacity: 1, z: 'sm' },
+    {
+        blur: 2.5,
+        brightness: 0.8,
+        opacity: 0.6,
+        maxOpacity: 0.9,
+        z: 'md',
+    },
+    {
+        blur: 4,
+        brightness: 0.5,
+        opacity: 0.4,
+        maxOpacity: 0.8,
+        z: 'lg',
+    },
+];
+
 const loadedUsernameFonts = new Set<string>();
 
 const loadUsernameFont = (font: string): void => {
@@ -112,126 +130,61 @@ export const StyledUserName = React.memo(
             }),
         };
 
-        // helper to render text with per-character effects
-        const renderStyledText = (text: string): React.ReactNode[] => {
-            const chars = text.split('');
-            const totalChars = chars.length;
+        const textFillStyle: React.CSSProperties = hasGradient
+            ? {
+                  backgroundImage: `${gradientFunction}(${gradientArgs})`,
+                  backgroundClip: 'text',
+                  WebkitBackgroundClip: 'text',
+                  color: 'transparent',
+                  WebkitTextFillColor: 'transparent',
+              }
+            : { color: solidColor || undefined };
 
-            const baseStyle: React.CSSProperties = hasGradient
-                ? {
-                      display: 'inline-block',
-                      whiteSpace: 'pre',
-                      padding: '0 0.125px',
-                      backgroundImage: `${gradientFunction}(${gradientArgs})`,
-                      backgroundSize: `${totalChars * 100}% 100%`,
-                      backgroundClip: 'text',
-                      WebkitBackgroundClip: 'text',
-                      color: 'transparent',
-                      WebkitTextFillColor: 'transparent',
-                  }
-                : {
-                      display: 'inline-block',
-                      whiteSpace: 'pre',
-                      padding: '0 0.125px',
-                      color: solidColor || undefined,
-                  };
+        const glowFillStyle: React.CSSProperties = hasGradient
+            ? textFillStyle
+            : { color: glowColor || undefined };
 
-            const glowColorStyle = hasGradient
-                ? {
-                      backgroundImage: `${gradientFunction}(${gradientArgs})`,
-                      WebkitTextFillColor: 'transparent' as const,
-                  }
-                : {
-                      color: glowColor || undefined,
-                  };
-
-            return chars.map((char, i) => {
-                const charStyle: React.CSSProperties = hasGradient
-                    ? {
-                          ...baseStyle,
-                          backgroundPosition:
-                              totalChars > 1
-                                  ? `${(i / (totalChars - 1)) * 100}% 0%`
-                                  : 'center',
-                      }
-                    : baseStyle;
-
-                return (
-                    <Text
-                        className="relative isolate inline-block"
-                        // eslint-disable-next-line react/no-array-index-key
-                        key={`char-${char}-${i}`}
-                        style={charStyle}
-                    >
-                        {hasGlow ? (
-                            <>
-                                {/* Inner intense glow */}
-                                <Text
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 select-none"
-                                    style={{
-                                        ...charStyle,
-                                        filter: `blur(${1 * glowIntensity}px) brightness(${1 + glowIntensity})`,
-                                        opacity: Math.min(
-                                            1,
-                                            0.8 + glowIntensity * 0.2,
-                                        ),
-                                        zIndex: 'var(--z-index-effect-sm)',
-                                        ...glowColorStyle,
-                                    }}
-                                >
-                                    {char}
-                                </Text>
-                                {/* Middle soft glow */}
-                                <Text
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 select-none"
-                                    style={{
-                                        ...charStyle,
-                                        filter: `blur(${2.5 * glowIntensity}px) brightness(${1 + glowIntensity * 0.8})`,
-                                        opacity: Math.min(
-                                            0.9,
-                                            0.6 + glowIntensity * 0.2,
-                                        ),
-                                        zIndex: 'var(--z-index-effect-md)',
-                                        ...glowColorStyle,
-                                    }}
-                                >
-                                    {char}
-                                </Text>
-                                {/* Outer broad glow */}
-                                <Text
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute inset-0 select-none"
-                                    style={{
-                                        ...charStyle,
-                                        filter: `blur(${4 * glowIntensity}px) brightness(${1 + glowIntensity * 0.5})`,
-                                        opacity: Math.min(
-                                            0.8,
-                                            0.4 + glowIntensity * 0.2,
-                                        ),
-                                        zIndex: 'var(--z-index-effect-lg)',
-                                        ...glowColorStyle,
-                                    }}
-                                >
-                                    {char}
-                                </Text>
-                            </>
-                        ) : null}
-                        {char}
-                    </Text>
-                );
-            });
-        };
+        const renderStyledText = (text: string): React.ReactNode => (
+            <Text
+                className="relative isolate min-w-0 truncate"
+                // Keeps repeated spaces visible in names.
+                style={{ ...textFillStyle, whiteSpace: 'pre' }}
+            >
+                {hasGlow
+                    ? GLOW_LAYERS.map((layer) => (
+                          <Text
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 truncate select-none"
+                              key={layer.z}
+                              style={{
+                                  ...glowFillStyle,
+                                  whiteSpace: 'pre',
+                                  filter: `blur(${layer.blur * glowIntensity}px) brightness(${1 + glowIntensity * layer.brightness})`,
+                                  opacity: Math.min(
+                                      layer.maxOpacity,
+                                      layer.opacity + glowIntensity * 0.2,
+                                  ),
+                                  zIndex: `var(--z-index-effect-${layer.z})`,
+                              }}
+                          >
+                              {text}
+                          </Text>
+                      ))
+                    : null}
+                {text}
+            </Text>
+        );
 
         const content =
-            typeof children === 'string'
-                ? renderStyledText(children)
-                : Array.isArray(children) &&
-                    children.length === 1 &&
-                    typeof children[0] === 'string'
-                  ? renderStyledText(children[0])
-                  : children;
+            typeof children === 'string' ? (
+                renderStyledText(children)
+            ) : Array.isArray(children) &&
+              children.length === 1 &&
+              typeof children[0] === 'string' ? (
+                renderStyledText(children[0])
+            ) : (
+                <Text className="min-w-0 truncate">{children}</Text>
+            );
 
         return (
             <Text
@@ -241,7 +194,7 @@ export const StyledUserName = React.memo(
                 )}
                 style={containerStyle}
             >
-                <Text className="min-w-0 truncate">{content}</Text>
+                {content}
                 {showIcon && (iconRole?.icon || role?.icon) ? (
                     <img
                         alt=""

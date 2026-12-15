@@ -255,3 +255,42 @@ describe('StyledUserName Bot Coloring', (): void => {
         expect(firstGlowSpan?.style.color).toBe('rgb(230, 126, 34)');
     });
 });
+
+describe('StyledUserName text rendering', (): void => {
+    const glowUser = {
+        id: 'user-glow',
+        username: 'glow',
+        usernameGradient: {
+            enabled: true,
+            colors: ['#ff45ec', '#2f98ff'],
+            angle: 90,
+        },
+        usernameGlow: { enabled: true, color: '#ffffff', intensity: 1 },
+    } as User;
+
+    it('renders the name as one text node plus three glow layers', (): void => {
+        const { container } = render(
+            <StyledUserName user={glowUser}>Leptailurus serval</StyledUserName>,
+        );
+
+        const layers = container.querySelectorAll('span[aria-hidden="true"]');
+        expect(layers).toHaveLength(3);
+        for (const layer of layers) {
+            expect(layer.textContent).toBe('Leptailurus serval');
+        }
+    });
+
+    it('keeps emoji, ZWJ sequences and combining marks intact', (): void => {
+        const name = 'Neko 🐱 👩‍👩‍👧 Zoé';
+        const { container } = render(
+            <StyledUserName user={glowUser}>{name}</StyledUserName>,
+        );
+
+        const nameSpan = container.querySelector('span.relative');
+        const ownText = [...(nameSpan?.childNodes ?? [])]
+            .filter((node) => node.nodeType === Node.TEXT_NODE)
+            .map((node) => node.textContent)
+            .join('');
+        expect(ownText).toBe(name);
+    });
+});
