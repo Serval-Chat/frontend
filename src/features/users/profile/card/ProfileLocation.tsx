@@ -13,7 +13,9 @@ export const ProfileLocation = ({
 }): React.ReactNode => {
     const row = (
         <Box className="flex min-w-0 items-start gap-2 text-sm text-foreground/80">
-            <CountryFlag className="shrink-0" code={country} />
+            <Box className="flex h-5 shrink-0 items-center">
+                <CountryFlag code={country} />
+            </Box>
             <Box className="flex min-w-0 flex-wrap gap-x-1">
                 {city ? (
                     <Text as="span" className="max-w-full truncate">
