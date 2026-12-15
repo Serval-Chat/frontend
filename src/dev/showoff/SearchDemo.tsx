@@ -12,11 +12,11 @@ import { Text } from '@/ui/primitives/Text';
 import { colors, fontWeight, radius, shadow } from '@/ui/theme';
 
 import { DemoSection } from './DemoSection';
+import { useBundledServal } from './bundledServal';
 
 interface MockMessage {
     id: string;
     senderName: string;
-    senderAvatar: string;
     sentAt: string;
     text: string;
 }
@@ -25,70 +25,60 @@ const CHANNEL_MESSAGES: MockMessage[] = [
     {
         id: 'c1',
         senderName: 'stevecomputer',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-1.jpg',
         sentAt: 'Yesterday at 10:05 PM',
         text: 'i just went swimming and did the worst dive in history. hit the water with such force that i feel like i got shot in the chest',
     },
     {
         id: 'c2',
         senderName: 'stevecomputer',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-1.jpg',
         sentAt: 'Yesterday at 10:06 PM',
         text: "man i'm in pain right now",
     },
     {
         id: 'c3',
         senderName: 'Microsoft® sponsored NT™ fanboy',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-4.jpg',
         sentAt: 'Yesterday at 10:10 PM',
         text: "those who react with a laugh emoji, I'd like to hear your counter argument lol",
     },
     {
         id: 'c4',
         senderName: 'stevecomputer',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-1.jpg',
         sentAt: 'Yesterday at 10:11 PM',
         text: "I accidentally reacted. I'm on my phone. Sorry",
     },
     {
         id: 'c5',
         senderName: 'Evalyn the Dragon Girl',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-5.jpg',
         sentAt: 'Yesterday at 10:16 PM',
         text: "This only happens when people don't act civil. A 😆 emoji with no context isn't exactly the most civil thing to do imho",
     },
     {
         id: 'c6',
         senderName: 'Evalyn the Dragon Girl',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-5.jpg',
         sentAt: 'Yesterday at 10:16 PM',
         text: "Atleast I haven't been called in to orbital strike anything",
     },
     {
         id: 'c7',
         senderName: 'FREDerich von x86-64',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-6.jpg',
         sentAt: 'Yesterday at 10:18 PM',
         text: 'when you think about it, orbital strike weapons are quite impractical if you have ICBMs anyway',
     },
     {
         id: 'c8',
         senderName: 'Microsoft® sponsored NT™ fanboy',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-4.jpg',
         sentAt: 'Yesterday at 10:19 PM',
         text: 'defaulting to they/them usually works, as most people are fine with them',
     },
     {
         id: 'c9',
         senderName: 'Cat',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-2.jpg',
         sentAt: 'Yesterday at 10:19 PM',
         text: "You used to see my messages. So don't act as if you magically forgot all the conversations. The world doesn't work like this",
     },
     {
         id: 'c10',
         senderName: 'Evalyn the Dragon Girl',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-5.jpg',
         sentAt: 'Yesterday at 10:20 PM',
         text: 'This is what I have been doing for like several years atp',
     },
@@ -98,28 +88,24 @@ const DM_MESSAGES: MockMessage[] = [
     {
         id: 'd1',
         senderName: 'Litispendence',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-6.jpg',
         sentAt: 'Yesterday at 10:14 PM',
         text: 'Not worth it. It only causes more arguments and makes people behave terribly, without anyone changing their perspective or learning anything',
     },
     {
         id: 'd2',
         senderName: 'Litispendence',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-6.jpg',
         sentAt: 'Yesterday at 10:16 PM',
         text: 'It always happens on platforms like Discord, or even Reddit',
     },
     {
         id: 'd3',
         senderName: 'Litispendence',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-6.jpg',
         sentAt: 'Yesterday at 10:19 PM',
         text: 'I do not see the messages of Cat. Or the profile',
     },
     {
         id: 'd4',
         senderName: 'Litispendence',
-        senderAvatar: 'https://rolling.catfla.re/images/servals/serval-6.jpg',
         sentAt: 'Yesterday at 10:19 PM',
         text: 'oh right. due to the events of yesterday',
     },
@@ -173,6 +159,8 @@ interface ResultCardProps {
 }
 
 function ResultCard({ message, query }: ResultCardProps): ReactNode {
+    const serval = useBundledServal();
+
     return (
         <div
             style={{
@@ -197,7 +185,7 @@ function ResultCard({ message, query }: ResultCardProps): ReactNode {
                 <UserProfilePicture
                     noIndicator
                     size="sm"
-                    src={message.senderAvatar}
+                    src={serval}
                     username={message.senderName}
                 />
             </div>
@@ -516,6 +504,7 @@ function ChatSearchPreview({
     defaultOpen = false,
 }: ChatSearchPreviewProps): ReactNode {
     const [open, setOpen] = useState(defaultOpen);
+    const serval = useBundledServal();
 
     return (
         <div
@@ -567,7 +556,7 @@ function ChatSearchPreview({
                             <UserProfilePicture
                                 noIndicator
                                 size="sm"
-                                src={msg.senderAvatar}
+                                src={serval}
                                 username={msg.senderName}
                             />
                         </div>

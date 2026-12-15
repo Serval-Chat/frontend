@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 
 import type { User } from '@/api/users/users.types';
 import { UserItem } from '@/features/users/UserItem';
@@ -9,6 +9,7 @@ import { resolveApiUrl } from '@/utils/apiUrl';
 
 import { DemoItem } from './DemoItem';
 import { DemoSection } from './DemoSection';
+import { useBundledServal } from './bundledServal';
 import { SHOWOFF_SECTIONS } from './config';
 
 const DEMO_CREATED_AT = new Date();
@@ -18,7 +19,6 @@ const mockUser: User = {
     username: 'catflare',
     displayName: 'Catflare',
     login: 'nekoflare',
-    profilePicture: 'https://catfla.re/images/servals/serval-1.jpg',
     banner:
         resolveApiUrl(
             '/api/v1/profile/banner/19f0253d8960f45cc6e9193c3d34e2fb.gif',
@@ -67,6 +67,11 @@ const mockUser: User = {
 export const UserProfilePopupDemo = () => {
     const [isPopupOpen, setIsPopupOpen] = useState(false);
     const triggerRef = useRef<HTMLDivElement>(null);
+    const serval = useBundledServal();
+    const user = useMemo(
+        (): User => ({ ...mockUser, profilePicture: serval }),
+        [serval],
+    );
 
     return (
         <DemoSection
@@ -96,8 +101,8 @@ export const UserProfilePopupDemo = () => {
                         isOpen={isPopupOpen}
                         joinedAt={new Date('2024-05-20').toISOString()}
                         triggerRef={triggerRef}
-                        user={mockUser}
-                        userId={mockUser.id}
+                        user={user}
+                        userId={user.id}
                         onClose={(): void => {
                             setIsPopupOpen(false);
                         }}
@@ -140,8 +145,8 @@ export const UserProfilePopupDemo = () => {
                                 serverId: 's1',
                             },
                         ]}
-                        user={mockUser}
-                        userId={mockUser.id}
+                        user={user}
+                        userId={user.id}
                     />
                     <UserItem
                         noFetch

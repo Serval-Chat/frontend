@@ -6,6 +6,7 @@ import { Text } from '@/ui/primitives/Text';
 
 import { DemoItem } from './DemoItem';
 import { DemoSection } from './DemoSection';
+import { useBundledServal } from './bundledServal';
 import { SHOWOFF_SECTIONS } from './config';
 
 const mockUsers: Record<'normal' | 'glowing' | 'gradient' | 'fancy', User> = {
@@ -48,127 +49,131 @@ const mockUsers: Record<'normal' | 'glowing' | 'gradient' | 'fancy', User> = {
     } as User,
 };
 
-export const UserIdentitiesDemo = () => (
-    <DemoSection
-        id={SHOWOFF_SECTIONS.userIdentities}
-        title="User Identities & Avatars"
-    >
-        <DemoItem id="avatar-sizes" title="Avatar Sizes">
-            <div className="flex items-end gap-6">
-                <div className="flex flex-col items-center gap-2">
-                    <UserProfilePicture
-                        size="sm"
-                        src="https://catfla.re/images/servals/serval-1.jpg"
-                        status="online"
-                        username="Small"
-                    />
-                    <Text size="xs" variant="muted">
-                        sm (32px)
-                    </Text>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                    <UserProfilePicture
-                        size="md"
-                        src="https://catfla.re/images/servals/serval-2.jpg"
-                        status="offline"
-                        username="Medium"
-                    />
-                    <Text size="xs" variant="muted">
-                        md (40px)
-                    </Text>
-                </div>
-                <div className="flex flex-col items-center gap-2">
-                    <UserProfilePicture
-                        size="lg"
-                        src="https://catfla.re/images/servals/serval-3.jpg"
-                        status="online"
-                        username="Large"
-                    />
-                    <Text size="xs" variant="muted">
-                        lg (48px)
-                    </Text>
-                </div>
-            </div>
-        </DemoItem>
+export const UserIdentitiesDemo = () => {
+    const serval = useBundledServal();
 
-        <DemoItem
-            id="avatar-placeholders"
-            title="Avatar Placeholders (Initials)"
+    return (
+        <DemoSection
+            id={SHOWOFF_SECTIONS.userIdentities}
+            title="User Identities & Avatars"
         >
-            <div className="flex gap-4">
-                <UserProfilePicture size="md" username="Antigravity" />
-                <UserProfilePicture size="md" username="John Doe" />
-                <UserProfilePicture size="md" username="System Admin" />
-            </div>
-        </DemoItem>
-
-        <DemoItem id="styled-usernames" title="Styled Usernames">
-            <div className="flex flex-col gap-4">
-                <Link to="/showoff/usernames">
-                    Open the username render lab →
-                </Link>
-                <div className="flex items-center gap-2">
-                    <Text className="w-24" size="sm" variant="muted">
-                        Default:
-                    </Text>
-                    <StyledUserName user={mockUsers.normal}>
-                        NormalUser
-                    </StyledUserName>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Text className="w-24" size="sm" variant="muted">
-                        Glow:
-                    </Text>
-                    <StyledUserName user={mockUsers.glowing}>
-                        {mockUsers.glowing.username}
-                    </StyledUserName>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Text className="w-24" size="sm" variant="muted">
-                        Gradient:
-                    </Text>
-                    <StyledUserName user={mockUsers.gradient}>
-                        {mockUsers.gradient.username}
-                    </StyledUserName>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Text className="w-24" size="sm" variant="muted">
-                        The Full Lux:
-                    </Text>
-                    <StyledUserName user={mockUsers.fancy}>
-                        {mockUsers.fancy.username}
-                    </StyledUserName>
-                </div>
-            </div>
-        </DemoItem>
-
-        <DemoItem id="all-fonts" title="All Username Fonts">
-            <div className="flex flex-col gap-4">
-                {USERNAME_FONTS.map((font) => (
-                    <div className="flex items-center gap-2" key={font}>
-                        <Text className="w-32" size="sm" variant="muted">
-                            {font}:
+            <DemoItem id="avatar-sizes" title="Avatar Sizes">
+                <div className="flex items-end gap-6">
+                    <div className="flex flex-col items-center gap-2">
+                        <UserProfilePicture
+                            size="sm"
+                            src={serval}
+                            status="online"
+                            username="Small"
+                        />
+                        <Text size="xs" variant="muted">
+                            sm (32px)
                         </Text>
-                        <StyledUserName
-                            user={
-                                {
-                                    id: `font-${font}`,
-                                    username:
-                                        font === 'default'
-                                            ? 'Default font (Nunito Sans)'
-                                            : font,
-                                    login: `font-${font}`,
-                                    usernameFont: font,
-                                } as User
-                            }
-                        >
-                            {font === 'default'
-                                ? 'Default font (Nunito Sans)'
-                                : font}
+                    </div>
+                    <div className="flex flex-col items-center gap-2">
+                        <UserProfilePicture
+                            size="md"
+                            src={serval}
+                            status="offline"
+                            username="Medium"
+                        />
+                        <Text size="xs" variant="muted">
+                            md (40px)
+                        </Text>
+                    </div>
+                    <div className="flex flex-col items-center gap-2">
+                        <UserProfilePicture
+                            size="lg"
+                            src={serval}
+                            status="online"
+                            username="Large"
+                        />
+                        <Text size="xs" variant="muted">
+                            lg (48px)
+                        </Text>
+                    </div>
+                </div>
+            </DemoItem>
+
+            <DemoItem
+                id="avatar-placeholders"
+                title="Avatar Placeholders (Initials)"
+            >
+                <div className="flex gap-4">
+                    <UserProfilePicture size="md" username="Antigravity" />
+                    <UserProfilePicture size="md" username="John Doe" />
+                    <UserProfilePicture size="md" username="System Admin" />
+                </div>
+            </DemoItem>
+
+            <DemoItem id="styled-usernames" title="Styled Usernames">
+                <div className="flex flex-col gap-4">
+                    <Link to="/showoff/usernames">
+                        Open the username render lab →
+                    </Link>
+                    <div className="flex items-center gap-2">
+                        <Text className="w-24" size="sm" variant="muted">
+                            Default:
+                        </Text>
+                        <StyledUserName user={mockUsers.normal}>
+                            NormalUser
                         </StyledUserName>
                     </div>
-                ))}
-            </div>
-        </DemoItem>
-    </DemoSection>
-);
+                    <div className="flex items-center gap-2">
+                        <Text className="w-24" size="sm" variant="muted">
+                            Glow:
+                        </Text>
+                        <StyledUserName user={mockUsers.glowing}>
+                            {mockUsers.glowing.username}
+                        </StyledUserName>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Text className="w-24" size="sm" variant="muted">
+                            Gradient:
+                        </Text>
+                        <StyledUserName user={mockUsers.gradient}>
+                            {mockUsers.gradient.username}
+                        </StyledUserName>
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Text className="w-24" size="sm" variant="muted">
+                            The Full Lux:
+                        </Text>
+                        <StyledUserName user={mockUsers.fancy}>
+                            {mockUsers.fancy.username}
+                        </StyledUserName>
+                    </div>
+                </div>
+            </DemoItem>
+
+            <DemoItem id="all-fonts" title="All Username Fonts">
+                <div className="flex flex-col gap-4">
+                    {USERNAME_FONTS.map((font) => (
+                        <div className="flex items-center gap-2" key={font}>
+                            <Text className="w-32" size="sm" variant="muted">
+                                {font}:
+                            </Text>
+                            <StyledUserName
+                                user={
+                                    {
+                                        id: `font-${font}`,
+                                        username:
+                                            font === 'default'
+                                                ? 'Default font (Nunito Sans)'
+                                                : font,
+                                        login: `font-${font}`,
+                                        usernameFont: font,
+                                    } as User
+                                }
+                            >
+                                {font === 'default'
+                                    ? 'Default font (Nunito Sans)'
+                                    : font}
+                            </StyledUserName>
+                        </div>
+                    ))}
+                </div>
+            </DemoItem>
+        </DemoSection>
+    );
+};
