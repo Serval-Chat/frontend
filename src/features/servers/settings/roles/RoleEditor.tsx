@@ -4,6 +4,7 @@ import { serversApi } from '@/api/servers/servers.api';
 import type { Role, RolePermissions } from '@/api/servers/servers.types';
 import { useMe } from '@/api/users/users.queries';
 import { ImageCropModal } from '@/features/settings/ImageCropModal';
+import type { UsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { Heading } from '@/ui/primitives/Heading';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { resolveApiUrl } from '@/utils/apiUrl';
@@ -20,8 +21,7 @@ interface RoleEditorProps {
         updates: Partial<Role> & { permissions?: RolePermissions },
     ) => void;
     onReset: () => void;
-    disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
+    usernameFlags?: UsernameStyleFlags;
 }
 
 type ColorType = 'solid' | 'custom';
@@ -94,8 +94,7 @@ export const RoleEditor = ({
     role,
     onSave,
     onReset,
-    disableCustomFonts,
-    disableGlowAndColors,
+    usernameFlags,
 }: RoleEditorProps) => {
     const { data: me } = useMe();
     // deliberately editable draft, not a stale-prop-copy bug: the only caller
@@ -273,12 +272,11 @@ export const RoleEditor = ({
                         <RoleColorSection
                             colorType={colorType}
                             customColorItems={customColorItems}
-                            disableCustomFonts={disableCustomFonts}
-                            disableGlowAndColors={disableGlowAndColors}
                             gradientRepeat={gradientRepeat}
                             me={me}
                             previewRole={previewRole}
                             solidColor={solidColor}
+                            usernameFlags={usernameFlags}
                             onChangeColorType={(type): void => {
                                 patch({ colorType: type, hasChanges: true });
                             }}

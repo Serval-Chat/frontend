@@ -48,7 +48,6 @@ interface MessageInputProps {
     replyingTo?: ProcessedChatMessage | null;
     onCancelReply?: () => void;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     cooldown: number;
@@ -88,7 +87,6 @@ export const MessageInput = ({
     replyingTo,
     onCancelReply,
     disableCustomFonts,
-    disableGlowAndColors,
     disableColors,
     disableGlow,
     cooldown,
@@ -349,7 +347,6 @@ export const MessageInput = ({
                     disableColors={disableColors}
                     disableCustomFonts={disableCustomFonts}
                     disableGlow={disableGlow}
-                    disableGlowAndColors={disableGlowAndColors}
                     replyingTo={replyingTo}
                     replyingUser={replyingUser}
                     onCancelReply={onCancelReply}

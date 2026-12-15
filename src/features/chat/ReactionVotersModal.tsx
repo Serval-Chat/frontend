@@ -11,6 +11,7 @@ import type { User } from '@/api/users/users.types';
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
 import { UserItem } from '@/features/users/UserItem';
+import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useUsers } from '@/hooks/useUsers';
 import { Box } from '@/ui/primitives/Box';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
@@ -69,6 +70,7 @@ export const ReactionVotersModal = ({
     const { data: serverDetails } = useServerDetails(serverId || null, {
         enabled: isOpen && !!serverId,
     });
+    const usernameFlags = useUsernameStyleFlags(serverDetails);
 
     // resolve reactor user objects from every source already loaded (server
     // members + the current user), then supplement with the bulk profile fetch.
@@ -214,12 +216,13 @@ export const ReactionVotersModal = ({
                                     <UserItem
                                         noFetch
                                         allRoles={userRoles}
+                                        disableColors={
+                                            usernameFlags.disableColors
+                                        }
                                         disableCustomFonts={
-                                            serverDetails?.disableCustomFonts
+                                            usernameFlags.disableCustomFonts
                                         }
-                                        disableGlowAndColors={
-                                            serverDetails?.disableUsernameGlowAndCustomColor
-                                        }
+                                        disableGlow={usernameFlags.disableGlow}
                                         iconRole={iconRole}
                                         key={user.id}
                                         role={role}

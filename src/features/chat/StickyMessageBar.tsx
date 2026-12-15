@@ -11,6 +11,7 @@ import {
 } from '@/api/servers/servers.queries';
 import type { Role } from '@/api/servers/servers.types';
 import { Message } from '@/features/chat/Message';
+import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useAppDispatch } from '@/store/hooks';
 import { setTargetMessageId } from '@/store/slices/navSlice';
 import type { ProcessedChatMessage } from '@/types/chat.ui';
@@ -57,6 +58,7 @@ export const StickyMessageBar = ({
     const { data: server } = useServerDetails(serverId, {
         enabled: !!serverId,
     });
+    const usernameFlags = useUsernameStyleFlags(server);
 
     const latestSticky = React.useMemo((): ProcessedChatMessage | null => {
         if (!pins) return null;
@@ -171,7 +173,9 @@ export const StickyMessageBar = ({
                 <Box className="min-w-0 flex-1" ref={contentRef}>
                     <Message
                         disableActions
-                        disableGlow={server?.disableUsernameGlowAndCustomColor}
+                        disableColors={usernameFlags.disableColors}
+                        disableCustomFonts={usernameFlags.disableCustomFonts}
+                        disableGlow={usernameFlags.disableGlow}
                         iconRole={latestSticky.iconRole}
                         message={latestSticky}
                         role={latestSticky.role}

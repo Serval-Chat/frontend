@@ -21,8 +21,10 @@ import { useMe } from '@/api/users/users.queries';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { useSelfStatus } from '@/features/users/hooks/useSelfStatus';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useAppSelector } from '@/store/hooks';
 import { Pressable } from '@/ui/primitives/Pressable';
+import { resolveDisplayName } from '@/utils/displayName';
 
 import { type GroupedNavSection, GroupedSidebarNav } from './GroupedSidebarNav';
 import { LogoutConfirmModal } from './LogoutConfirmModal';
@@ -116,6 +118,7 @@ export const SettingsSidebar = ({
     setActiveSection,
 }: SettingsSidebarProps) => {
     const { data: me } = useMe();
+    const usernameFlags = resolveUsernameStyleFlags(me?.settings, undefined);
     const { status: selfStatus } = useSelfStatus();
     const backendInstanceId = useAppSelector(
         (state): string | null => state.presence.backendInstanceId,
@@ -168,20 +171,18 @@ export const SettingsSidebar = ({
                                     <StyledUserName
                                         className="text-sm leading-tight font-semibold !text-[var(--sidebar-item-active-text,var(--foreground))]"
                                         disableColors={
-                                            me.settings
-                                                ?.disableCustomUsernameColors
+                                            usernameFlags.disableColors
                                         }
                                         disableCustomFonts={
-                                            me.settings
-                                                ?.disableCustomUsernameFonts
+                                            usernameFlags.disableCustomFonts
                                         }
-                                        disableGlow={
-                                            me.settings
-                                                ?.disableCustomUsernameGlow
-                                        }
+                                        disableGlow={usernameFlags.disableGlow}
                                         user={me}
                                     >
-                                        {me.displayName ?? me.username}
+                                        {resolveDisplayName(
+                                            me.displayName,
+                                            me.username,
+                                        )}
                                     </StyledUserName>
                                     <div className="truncate text-xs text-[var(--sidebar-item-text,var(--muted-foreground))]">
                                         @{me.username}

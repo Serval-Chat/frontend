@@ -10,18 +10,16 @@ import { resolveUsernameColor } from '@/utils/usernameColorResolver';
 interface StyledUserNameProps {
     user?: User;
     role?: Role;
-    children: React.ReactNode;
+    children: string | undefined;
     className?: string;
     disableCustomFonts?: boolean;
-    glowIntensity?: number;
-    disableGlowAndColors?: boolean; // legacy
     disableColors?: boolean;
     disableGlow?: boolean;
     showIcon?: boolean;
     iconRole?: Role;
 }
 
-const glowIntensity = 0.7;
+const GLOW_INTENSITY = 0.7;
 
 const GLOW_LAYERS = [
     { blur: 1, brightness: 1, opacity: 0.8, maxOpacity: 1, z: 'sm' },
@@ -69,7 +67,6 @@ export const StyledUserName = React.memo(
         children,
         className,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         showIcon = false,
@@ -105,30 +102,9 @@ export const StyledUserName = React.memo(
         } = resolveUsernameColor({
             user,
             role,
-            disableGlowAndColors,
             disableColors,
             disableGlow,
         });
-
-        const containerStyle: React.CSSProperties = {
-            fontFamily:
-                usernameFont && usernameFont !== 'default'
-                    ? usernameFont
-                    : undefined,
-            color: !hasGradient && solidColor ? solidColor : undefined,
-            ...(hasGradient && {
-                backgroundImage: `${gradientFunction}(${gradientArgs})`,
-                backgroundClip: 'text',
-                WebkitBackgroundClip: 'text',
-                color: 'transparent',
-                WebkitTextFillColor: 'transparent',
-            }),
-            ...(hasGlow && {
-                textShadow: hasGradient
-                    ? undefined
-                    : `0 0 ${1.5 * glowIntensity}px ${solidColor || 'currentColor'}`,
-            }),
-        };
 
         const textFillStyle: React.CSSProperties = hasGradient
             ? {
@@ -144,47 +120,11 @@ export const StyledUserName = React.memo(
             ? textFillStyle
             : { color: glowColor || undefined };
 
-        const renderStyledText = (text: string): React.ReactNode => (
-            <Text
-                className="relative isolate min-w-0 truncate"
-                // Keeps repeated spaces visible in names.
-                style={{ ...textFillStyle, whiteSpace: 'pre' }}
-            >
-                {hasGlow
-                    ? GLOW_LAYERS.map((layer) => (
-                          <Text
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 truncate select-none"
-                              key={layer.z}
-                              style={{
-                                  ...glowFillStyle,
-                                  whiteSpace: 'pre',
-                                  filter: `blur(${layer.blur * glowIntensity}px) brightness(${1 + glowIntensity * layer.brightness})`,
-                                  opacity: Math.min(
-                                      layer.maxOpacity,
-                                      layer.opacity + glowIntensity * 0.2,
-                                  ),
-                                  zIndex: `var(--z-index-effect-${layer.z})`,
-                              }}
-                          >
-                              {text}
-                          </Text>
-                      ))
-                    : null}
-                {text}
-            </Text>
-        );
-
-        const content =
-            typeof children === 'string' ? (
-                renderStyledText(children)
-            ) : Array.isArray(children) &&
-              children.length === 1 &&
-              typeof children[0] === 'string' ? (
-                renderStyledText(children[0])
-            ) : (
-                <Text className="min-w-0 truncate">{children}</Text>
-            );
+        const iconOwner = iconRole?.icon
+            ? iconRole
+            : role?.icon
+              ? role
+              : undefined;
 
         return (
             <Text
@@ -192,16 +132,52 @@ export const StyledUserName = React.memo(
                     'inline-flex w-fit items-center truncate text-sm font-medium',
                     className,
                 )}
-                style={containerStyle}
+                style={{
+                    fontFamily:
+                        usernameFont && usernameFont !== 'default'
+                            ? usernameFont
+                            : undefined,
+                    textShadow:
+                        hasGlow && !hasGradient
+                            ? `0 0 ${1.5 * GLOW_INTENSITY}px ${solidColor || 'currentColor'}`
+                            : undefined,
+                }}
             >
-                {content}
-                {showIcon && (iconRole?.icon || role?.icon) ? (
+                <Text
+                    className="relative isolate min-w-0 truncate"
+                    // Keeps repeated spaces visible in names.
+                    style={{ ...textFillStyle, whiteSpace: 'pre' }}
+                >
+                    {hasGlow
+                        ? GLOW_LAYERS.map((layer) => (
+                              <Text
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute inset-0 truncate select-none"
+                                  key={layer.z}
+                                  style={{
+                                      ...glowFillStyle,
+                                      whiteSpace: 'pre',
+                                      filter: `blur(${layer.blur * GLOW_INTENSITY}px) brightness(${1 + GLOW_INTENSITY * layer.brightness})`,
+                                      opacity: Math.min(
+                                          layer.maxOpacity,
+                                          layer.opacity + GLOW_INTENSITY * 0.2,
+                                      ),
+                                      zIndex: `var(--z-index-effect-${layer.z})`,
+                                  }}
+                              >
+                                  {children}
+                              </Text>
+                          ))
+                        : null}
+                    {children}
+                </Text>
+                {showIcon && iconOwner ? (
                     <img
                         alt=""
                         className="ml-1.5 h-4 w-4 shrink-0 object-contain"
                         src={
                             resolveApiUrl(
-                                `/api/v1/servers/${(iconRole || role!).serverId}/roles/icon/${iconRole?.icon || role?.icon}`,
+                                `/api/v1/servers/${iconOwner.serverId}/roles/icon/${iconOwner.icon}`,
                             ) || ''
                         }
                     />

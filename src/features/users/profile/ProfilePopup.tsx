@@ -12,6 +12,7 @@ import type { Role } from '@/api/servers/servers.types';
 import { useMe, useUserById } from '@/api/users/users.queries';
 import type { User } from '@/api/users/users.types';
 import { useAdminUserDetail } from '@/features/admin/hooks/useAdminUsers';
+import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { UserProfileCard } from '@/features/users/profile/UserProfileCard';
 import { useSmartPosition } from '@/hooks/useSmartPosition';
 import { useAppSelector } from '@/store/hooks';
@@ -35,7 +36,6 @@ interface ProfilePopupProps {
     joinedAt?: string;
     disableFetch?: boolean;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     adminView?: boolean;
@@ -52,7 +52,6 @@ export const ProfilePopup = (props: ProfilePopupProps): React.ReactPortal =>
                     disableCustomFonts={props.disableCustomFonts}
                     disableFetch={props.disableFetch}
                     disableGlow={props.disableGlow}
-                    disableGlowAndColors={props.disableGlowAndColors}
                     iconRole={props.iconRole}
                     isOpen={props.isOpen}
                     joinedAt={props.joinedAt}
@@ -82,7 +81,6 @@ const ProfilePopupContent = ({
     joinedAt,
     disableFetch,
     disableCustomFonts,
-    disableGlowAndColors,
     disableColors,
     disableGlow,
     adminView = false,
@@ -102,6 +100,11 @@ const ProfilePopupContent = ({
     });
     const { data: serverDetails } = useServerDetails(serverId ?? null, {
         enabled: !!serverId,
+    });
+    const usernameFlags = useUsernameStyleFlags(serverDetails, {
+        disableColors,
+        disableCustomFonts,
+        disableGlow,
     });
 
     const member = React.useMemo(
@@ -246,22 +249,9 @@ const ProfilePopupContent = ({
                         text: presenceCustomText,
                         emoji: presenceCustomEmoji,
                     }}
-                    disableColors={
-                        (disableColors ?? false) ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
-                    disableCustomFonts={
-                        (disableCustomFonts ?? false) ||
-                        serverDetails?.disableCustomFonts
-                    }
-                    disableGlow={
-                        (disableGlow ?? false) ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
-                    disableGlowAndColors={
-                        (disableGlowAndColors ?? false) ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
+                    disableColors={usernameFlags.disableColors}
+                    disableCustomFonts={usernameFlags.disableCustomFonts}
+                    disableGlow={usernameFlags.disableGlow}
                     iconRole={resolvedIconRole}
                     isOwner={isOwner}
                     joinedAt={finalJoinedAt}

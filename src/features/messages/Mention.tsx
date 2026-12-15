@@ -5,6 +5,7 @@ import { useUserById } from '@/api/users/users.queries';
 import { ProfilePopup } from '@/features/users/profile/ProfilePopup';
 import { Box } from '@/ui/primitives/Box';
 import { Text, type TextProps } from '@/ui/primitives/Text';
+import { resolveDisplayName } from '@/utils/displayName';
 
 interface MentionProps {
     userId: string;
@@ -40,13 +41,12 @@ export const Mention = ({ userId, serverId, size }: MentionProps) => {
 
     const member = members?.find((m): boolean => m.userId === userId);
 
-    const displayName = member?.nickname
-        ? member.nickname
-        : user
-          ? user.displayName || user.username
-          : isUserLoading
-            ? '...'
-            : 'unknown user';
+    const displayName =
+        resolveDisplayName(
+            member?.nickname,
+            user?.displayName,
+            user?.username,
+        ) ?? (isUserLoading ? '...' : 'unknown user');
 
     return (
         <>

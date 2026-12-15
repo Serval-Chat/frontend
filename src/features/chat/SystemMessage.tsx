@@ -45,7 +45,6 @@ interface SystemMessageProps {
     iconRole?: Role;
     localNickname?: string;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     use24HourTime?: boolean;
@@ -62,7 +61,6 @@ export const SystemMessage = React.memo(
         iconRole,
         localNickname,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         use24HourTime,
@@ -103,7 +101,6 @@ export const SystemMessage = React.memo(
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         iconRole={iconRole}
                         key={index}
                         role={role}

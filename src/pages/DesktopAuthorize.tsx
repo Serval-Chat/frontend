@@ -19,6 +19,7 @@ import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { MutedText } from '@/ui/primitives/MutedText';
 import { StatusMessage } from '@/ui/primitives/StatusMessage';
 import { Text } from '@/ui/primitives/Text';
+import { resolveDisplayName } from '@/utils/displayName';
 
 type Phase = 'confirm' | 'sending' | 'done' | 'cancelled';
 
@@ -97,7 +98,10 @@ export const DesktopAuthorize = () => {
                     <Text as="p">
                         The Serchat app on this computer wants to sign in as{' '}
                         <Text weight="bold">
-                            {me?.displayName || me?.username || 'you'}
+                            {resolveDisplayName(
+                                me?.displayName,
+                                me?.username,
+                            ) ?? 'you'}
                         </Text>
                         .
                     </Text>

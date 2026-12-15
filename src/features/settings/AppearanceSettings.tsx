@@ -14,6 +14,7 @@ import { Modal } from '@/ui/primitives/Modal';
 import { SettingsFloatingBar } from '@/ui/primitives/SettingsFloatingBar';
 import { Text } from '@/ui/primitives/Text';
 import { Toggle } from '@/ui/primitives/Toggle';
+import { resolveDisplayName } from '@/utils/displayName';
 
 import { CustomThemesSection } from './CustomThemesSection';
 import { GlobalFontSection } from './GlobalFontSection';
@@ -75,7 +76,10 @@ const AppearanceSettingsForm = ({ user }: { user: User }) => {
                                         disableCustomFonts={false}
                                         user={f.previewUser}
                                     >
-                                        {user.displayName ?? user.username}
+                                        {resolveDisplayName(
+                                            user.displayName,
+                                            user.username,
+                                        )}
                                     </StyledUserName>
                                 </div>
                             </div>

@@ -24,6 +24,7 @@ import { Slider } from '@/ui/primitives/Slider';
 import { Text } from '@/ui/primitives/Text';
 import { buttonVariants } from '@/ui/primitives/buttonVariants';
 import { cn } from '@/utils/cn';
+import { resolveDisplayName } from '@/utils/displayName';
 
 import { ChannelIcon } from './ChannelIcon';
 
@@ -286,7 +287,7 @@ export const VoiceParticipant = React.memo(({ userId }: { userId: string }) => {
                     variant="muted"
                     weight="medium"
                 >
-                    {user.displayName || user.username}
+                    {resolveDisplayName(user.displayName, user.username)}
                 </Text>
                 {userState && (userState.isMuted || userState.isDeafened) ? (
                     <div className="mr-1 ml-auto flex shrink-0 items-center gap-1">

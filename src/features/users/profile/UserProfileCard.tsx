@@ -25,6 +25,7 @@ import { UserBadge } from '@/features/users/UserBadge';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import type { UserStatus } from '@/features/users/UserProfileStatusIndicator';
 import { useSelfStatus } from '@/features/users/hooks/useSelfStatus';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { ProfileBanner } from '@/features/users/profile/ProfileBanner';
 import { useAppSelector } from '@/store/hooks';
 import type { AdminExtendedUser } from '@/types/admin';
@@ -32,6 +33,7 @@ import { Box } from '@/ui/primitives/Box';
 import { Text } from '@/ui/primitives/Text';
 import { Tooltip } from '@/ui/primitives/Tooltip';
 import { isWebhookUser } from '@/ui/utils/chat';
+import { resolveDisplayName } from '@/utils/displayName';
 import { ParserPresets, parseText } from '@/utils/textParser/parser';
 
 import { InlineEditableField } from './card/InlineEditableField';
@@ -65,7 +67,6 @@ interface UserProfileCardProps {
     bioValue?: string;
     onBioChange?: (value: string) => void;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     adminData?: AdminExtendedUser;
@@ -103,7 +104,6 @@ export const UserProfileCard = ({
     bioValue,
     onBioChange,
     disableCustomFonts,
-    disableGlowAndColors,
     disableColors,
     disableGlow,
     adminData,
@@ -119,6 +119,11 @@ export const UserProfileCard = ({
     ignoreLivePresence,
 }: UserProfileCardProps) => {
     const { data: currentUser } = useMe();
+    const usernameFlags = resolveUsernameStyleFlags(
+        currentUser?.settings,
+        undefined,
+        { disableColors, disableCustomFonts, disableGlow },
+    );
     const { status: selfStatus } = useSelfStatus();
     const navigate = useNavigate();
     const { data: friends } = useFriends();
@@ -203,23 +208,14 @@ export const UserProfileCard = ({
     const displayNameContent = (
         <StyledUserName
             className="min-w-0 truncate text-xl leading-tight font-bold"
-            disableColors={
-                disableColors ||
-                currentUser?.settings?.disableCustomUsernameColors
-            }
-            disableCustomFonts={
-                disableCustomFonts ||
-                currentUser?.settings?.disableCustomUsernameFonts
-            }
-            disableGlow={
-                disableGlow || currentUser?.settings?.disableCustomUsernameGlow
-            }
-            disableGlowAndColors={disableGlowAndColors}
+            disableColors={usernameFlags.disableColors}
+            disableCustomFonts={usernameFlags.disableCustomFonts}
+            disableGlow={usernameFlags.disableGlow}
             iconRole={iconRole}
             role={role}
             user={user as User}
         >
-            {nickname || user?.displayName || user?.username}
+            {resolveDisplayName(nickname, user?.displayName, user?.username)}
         </StyledUserName>
     );
 

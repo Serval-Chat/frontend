@@ -71,6 +71,7 @@ import {
 import { UserProfilePicture } from './UserProfilePicture';
 import type { UserStatus } from './UserProfileStatusIndicator';
 import { useMemberModeration } from './hooks/useMemberModeration';
+import { resolveUsernameStyleFlags } from './hooks/useUsernameStyleFlags';
 import type { ServerData } from './userItemContext';
 import { ServerDataContext, UserItemViewportContext } from './userItemContext';
 import {
@@ -104,7 +105,6 @@ interface UserItemProps {
     serverRoles?: Role[]; // All available roles in server
     joinedAt?: string;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     initialPresenceStatus?: UserStatus;
@@ -135,7 +135,6 @@ const UserItemInner = React.memo(
         joinedAt,
         nickname,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         initialPresenceStatus,
@@ -172,6 +171,11 @@ const UserItemInner = React.memo(
         } = serverData || {};
 
         const { data: currentUser } = useMe();
+        const usernameFlags = resolveUsernameStyleFlags(
+            currentUser?.settings,
+            serverDetails,
+            { disableColors, disableGlow, disableCustomFonts },
+        );
         const { data: targetMember } = useMemberByUserId(sid, userId, {
             enabled: !!sid,
         });
@@ -344,14 +348,6 @@ const UserItemInner = React.memo(
 
         const contextMenuItems = useMemo((): ContextMenuItem[] => {
             const items: ContextMenuItem[] = [];
-            const resolvedDisableColors =
-                disableColors ||
-                currentUser?.settings?.disableCustomUsernameColors ||
-                serverDetails?.disableUsernameGlowAndCustomColor;
-            const resolvedDisableGlow =
-                disableGlow ||
-                currentUser?.settings?.disableCustomUsernameGlow ||
-                serverDetails?.disableUsernameGlowAndCustomColor;
 
             // Group 0: Profile
             items.push({
@@ -484,9 +480,8 @@ const UserItemInner = React.memo(
                                 ),
                                 user: userProfile,
                                 role,
-                                disableColors: resolvedDisableColors,
-                                disableGlow: resolvedDisableGlow,
-                                disableGlowAndColors,
+                                disableColors: usernameFlags.disableColors,
+                                disableGlow: usernameFlags.disableGlow,
                                 extraData: {
                                     userId,
                                     initialData,
@@ -580,14 +575,13 @@ const UserItemInner = React.memo(
             setIsKickModalOpen,
             setIsBanModalOpen,
             showColorResolverDebug,
-            disableColors,
+            usernameFlags.disableColors,
+            usernameFlags.disableGlow,
             currentUser?.settings,
             serverDetails?.disableUsernameGlowAndCustomColor,
-            disableGlow,
             displayName,
             userProfile,
             role,
-            disableGlowAndColors,
             initialData,
             iconRole,
         ]);
@@ -647,25 +641,11 @@ const UserItemInner = React.memo(
                             <Box className="flex min-w-0 items-center gap-1.5">
                                 <StyledUserName
                                     className={nameClassName}
-                                    disableColors={
-                                        disableColors ||
-                                        currentUser?.settings
-                                            ?.disableCustomUsernameColors ||
-                                        serverDetails?.disableUsernameGlowAndCustomColor
-                                    }
+                                    disableColors={usernameFlags.disableColors}
                                     disableCustomFonts={
-                                        disableCustomFonts ||
-                                        currentUser?.settings
-                                            ?.disableCustomUsernameFonts ||
-                                        serverDetails?.disableCustomFonts
+                                        usernameFlags.disableCustomFonts
                                     }
-                                    disableGlow={
-                                        disableGlow ||
-                                        currentUser?.settings
-                                            ?.disableCustomUsernameGlow ||
-                                        serverDetails?.disableUsernameGlowAndCustomColor
-                                    }
-                                    disableGlowAndColors={disableGlowAndColors}
+                                    disableGlow={usernameFlags.disableGlow}
                                     iconRole={iconRole}
                                     role={role}
                                     user={userProfile}
@@ -744,22 +724,9 @@ const UserItemInner = React.memo(
                     </Box>
                 </ContextMenu>
                 <ProfilePopup
-                    disableColors={
-                        disableColors ||
-                        currentUser?.settings?.disableCustomUsernameColors ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
-                    disableCustomFonts={
-                        disableCustomFonts ||
-                        currentUser?.settings?.disableCustomUsernameFonts ||
-                        serverDetails?.disableCustomFonts
-                    }
-                    disableGlow={
-                        disableGlow ||
-                        currentUser?.settings?.disableCustomUsernameGlow ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
-                    disableGlowAndColors={disableGlowAndColors}
+                    disableColors={usernameFlags.disableColors}
+                    disableCustomFonts={usernameFlags.disableCustomFonts}
+                    disableGlow={usernameFlags.disableGlow}
                     iconRole={iconRole}
                     isOpen={showProfile}
                     joinedAt={joinedAt}
@@ -904,7 +871,6 @@ const UserItemWithViewport = React.memo(
                         disableColors={props.disableColors}
                         disableCustomFonts={props.disableCustomFonts}
                         disableGlow={props.disableGlow}
-                        disableGlowAndColors={props.disableGlowAndColors}
                         hideUnread={props.hideUnread}
                         iconRole={props.iconRole}
                         initialData={props.initialData}
@@ -936,7 +902,6 @@ const UserItemWithViewport = React.memo(
                             disableColors={props.disableColors}
                             disableCustomFonts={props.disableCustomFonts}
                             disableGlow={props.disableGlow}
-                            disableGlowAndColors={props.disableGlowAndColors}
                             hideUnread={props.hideUnread}
                             iconRole={props.iconRole}
                             initialData={props.initialData}
@@ -968,7 +933,6 @@ const UserItemWithViewport = React.memo(
                 disableColors={props.disableColors}
                 disableCustomFonts={props.disableCustomFonts}
                 disableGlow={props.disableGlow}
-                disableGlowAndColors={props.disableGlowAndColors}
                 hideUnread={props.hideUnread}
                 iconRole={props.iconRole}
                 initialData={props.initialData}

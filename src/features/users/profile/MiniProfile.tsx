@@ -10,9 +10,11 @@ import { CustomStatusText } from '@/features/users/CustomStatusText';
 import { StyledUserName } from '@/features/users/StyledUserName';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { useSelfStatus } from '@/features/users/hooks/useSelfStatus';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { Box } from '@/ui/primitives/Box';
 import { IconButton } from '@/ui/primitives/IconButton';
 import { Tooltip } from '@/ui/primitives/Tooltip';
+import { resolveDisplayName } from '@/utils/displayName';
 import { isCustomEmojiId } from '@/utils/validation';
 
 import { StatusModal } from './StatusModal';
@@ -62,6 +64,8 @@ export const MiniProfile = () => {
 
     if (!user) return null;
 
+    const usernameFlags = resolveUsernameStyleFlags(user.settings, undefined);
+
     return (
         <Box className="pride-glass flex min-h-[60px] shrink-0 items-center justify-between border-t border-border-subtle bg-[var(--tertiary-bg)] px-2 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:h-[60px] md:py-2">
             <Box className="mr-2 flex min-w-0 flex-1 items-center">
@@ -79,16 +83,12 @@ export const MiniProfile = () => {
                 <Box className="flex min-w-0 flex-1 flex-col">
                     <StyledUserName
                         className="text-sm leading-tight font-semibold !text-foreground"
-                        disableColors={
-                            user.settings?.disableCustomUsernameColors
-                        }
-                        disableCustomFonts={
-                            user.settings?.disableCustomUsernameFonts
-                        }
-                        disableGlow={user.settings?.disableCustomUsernameGlow}
+                        disableColors={usernameFlags.disableColors}
+                        disableCustomFonts={usernameFlags.disableCustomFonts}
+                        disableGlow={usernameFlags.disableGlow}
                         user={user}
                     >
-                        {user.displayName ?? user.username}
+                        {resolveDisplayName(user.displayName, user.username)}
                     </StyledUserName>
                     <Box
                         className="flex min-w-0 cursor-pointer items-center gap-1 text-xs leading-tight text-muted-foreground opacity-70 transition-opacity hover:opacity-100"

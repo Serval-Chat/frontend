@@ -5,6 +5,7 @@ import type { Role } from '@/api/servers/servers.types';
 import type { User } from '@/api/users/users.types';
 import { Message } from '@/features/chat/Message';
 import { UserItem } from '@/features/users/UserItem';
+import type { UsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { Button } from '@/ui/primitives/Button';
 import { IconButton } from '@/ui/primitives/IconButton';
 import { Input } from '@/ui/primitives/Input';
@@ -25,8 +26,7 @@ interface RoleColorSectionProps {
     customColorItems: ColorItem[];
     gradientRepeat: number;
     me: User | undefined;
-    disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
+    usernameFlags?: UsernameStyleFlags;
     previewRole: Role;
     onChangeColorType: (type: ColorType) => void;
     onChangeSolidColor: (color: string) => void;
@@ -40,8 +40,7 @@ export const RoleColorSection = ({
     customColorItems,
     gradientRepeat,
     me,
-    disableCustomFonts,
-    disableGlowAndColors,
+    usernameFlags,
     previewRole,
     onChangeColorType,
     onChangeSolidColor,
@@ -210,8 +209,11 @@ export const RoleColorSection = ({
                     {me ? (
                         <UserItem
                             noFetch
-                            disableCustomFonts={disableCustomFonts}
-                            disableGlowAndColors={disableGlowAndColors}
+                            disableColors={usernameFlags?.disableColors}
+                            disableCustomFonts={
+                                usernameFlags?.disableCustomFonts
+                            }
+                            disableGlow={usernameFlags?.disableGlow}
                             role={previewRole}
                             user={me}
                             userId={me.id}
@@ -232,8 +234,11 @@ export const RoleColorSection = ({
                         {me ? (
                             <Message
                                 isGroupStart
-                                disableCustomFonts={disableCustomFonts}
-                                disableGlowAndColors={disableGlowAndColors}
+                                disableColors={usernameFlags?.disableColors}
+                                disableCustomFonts={
+                                    usernameFlags?.disableCustomFonts
+                                }
+                                disableGlow={usernameFlags?.disableGlow}
                                 message={{
                                     id: 'preview',
                                     text: 'Hello! This is how your role colors will look in the chat.',

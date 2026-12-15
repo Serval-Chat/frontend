@@ -31,6 +31,7 @@ import {
 } from '@/ui/primitives/Table';
 import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
+import { resolveDisplayName } from '@/utils/displayName';
 
 type AdminBotRowData = NonNullable<
     ReturnType<typeof useAdminBots>['data']
@@ -70,7 +71,7 @@ const AdminBotRow = ({
                             variant="default"
                             weight="bold"
                         >
-                            {bot.displayName || bot.username}
+                            {resolveDisplayName(bot.displayName, bot.username)}
                         </Text>
                     </div>
                     <Text

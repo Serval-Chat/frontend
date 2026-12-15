@@ -23,7 +23,6 @@ interface MessageHeaderProps {
     timestamp: string;
     isGroupStart?: boolean;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     use24HourTime?: boolean;
@@ -43,7 +42,6 @@ export const MessageHeader = React.memo(
         timestamp,
         isGroupStart = true,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         use24HourTime,
@@ -68,7 +66,6 @@ export const MessageHeader = React.memo(
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         iconRole={iconRole}
                         role={role}
                         user={user}

@@ -12,6 +12,7 @@ import {
     useUpdateRole,
 } from '@/api/servers/servers.queries';
 import type { Role, RolePermissions } from '@/api/servers/servers.types';
+import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
@@ -20,9 +21,9 @@ import { cn } from '@/utils/cn';
 
 import { RoleEditor } from './roles/RoleEditor';
 import {
-    RoleNavbar,
     type RoleImportResult,
     type RoleListImportResult,
+    RoleNavbar,
 } from './roles/RoleNavbar';
 
 interface ServerRoleSettingsProps {
@@ -32,6 +33,7 @@ interface ServerRoleSettingsProps {
 export const ServerRoleSettings = ({ serverId }: ServerRoleSettingsProps) => {
     const { showToast } = useToast();
     const { data: server } = useServerDetails(serverId);
+    const usernameFlags = useUsernameStyleFlags(server);
     const { data: roles, isLoading } = useRoles(serverId);
     const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
     const [isMobileListOpen, setIsMobileListOpen] = useState(true);
@@ -151,7 +153,10 @@ export const ServerRoleSettings = ({ serverId }: ServerRoleSettingsProps) => {
         }
 
         if (createdRoleIds.length > 0) {
-            const maxExistingPos = Math.max(...(roles?.map((r) => r.position) ?? [0]), 0);
+            const maxExistingPos = Math.max(
+                ...(roles?.map((r) => r.position) ?? [0]),
+                0,
+            );
             const topFirstCreatedIds = [...createdRoleIds].reverse();
             const rolePositions = topFirstCreatedIds.map((id, idx) => ({
                 roleId: id,
@@ -240,12 +245,9 @@ export const ServerRoleSettings = ({ serverId }: ServerRoleSettingsProps) => {
                 )}
                 {selectedRole ? (
                     <RoleEditor
-                        disableCustomFonts={server?.disableCustomFonts}
-                        disableGlowAndColors={
-                            server?.disableUsernameGlowAndCustomColor
-                        }
                         key={selectedRole.id}
                         role={selectedRole}
+                        usernameFlags={usernameFlags}
                         onReset={(): void => {}}
                         onSave={handleSaveRole}
                     />

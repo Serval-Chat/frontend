@@ -6,6 +6,7 @@ import { useBots } from '@/features/developer/hooks/useBots';
 import type { Bot } from '@/types/bot';
 import { Button } from '@/ui/primitives/Button';
 import { Text } from '@/ui/primitives/Text';
+import { resolveDisplayName } from '@/utils/displayName';
 
 interface DevBotsProps {
     onCreateBot: () => void;
@@ -20,7 +21,8 @@ const BotCard = ({
     onView: () => void;
 }): ReactNode => {
     const user = typeof bot.userId === 'object' ? bot.userId : bot.user;
-    const name = user?.displayName ?? user?.username ?? 'Unknown Bot';
+    const name =
+        resolveDisplayName(user?.displayName, user?.username) ?? 'Unknown Bot';
     const avatar = user?.profilePicture;
 
     return (

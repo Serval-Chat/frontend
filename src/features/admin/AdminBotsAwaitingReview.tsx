@@ -8,6 +8,7 @@ import {
     useDeclineBotVerification,
     useVerifyBot,
 } from '@/features/admin/hooks/useAdminBots';
+import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { Button } from '@/ui/primitives/Button';
 import { Heading } from '@/ui/primitives/Heading';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
@@ -20,7 +21,7 @@ import {
     TableRow,
 } from '@/ui/primitives/Table';
 import { Text } from '@/ui/primitives/Text';
-import { UserProfilePicture } from '@/features/users/UserProfilePicture';
+import { resolveDisplayName } from '@/utils/displayName';
 
 type AwaitingBot = NonNullable<
     ReturnType<typeof useAdminAwaitingReviewBots>['data']
@@ -47,9 +48,12 @@ const AwaitingBotRow = ({
                 />
                 <div className="flex min-w-0 flex-col truncate">
                     <Text className="truncate" variant="default" weight="bold">
-                        {bot.displayName || bot.username}
+                        {resolveDisplayName(bot.displayName, bot.username)}
                     </Text>
-                    <Text className="font-mono text-[10px] opacity-60" variant="muted">
+                    <Text
+                        className="font-mono text-[10px] opacity-60"
+                        variant="muted"
+                    >
                         {bot.clientId}
                     </Text>
                 </div>
@@ -80,7 +84,7 @@ const AwaitingBotRow = ({
         <TableCell>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Users className="opacity-40" size={14} />
-                <Text weight="bold" >{bot.serverCount}</Text>
+                <Text weight="bold">{bot.serverCount}</Text>
             </div>
         </TableCell>
 
@@ -165,7 +169,10 @@ export const AdminBotsAwaitingReview = (): ReactNode => {
                         <TableRow>
                             <TableCell align="center" colSpan={4}>
                                 <div className="flex flex-col items-center justify-center py-16 text-center">
-                                    <Text className="text-danger" weight="medium">
+                                    <Text
+                                        className="text-danger"
+                                        weight="medium"
+                                    >
                                         Failed to load verification requests.
                                     </Text>
                                     <Text
@@ -226,7 +233,7 @@ export const AdminBotsAwaitingReview = (): ReactNode => {
                     >
                         Previous
                     </Button>
-                    <Text size="sm" variant="muted" weight="medium" >
+                    <Text size="sm" variant="muted" weight="medium">
                         Page {page + 1}
                     </Text>
                     <Button

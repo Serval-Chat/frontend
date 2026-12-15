@@ -15,6 +15,7 @@ import type { Role, Server } from '@/api/servers/servers.types';
 import { useMe } from '@/api/users/users.queries';
 import type { User } from '@/api/users/users.types';
 import { Message } from '@/features/chat/Message';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useAppDispatch } from '@/store/hooks';
 import { setTargetMessageId } from '@/store/slices/navSlice';
 import type { ProcessedChatMessage } from '@/types/chat.ui';
@@ -84,6 +85,10 @@ const PinnedMessageItem = ({
             iconRole: iconRole,
         } as ProcessedChatMessage;
     }, [pin, members, serverRoles, serverId, channelId]);
+    const usernameFlags = resolveUsernameStyleFlags(
+        me?.settings,
+        serverDetails,
+    );
 
     return (
         <Box
@@ -95,18 +100,9 @@ const PinnedMessageItem = ({
             <Box className="pointer-events-none pb-2">
                 <Message
                     disableActions
-                    disableColors={
-                        me?.settings?.disableCustomUsernameColors ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
-                    disableCustomFonts={
-                        me?.settings?.disableCustomUsernameFonts ||
-                        serverDetails?.disableCustomFonts
-                    }
-                    disableGlow={
-                        me?.settings?.disableCustomUsernameGlow ||
-                        serverDetails?.disableUsernameGlowAndCustomColor
-                    }
+                    disableColors={usernameFlags.disableColors}
+                    disableCustomFonts={usernameFlags.disableCustomFonts}
+                    disableGlow={usernameFlags.disableGlow}
                     iconRole={processedPin.iconRole}
                     message={processedPin}
                     role={processedPin.role}

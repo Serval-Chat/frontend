@@ -202,12 +202,6 @@ export const ServerSidebarSection = ({
                                     allRoles={allRolesMap.get(
                                         item.member.userId,
                                     )}
-                                    disableCustomFonts={
-                                        serverDetails?.disableCustomFonts
-                                    }
-                                    disableGlowAndColors={
-                                        serverDetails?.disableUsernameGlowAndCustomColor
-                                    }
                                     iconRole={memberIconRoleMap.get(
                                         item.member.userId,
                                     )}

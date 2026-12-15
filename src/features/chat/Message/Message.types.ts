@@ -45,7 +45,6 @@ export interface MessageProps {
     onReplyClick?: (messageId: string) => void;
     onReplyToMessage?: (message: ProcessedChatMessage) => void;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     disableActions?: boolean;

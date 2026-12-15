@@ -11,6 +11,7 @@ import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { colors, radius } from '@/ui/theme';
+import { resolveDisplayName } from '@/utils/displayName';
 
 import { DateTimePicker } from './SearchDateTimePicker';
 
@@ -141,7 +142,11 @@ export function SearchSuggestionsDropdown({
                         username={m.user.username}
                     />
                     <Text style={{ fontWeight: 500 }}>
-                        {m.nickname ?? m.user.displayName ?? m.user.username}
+                        {resolveDisplayName(
+                            m.nickname,
+                            m.user.displayName,
+                            m.user.username,
+                        )}
                     </Text>
                     {m.nickname || m.user.displayName ? (
                         <Text

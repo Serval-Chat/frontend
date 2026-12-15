@@ -9,6 +9,7 @@ import {
 import { ParsedEmoji } from '@/features/messages/ParsedEmoji';
 import { ParsedUnicodeEmoji } from '@/features/messages/ParsedUnicodeEmoji';
 import { UserItem } from '@/features/users/UserItem';
+import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useUsers } from '@/hooks/useUsers';
 import { Box } from '@/ui/primitives/Box';
 import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
@@ -52,6 +53,7 @@ export const PollVotersModal = ({
     const { data: serverDetails } = useServerDetails(serverId || null, {
         enabled: isOpen && !!serverId,
     });
+    const usernameFlags = useUsernameStyleFlags(serverDetails);
 
     const selectedOption = poll.options?.find(
         (opt): boolean => opt.id === selectedOptionId,
@@ -155,12 +157,13 @@ export const PollVotersModal = ({
                                     <UserItem
                                         noFetch
                                         allRoles={userRoles}
+                                        disableColors={
+                                            usernameFlags.disableColors
+                                        }
                                         disableCustomFonts={
-                                            serverDetails?.disableCustomFonts
+                                            usernameFlags.disableCustomFonts
                                         }
-                                        disableGlowAndColors={
-                                            serverDetails?.disableUsernameGlowAndCustomColor
-                                        }
+                                        disableGlow={usernameFlags.disableGlow}
                                         iconRole={iconRole}
                                         key={user.id}
                                         role={role}

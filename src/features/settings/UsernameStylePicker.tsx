@@ -4,13 +4,14 @@ import { useQueryClient } from '@tanstack/react-query';
 
 import { useUpdateStyle } from '@/api/users/users.queries';
 import type { User } from '@/api/users/users.types';
-import { useSmartPosition } from '@/hooks/useSmartPosition';
 import { StyledUserName } from '@/features/users/StyledUserName';
+import { useSmartPosition } from '@/hooks/useSmartPosition';
+import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
 import { cn } from '@/utils/cn';
+import { resolveDisplayName } from '@/utils/displayName';
 
 import { UsernameGradientSection } from './UsernameGradientSection';
-import { Text } from '@/ui/primitives/Text';
 
 type ActivePicker = {
     type: 'glow' | 'gradient' | 'profilePrimary' | 'profileAccent';
@@ -90,8 +91,9 @@ export const UsernameStylePicker = ({
 
     const updateGradientColor = (index: number, color: string): void => {
         setGradientColors((prev): GradientColorItem[] =>
-            prev.map((item, i): GradientColorItem =>
-                i === index ? { ...item, value: color } : item,
+            prev.map(
+                (item, i): GradientColorItem =>
+                    i === index ? { ...item, value: color } : item,
             ),
         );
     };
@@ -147,14 +149,20 @@ export const UsernameStylePicker = ({
     return (
         <div className={cn('min-w-0 space-y-4', className)}>
             <div className="rounded-lg border border-border-subtle bg-bg-subtle p-4 text-center">
-                <Text className="mb-2 block" size="sm" transform="uppercase" variant="muted" weight="bold">
+                <Text
+                    className="mb-2 block"
+                    size="sm"
+                    transform="uppercase"
+                    variant="muted"
+                    weight="bold"
+                >
                     Preview
                 </Text>
                 <StyledUserName
                     className="text-lg font-bold"
                     user={previewUser}
                 >
-                    {user.displayName ?? user.username}
+                    {resolveDisplayName(user.displayName, user.username)}
                 </StyledUserName>
             </div>
             <UsernameGradientSection

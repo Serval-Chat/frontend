@@ -9,6 +9,7 @@ import { Box } from '@/ui/primitives/Box';
 import { Button } from '@/ui/primitives/Button';
 import { Text } from '@/ui/primitives/Text';
 import { Tooltip } from '@/ui/primitives/Tooltip';
+import { resolveDisplayName } from '@/utils/displayName';
 import { ParserPresets, parseText } from '@/utils/textParser/parser';
 
 const MAX_REPLY_PREVIEW_CHARS = 120;
@@ -25,7 +26,6 @@ interface ReplyBannerProps {
     disableColors?: boolean;
     disableCustomFonts?: boolean;
     disableGlow?: boolean;
-    disableGlowAndColors?: boolean;
     onCancelReply?: () => void;
 }
 
@@ -35,7 +35,6 @@ export const ReplyBanner = ({
     disableColors,
     disableCustomFonts,
     disableGlow,
-    disableGlowAndColors,
     onCancelReply,
 }: ReplyBannerProps): React.ReactNode => (
     <Box className="pride-glass flex items-center justify-between gap-3 border-b border-border-subtle bg-bg-subtle/30 px-3 py-2">
@@ -48,11 +47,14 @@ export const ReplyBanner = ({
                 disableColors={disableColors}
                 disableCustomFonts={disableCustomFonts}
                 disableGlow={disableGlow}
-                disableGlowAndColors={disableGlowAndColors}
                 role={replyingTo.role}
                 user={replyingUser}
             >
-                {replyingUser.displayName || replyingUser.username}
+                {resolveDisplayName(
+                    replyingUser.nickname,
+                    replyingUser.displayName,
+                    replyingUser.username,
+                )}
             </StyledUserName>
             {replyingUser.isBot ? (
                 <BotTag

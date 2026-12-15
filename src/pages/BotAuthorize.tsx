@@ -36,6 +36,7 @@ import {
     bitmaskToPermissions,
 } from '@/utils/botPermissions';
 import { cn } from '@/utils/cn';
+import { resolveDisplayName } from '@/utils/displayName';
 import { APP_LOCALE } from '@/utils/locale';
 
 const BotBannerHeader = ({
@@ -270,7 +271,8 @@ export const BotAuthorize = (): ReactNode => {
         ? bitmaskToPermissions(Number.parseInt(permissionsBitmask, 10))
         : null;
 
-    const botName = botInfo?.displayName ?? botInfo?.username ?? '';
+    const botName =
+        resolveDisplayName(botInfo?.displayName, botInfo?.username) ?? '';
     const activePermissions = urlPermissions ?? botInfo?.botPermissions;
     const requestedPerms = activePermissions
         ? BOT_PERMISSION_KEYS.filter(

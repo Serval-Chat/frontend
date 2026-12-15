@@ -27,6 +27,10 @@ import { useChatNavigationKeybinds } from '@/features/chat/hooks/useChatNavigati
 import { useFileQueue } from '@/features/chat/hooks/useFileQueue';
 import { useMainChatData } from '@/features/chat/hooks/useMainChatData';
 import { useServalBackground } from '@/features/chat/hooks/useServalBackground';
+import {
+    type UsernameStyleFlags,
+    resolveUsernameStyleFlags,
+} from '@/features/users/hooks/useUsernameStyleFlags';
 import { useKeybindManager } from '@/keybinds/useKeybindManager';
 import { useTheme } from '@/providers/ThemeProvider';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -63,13 +67,6 @@ type ChatData = ReturnType<typeof useMainChatData>;
 const dragHasFiles = (dataTransfer: DataTransfer): boolean =>
     Array.from(dataTransfer.types).includes('Files');
 
-interface UsernameStyle {
-    disableColors?: boolean;
-    disableCustomFonts?: boolean;
-    disableGlow?: boolean;
-    disableGlowAndColors?: boolean;
-}
-
 interface ChatMainColumnProps {
     hasVisibleStickyMessage: boolean;
     isServerContext: boolean;
@@ -85,7 +82,7 @@ interface ChatMainColumnProps {
     targetMessageId: string | null;
     me: React.ComponentProps<typeof MessagesList>['me'];
     serverDetails: ChatData['serverDetails'];
-    usernameStyle: UsernameStyle;
+    usernameStyle: UsernameStyleFlags;
     memberMaps: ChatData['memberMaps'];
     hasNextPage: boolean;
     isFetchingNextPage: boolean;
@@ -220,9 +217,6 @@ const ChatMainColumn = ({
                         disableColors={usernameStyle.disableColors}
                         disableCustomFonts={usernameStyle.disableCustomFonts}
                         disableGlow={usernameStyle.disableGlow}
-                        disableGlowAndColors={
-                            usernameStyle.disableGlowAndColors
-                        }
                         discardMessage={discardMessage}
                         friendUser={friendUser}
                         fullMemberMap={memberMaps.fullMemberMap}
@@ -291,9 +285,6 @@ const ChatMainColumn = ({
                         disableColors={usernameStyle.disableColors}
                         disableCustomFonts={usernameStyle.disableCustomFonts}
                         disableGlow={usernameStyle.disableGlow}
-                        disableGlowAndColors={
-                            usernameStyle.disableGlowAndColors
-                        }
                         fileQueueResult={fileQueueResult}
                         replyingTo={replyingTo}
                         sendMessage={sendMessage}
@@ -651,14 +642,10 @@ export const MainChat = ({
 
     const isServerContext = !!selectedServerId && !!selectedChannelId;
 
-    const usernameStyle: UsernameStyle = {
-        disableColors: currentUser?.settings?.disableCustomUsernameColors,
-        disableCustomFonts:
-            serverDetails?.disableCustomFonts ||
-            currentUser?.settings?.disableCustomUsernameFonts,
-        disableGlow: currentUser?.settings?.disableCustomUsernameGlow,
-        disableGlowAndColors: serverDetails?.disableUsernameGlowAndCustomColor,
-    };
+    const usernameStyle = resolveUsernameStyleFlags(
+        currentUser?.settings,
+        serverDetails,
+    );
 
     return (
         <Box

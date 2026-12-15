@@ -25,6 +25,7 @@ import { useMemberMaps } from '@/features/chat/hooks/useMemberMaps';
 import { EmbedRenderer } from '@/features/embed/EmbedRenderer';
 import { ParsedText } from '@/features/messages/ParsedText';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { useDebounce } from '@/hooks/useDebounce';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
@@ -253,7 +254,6 @@ export function SearchResultItem({
     disableColors,
     disableCustomFonts,
     disableGlow,
-    disableGlowAndColors,
 }: {
     hit: SearchHit;
     query: string;
@@ -267,7 +267,6 @@ export function SearchResultItem({
     disableColors?: boolean;
     disableCustomFonts?: boolean;
     disableGlow?: boolean;
-    disableGlowAndColors?: boolean;
 }) {
     const fullMember = fullMemberMap?.get(hit.senderId);
     // only fetch from API when member data is unavailable (DM mode or user left server)
@@ -394,7 +393,6 @@ export function SearchResultItem({
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         iconRole={iconRole}
                         isWebhook={hit.isWebhook ? !user.isBot : undefined}
                         role={role}
@@ -614,13 +612,8 @@ export function MessageSearchPanel({
         roles,
     );
 
-    const disableColors = currentUser?.settings?.disableCustomUsernameColors;
-    const disableCustomFonts =
-        serverDetails?.disableCustomFonts ||
-        currentUser?.settings?.disableCustomUsernameFonts;
-    const disableGlow = currentUser?.settings?.disableCustomUsernameGlow;
-    const disableGlowAndColors =
-        serverDetails?.disableUsernameGlowAndCustomColor;
+    const { disableColors, disableCustomFonts, disableGlow } =
+        resolveUsernameStyleFlags(currentUser?.settings, serverDetails);
 
     // debounce both dimensions of the live state separately
     const debouncedQ = useDebounce(liveState.q, 450);
@@ -809,7 +802,6 @@ export function MessageSearchPanel({
                                 disableColors={disableColors}
                                 disableCustomFonts={disableCustomFonts}
                                 disableGlow={disableGlow}
-                                disableGlowAndColors={disableGlowAndColors}
                                 fullMemberMap={fullMemberMap}
                                 highestRoleMap={highestRoleMap}
                                 hit={hit}

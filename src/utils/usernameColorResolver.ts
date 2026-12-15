@@ -6,7 +6,6 @@ import type { User } from '@/api/users/users.types';
 interface UsernameColorResolverInput {
     user?: User;
     role?: Role;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     trace?: boolean;
@@ -59,15 +58,12 @@ const pushStep = (
 export const resolveUsernameColor = ({
     user,
     role,
-    disableGlowAndColors,
     disableColors,
     disableGlow,
     trace = false,
 }: UsernameColorResolverInput): UsernameColorResolution => {
-    const effectiveDisableColors = Boolean(
-        disableGlowAndColors || disableColors,
-    );
-    const effectiveDisableGlow = Boolean(disableGlowAndColors || disableGlow);
+    const effectiveDisableColors = Boolean(disableColors);
+    const effectiveDisableGlow = Boolean(disableGlow);
     const usernameGlow = user?.usernameGlow;
     // Every username renders through here; only the debug report reads steps.
     const steps: ResolverStep[] | undefined = trace ? [] : undefined;
@@ -83,8 +79,8 @@ export const resolveUsernameColor = ({
         steps,
         'flags',
         `custom colors ${effectiveDisableColors ? 'disabled' : 'enabled'}, glow ${effectiveDisableGlow ? 'disabled' : 'enabled'}`,
-        'Computed from disableGlowAndColors, disableColors, and disableGlow props.',
-        { disableGlowAndColors, disableColors, disableGlow },
+        'Computed from the disableColors and disableGlow props.',
+        { disableColors, disableGlow },
     );
 
     if (role) {
@@ -382,7 +378,6 @@ export const buildUsernameColorResolverReport = (
             order: resolution.steps,
             providedData: {
                 props: {
-                    disableGlowAndColors: input.disableGlowAndColors,
                     disableColors: input.disableColors,
                     disableGlow: input.disableGlow,
                 },

@@ -31,6 +31,7 @@ import { BanUserModal } from '@/features/servers/modals/BanUserModal';
 import { KickUserModal } from '@/features/servers/modals/KickUserModal';
 import { TimeoutUserModal } from '@/features/servers/modals/TimeoutUserModal';
 import { UserProfilePicture } from '@/features/users/UserProfilePicture';
+import { resolveUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFlags';
 import { ProfilePopup } from '@/features/users/profile/ProfilePopup';
 import type { QuickReactionEmoji } from '@/hooks/useFrequentlyUsedEmojis';
 import { useSmartPosition } from '@/hooks/useSmartPosition';
@@ -39,6 +40,7 @@ import { Box } from '@/ui/primitives/Box';
 import { ContextMenu } from '@/ui/primitives/ContextMenu';
 import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
+import { resolveDisplayName } from '@/utils/displayName';
 import { APP_LOCALE } from '@/utils/locale';
 import { buildUsernameColorResolverReport } from '@/utils/usernameColorResolver';
 
@@ -67,7 +69,6 @@ export const Message = React.memo(
         onReplyClick,
         onReplyToMessage,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         disableActions: disableActionsProp = false,
@@ -307,34 +308,31 @@ export const Message = React.memo(
             [disableActions, isDeleted, message, onReplyToMessage],
         );
 
-        const isColorsDisabled =
-            disableColors ||
-            me?.settings?.disableCustomUsernameColors ||
-            serverDetails?.disableUsernameGlowAndCustomColor;
-        const isFontsDisabled =
-            disableCustomFonts ||
-            me?.settings?.disableCustomUsernameFonts ||
-            serverDetails?.disableCustomFonts;
-        const isGlowDisabled =
-            disableGlow ||
-            me?.settings?.disableCustomUsernameGlow ||
-            serverDetails?.disableUsernameGlowAndCustomColor;
+        const {
+            disableColors: isColorsDisabled,
+            disableCustomFonts: isFontsDisabled,
+            disableGlow: isGlowDisabled,
+        } = resolveUsernameStyleFlags(me?.settings, serverDetails, {
+            disableColors,
+            disableCustomFonts,
+            disableGlow,
+        });
         const resolvedRole = role || message.role;
 
         const handleShowColorResolverOrder = React.useCallback((): void => {
             setColorResolverReport(
                 buildUsernameColorResolverReport({
                     label: 'Message username',
-                    renderedName:
-                        localNickname ||
-                        user.nickname ||
-                        user.displayName ||
+                    renderedName: resolveDisplayName(
+                        localNickname,
+                        user.nickname,
+                        user.displayName,
                         user.username,
+                    ),
                     user,
                     role: resolvedRole,
                     disableColors: isColorsDisabled,
                     disableGlow: isGlowDisabled,
-                    disableGlowAndColors,
                     extraData: {
                         messageId: message.id,
                         messageRole: message.role,
@@ -351,7 +349,6 @@ export const Message = React.memo(
             resolvedRole,
             isColorsDisabled,
             isGlowDisabled,
-            disableGlowAndColors,
             message.id,
             message.role,
             role,
@@ -519,7 +516,6 @@ export const Message = React.memo(
                         disableColors={isColorsDisabled}
                         disableCustomFonts={isFontsDisabled}
                         disableGlow={isGlowDisabled}
-                        disableGlowAndColors={disableGlowAndColors}
                         interaction={message.replyTo.interaction}
                         isWebhook={message.replyTo.isWebhook}
                         replyToId={message.replyTo.id}
@@ -538,7 +534,6 @@ export const Message = React.memo(
                         disableColors={isColorsDisabled}
                         disableCustomFonts={isFontsDisabled}
                         disableGlow={isGlowDisabled}
-                        disableGlowAndColors={disableGlowAndColors}
                         isDeleted={!!message.deletedAt}
                         options={message.interaction.options}
                         resolvedUser={interactionUser}
@@ -573,7 +568,6 @@ export const Message = React.memo(
                             disableColors={isColorsDisabled}
                             disableCustomFonts={isFontsDisabled}
                             disableGlow={isGlowDisabled}
-                            disableGlowAndColors={disableGlowAndColors}
                             editedAt={message.editedAt}
                             iconRole={iconRole || message.iconRole}
                             isEdited={message.isEdited}
@@ -728,7 +722,6 @@ export const Message = React.memo(
                     disableColors={isColorsDisabled}
                     disableCustomFonts={isFontsDisabled}
                     disableGlow={isGlowDisabled}
-                    disableGlowAndColors={disableGlowAndColors}
                     iconRole={iconRole}
                     isOpen={showProfile}
                     joinedAt={senderMember?.joinedAt}

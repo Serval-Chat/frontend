@@ -23,6 +23,10 @@ vi.mock('@/api/servers/servers.queries', () => ({
     useServerDetails: (): unknown => ({ data: undefined }),
 }));
 
+vi.mock('@/api/users/users.queries', () => ({
+    useMe: (): unknown => ({ data: undefined }),
+}));
+
 vi.mock('@/features/chat/Message', () => ({
     Message: (): React.ReactElement => <div>sticky content</div>,
 }));

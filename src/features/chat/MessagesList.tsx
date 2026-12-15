@@ -61,7 +61,6 @@ export interface MessagesListProps {
     onAtBottomChange?: (isAtBottom: boolean) => void;
     activeHighlightId?: string | null;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     me?: User;
@@ -143,7 +142,6 @@ export const MessagesList = React.memo(
         onAtBottomChange,
         activeHighlightId,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         me,
@@ -854,7 +852,6 @@ export const MessagesList = React.memo(
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         discardMessage={discardMessage}
                         iconRole={item.message.iconRole}
                         interactionMember={
@@ -924,9 +921,6 @@ export const MessagesList = React.memo(
                                                 disableCustomFonts
                                             }
                                             disableGlow={disableGlow}
-                                            disableGlowAndColors={
-                                                disableGlowAndColors
-                                            }
                                             iconRole={msg.iconRole}
                                             interactionMember={
                                                 msg.interaction?.user?.id

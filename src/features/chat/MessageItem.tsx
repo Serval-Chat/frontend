@@ -27,7 +27,6 @@ interface MessageItemProps {
     onReplyClick?: (messageId: string) => void;
     onReplyToMessage?: (message: ProcessedChatMessage) => void;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
     me?: User;
@@ -59,7 +58,6 @@ export const MessageItem = React.memo(
         onReplyClick,
         onReplyToMessage,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
         me,
@@ -139,7 +137,6 @@ export const MessageItem = React.memo(
                     disableColors={disableColors}
                     disableCustomFonts={disableCustomFonts}
                     disableGlow={disableGlow}
-                    disableGlowAndColors={disableGlowAndColors}
                     iconRole={iconRole || message.iconRole}
                     isHighlighted={isHighlighted}
                     localNickname={localNickname}
@@ -168,7 +165,6 @@ export const MessageItem = React.memo(
                 disableColors={disableColors}
                 disableCustomFonts={disableCustomFonts}
                 disableGlow={disableGlow}
-                disableGlowAndColors={disableGlowAndColors}
                 discardMessage={discardMessage}
                 hasPermission={hasPermission}
                 iconRole={iconRole || message.iconRole}

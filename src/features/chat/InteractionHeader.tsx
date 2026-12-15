@@ -18,7 +18,6 @@ interface InteractionHeaderProps {
     disableColors?: boolean;
     disableCustomFonts?: boolean;
     disableGlow?: boolean;
-    disableGlowAndColors?: boolean;
     isDeleted?: boolean;
 }
 
@@ -32,7 +31,6 @@ export const InteractionHeader = React.memo(
         disableColors,
         disableCustomFonts,
         disableGlow,
-        disableGlowAndColors,
         isDeleted,
     }: InteractionHeaderProps) => {
         if (!command) return null;
@@ -81,7 +79,6 @@ export const InteractionHeader = React.memo(
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         role={role}
                         user={resolvedUser || (user as unknown as User)}
                     >

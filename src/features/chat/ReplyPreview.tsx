@@ -17,6 +17,7 @@ import { UserProfilePicture } from '@/features/users/UserProfilePicture';
 import type { InteractionValue } from '@/types/interactions';
 import { Box } from '@/ui/primitives/Box';
 import { Text } from '@/ui/primitives/Text';
+import { resolveDisplayName } from '@/utils/displayName';
 import { parseText } from '@/utils/textParser/parser';
 import { ParserFeature } from '@/utils/textParser/types';
 
@@ -34,7 +35,6 @@ interface ReplyPreviewProps {
     isWebhook?: boolean;
     onClick?: (messageId: string) => void;
     disableCustomFonts?: boolean;
-    disableGlowAndColors?: boolean;
     disableColors?: boolean;
     disableGlow?: boolean;
 }
@@ -180,7 +180,6 @@ export const ReplyPreview = React.memo(
         isWebhook,
         onClick,
         disableCustomFonts,
-        disableGlowAndColors,
         disableColors,
         disableGlow,
     }: ReplyPreviewProps) => {
@@ -216,11 +215,14 @@ export const ReplyPreview = React.memo(
                         disableColors={disableColors}
                         disableCustomFonts={disableCustomFonts}
                         disableGlow={disableGlow}
-                        disableGlowAndColors={disableGlowAndColors}
                         role={role}
                         user={user}
                     >
-                        {user.nickname || user.displayName || user.username}
+                        {resolveDisplayName(
+                            user.nickname,
+                            user.displayName,
+                            user.username,
+                        )}
                     </StyledUserName>
                     {user.isBot ? (
                         <BotTag

@@ -36,28 +36,25 @@ interface Flags {
     disableColors: boolean;
     disableGlow: boolean;
     disableCustomFonts: boolean;
-    disableGlowAndColors: boolean;
 }
 
 const NO_FLAGS: Flags = {
     disableColors: false,
     disableGlow: false,
     disableCustomFonts: false,
-    disableGlowAndColors: false,
 };
 
 const FLAG_LABELS: Record<keyof Flags, string> = {
     disableColors: 'disableColors',
     disableGlow: 'disableGlow',
     disableCustomFonts: 'disableCustomFonts',
-    disableGlowAndColors: 'disableGlowAndColors (legacy)',
 };
 
 const SNAPSHOT_FLAG_SETS: Array<{ id: string; flags: Partial<Flags> }> = [
     { id: 'default', flags: {} },
     { id: 'colorsOff', flags: { disableColors: true } },
     { id: 'glowOff', flags: { disableGlow: true } },
-    { id: 'legacyBothOff', flags: { disableGlowAndColors: true } },
+    { id: 'bothOff', flags: { disableColors: true, disableGlow: true } },
 ];
 
 const SURFACES = [
@@ -118,7 +115,6 @@ const NameCell = ({
             disableColors={flags.disableColors}
             disableCustomFonts={flags.disableCustomFonts}
             disableGlow={flags.disableGlow}
-            disableGlowAndColors={flags.disableGlowAndColors}
             role={role}
             user={user}
         >
