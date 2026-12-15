@@ -132,7 +132,7 @@ export const CategoryOverviewSettings = ({
                     />
                     <div className="flex items-center gap-4">
                         <div
-                            className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-bg-subtle bg-cover bg-center"
+                            className="glass flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-md border border-border-subtle bg-bg-subtle bg-cover bg-center"
                             data-testid="category-background-preview"
                             style={
                                 backgroundUrl

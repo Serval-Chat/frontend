@@ -172,7 +172,7 @@ export const ActiveSessionsSettings = () => {
                 </Button>
             </div>
 
-            <div className="mb-4 flex items-center justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
+            <div className="glass mb-4 flex items-center justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
                 <div className="flex flex-col gap-1">
                     <Text weight="bold">Stay signed in for</Text>
                     <Text size="xs" variant="muted">
@@ -215,7 +215,7 @@ export const ActiveSessionsSettings = () => {
 
                         return (
                             <div
-                                className="flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
+                                className="glass flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
                                 key={session.id}
                             >
                                 <div className="flex min-w-0 items-center gap-3">

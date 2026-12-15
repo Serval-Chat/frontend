@@ -153,7 +153,7 @@ export const FileEmbed = ({ url, attachment, onResize }: FileEmbedProps) => {
                     />
                     {isSpoiler && !isRevealed ? (
                         <div className="absolute inset-0 flex items-center justify-center rounded-lg bg-background">
-                            <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-bg-secondary px-3 py-1.5">
+                            <div className="glass flex items-center gap-2 rounded-full border border-border-subtle bg-bg-secondary px-3 py-1.5">
                                 <EyeOff
                                     className="text-muted-foreground"
                                     size={16}
@@ -214,7 +214,7 @@ export const FileEmbed = ({ url, attachment, onResize }: FileEmbedProps) => {
                         className="relative flex h-full w-full cursor-pointer items-center justify-center bg-background"
                         style={{ aspectRatio: mediaBoxStyle.aspectRatio }}
                     >
-                        <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-bg-secondary px-3 py-1.5">
+                        <div className="glass flex items-center gap-2 rounded-full border border-border-subtle bg-bg-secondary px-3 py-1.5">
                             <EyeOff
                                 className="text-muted-foreground"
                                 size={16}
@@ -396,7 +396,7 @@ const CodeEmbed = ({
         const skeletonLines = estimatePreviewLines(estimatedBytes);
         return (
             <div
-                className="my-2 overflow-hidden rounded-lg border border-border-subtle bg-background shadow-sm"
+                className="glass my-2 overflow-hidden rounded-lg"
                 data-testid="code-embed-skeleton"
             >
                 <div className="flex items-center justify-between border-b border-border-subtle bg-bg-subtle px-3 py-2">

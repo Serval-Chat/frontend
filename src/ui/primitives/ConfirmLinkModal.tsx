@@ -28,7 +28,7 @@ export const ConfirmLinkModal = ({
         onClose={onClose}
     >
         <div className="space-y-6">
-            <div className="flex items-start gap-4 rounded-xl border border-border-subtle bg-bg-subtle p-4">
+            <div className="glass flex items-start gap-4 rounded-xl border border-border-subtle bg-bg-subtle p-4">
                 <div className="shrink-0 rounded-lg bg-yellow-500/10 p-2 text-yellow-500">
                     <ShieldAlert size={24} />
                 </div>
@@ -53,7 +53,7 @@ export const ConfirmLinkModal = ({
                 >
                     Destination
                 </Text>
-                <div className="rounded-lg border border-border-subtle bg-background p-3 font-mono text-xs break-all text-primary">
+                <div className="glass rounded-lg border border-border-subtle bg-background p-3 font-mono text-xs break-all text-primary">
                     {url}
                 </div>
             </div>

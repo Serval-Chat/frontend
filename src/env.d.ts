@@ -17,3 +17,5 @@ interface ImportMeta {
 }
 
 declare const __TAURI_BUILD__: boolean;
+// eslint-disable-next-line no-var
+declare var __SLOP_GLASS_THEME: boolean;

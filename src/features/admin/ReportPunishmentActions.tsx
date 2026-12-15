@@ -130,7 +130,7 @@ export const ReportPunishmentActions = ({
     };
 
     return (
-        <section className="rounded-xl border border-border-subtle bg-bg-subtle p-4">
+        <section className="glass rounded-xl border border-border-subtle bg-bg-subtle p-4">
             <div className="flex flex-col gap-4">
                 <div>
                     <Text className="mb-2" size="sm" weight="bold">

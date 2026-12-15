@@ -141,7 +141,7 @@ export const AccessibilitySettings = () => {
                         </Heading>
                         <div className="space-y-3">
                             {/* Disable Custom Username Fonts */}
-                            <div className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                            <div className="glass flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <Eye
@@ -172,7 +172,7 @@ export const AccessibilitySettings = () => {
                             </div>
 
                             {/* Disable Custom Username Colors */}
-                            <div className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                            <div className="glass flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <Eye
@@ -203,7 +203,7 @@ export const AccessibilitySettings = () => {
                             </div>
 
                             {/* Disable Custom Username Glow */}
-                            <div className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                            <div className="glass flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <Eye
@@ -231,7 +231,7 @@ export const AccessibilitySettings = () => {
                                 />
                             </div>
 
-                            <div className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                            <div className="glass flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <Eye
@@ -262,7 +262,7 @@ export const AccessibilitySettings = () => {
                             </div>
 
                             {/* Show User Pronouns */}
-                            <div className="flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                            <div className="glass flex items-start justify-between gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                                 <div className="space-y-1">
                                     <div className="flex items-center gap-2">
                                         <Eye

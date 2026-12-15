@@ -67,7 +67,7 @@ export const DeveloperSettings = () => {
 
             {import.meta.env.DEV && (
                 <Link
-                    className="rounded-md border border-border-subtle bg-bg-subtle p-4 text-sm font-semibold hover:bg-bg-secondary"
+                    className="glass rounded-md border border-border-subtle bg-bg-subtle p-4 text-sm font-semibold hover:bg-bg-secondary"
                     href="/wcag-reporter"
                 >
                     Open WCAG Reporter
@@ -76,7 +76,7 @@ export const DeveloperSettings = () => {
 
             <div className="flex flex-col gap-4">
                 {backendInstanceId ? (
-                    <div className="flex flex-col gap-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
+                    <div className="glass flex flex-col gap-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
                         <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-2 font-semibold text-foreground">
                                 <Server size={18} />
@@ -102,7 +102,7 @@ export const DeveloperSettings = () => {
                 ) : null}
 
                 {/* User Token */}
-                <div className="flex flex-col gap-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex flex-col gap-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <KeyRound size={18} />
@@ -128,7 +128,7 @@ export const DeveloperSettings = () => {
                     />
                 </div>
 
-                <div className="flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <Bug size={18} />
@@ -148,7 +148,7 @@ export const DeveloperSettings = () => {
                     </Button>
                 </div>
 
-                <div className="flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <Bug size={18} />
@@ -170,7 +170,7 @@ export const DeveloperSettings = () => {
                     </Button>
                 </div>
 
-                <div className="flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <Bug size={18} />
@@ -191,7 +191,7 @@ export const DeveloperSettings = () => {
                     </Button>
                 </div>
 
-                <div className="flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <Bug size={18} />
@@ -212,7 +212,7 @@ export const DeveloperSettings = () => {
                     </Button>
                 </div>
 
-                <div className="flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass flex items-center justify-between rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2 font-semibold text-foreground">
                             <Bug size={18} />

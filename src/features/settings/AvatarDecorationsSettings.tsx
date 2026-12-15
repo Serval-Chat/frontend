@@ -73,7 +73,7 @@ const DecorationCollection = ({
                                     }}
                                 >
                                     <div className="relative h-16 w-16 shrink-0">
-                                        <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-subtle">
+                                        <div className="glass absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-subtle">
                                             {user.profilePicture ? (
                                                 <img
                                                     alt=""
@@ -212,7 +212,7 @@ const DecorationUploadSection = ({
             </div>
 
             {previewUrl ? (
-                <div className="flex h-48 items-center justify-center overflow-hidden rounded-lg border border-border-subtle bg-bg-secondary">
+                <div className="glass flex h-48 items-center justify-center overflow-hidden rounded-lg border border-border-subtle bg-bg-secondary">
                     <img
                         alt="Decoration preview"
                         className="max-h-full object-contain"

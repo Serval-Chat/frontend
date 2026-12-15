@@ -241,7 +241,7 @@ export const AuditLogFilters = ({
     );
 
     return (
-        <div className="flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+        <div className="glass flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                 <div className="z-10 flex w-full flex-col gap-1.5">
                     <DropdownWithSearch

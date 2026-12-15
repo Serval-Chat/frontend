@@ -23,7 +23,7 @@ export const ServerVisualsSection = ({
         <div className="space-y-3">
             <Label htmlFor="server-icon-upload">Server Icon</Label>
             <Pressable
-                className="group relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-3xl border border-border-subtle bg-bg-subtle transition hover:border-primary"
+                className="group glass relative flex h-32 w-32 cursor-pointer items-center justify-center overflow-hidden rounded-3xl border border-border-subtle bg-bg-subtle transition hover:border-primary"
                 onClick={onIconClick}
                 onKeyDown={(e): void => {
                     if (e.key === 'Enter' || e.key === ' ') {
@@ -60,7 +60,7 @@ export const ServerVisualsSection = ({
         <div className="space-y-3">
             <Label htmlFor="server-banner-upload">Server Banner</Label>
             <Pressable
-                className="group relative flex aspect-[16/9] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-bg-subtle transition hover:border-primary md:w-64"
+                className="group glass relative flex aspect-[16/9] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-border-subtle bg-bg-subtle transition hover:border-primary md:w-64"
                 onClick={onBannerClick}
                 onKeyDown={(e): void => {
                     if (e.key === 'Enter' || e.key === ' ') {

@@ -58,7 +58,7 @@ export const UnacknowledgedWarningModal = () => {
                     </Text>
                 </div>
 
-                <div className="rounded-2xl border border-border-subtle bg-bg-subtle p-5">
+                <div className="glass rounded-2xl border border-border-subtle bg-bg-subtle p-5">
                     <Text
                         className="max-h-[50vh] overflow-y-auto break-words whitespace-pre-wrap"
                         size="sm"

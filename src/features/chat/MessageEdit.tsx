@@ -423,7 +423,7 @@ export const MessageEdit = ({
 
     return (
         <Box className="relative w-full">
-            <div className="relative flex min-h-[60px] flex-1 cursor-text items-start rounded-md border border-border-subtle bg-bg-secondary transition duration-200 focus-within:border-primary/30 focus-within:ring-2 focus-within:ring-primary/20 focus-within:outline-none">
+            <div className="glass relative flex min-h-[60px] flex-1 cursor-text items-start rounded-md border border-border-subtle bg-bg-secondary transition duration-200 focus-within:border-primary/30 focus-within:ring-2 focus-within:ring-primary/20 focus-within:outline-none">
                 <LexicalComposer initialConfig={initialConfig}>
                     <EditorRefPlugin editorRef={editorInstanceRef} />
                     <LexicalInitPlugin initialText={initialText} />

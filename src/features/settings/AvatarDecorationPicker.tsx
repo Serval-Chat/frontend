@@ -13,13 +13,13 @@ import {
 import { useMe } from '@/api/users/users.queries';
 import { useLimitedAnimations } from '@/providers/limitedAnimationsContext';
 import { Heading } from '@/ui/primitives/Heading';
+import { Input } from '@/ui/primitives/Input';
 import { PausedAnimatedImage } from '@/ui/primitives/PausedAnimatedImage';
+import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { useToast } from '@/ui/primitives/Toast';
-import { cn } from '@/utils/cn';
-import { Input } from '@/ui/primitives/Input';
-import { Pressable } from '@/ui/primitives/Pressable';
 import { useEscapeToClose } from '@/ui/primitives/useEscapeToClose';
+import { cn } from '@/utils/cn';
 
 interface AvatarDecorationPickerProps {
     className?: string;
@@ -48,8 +48,7 @@ export const AvatarDecorationPicker = ({
         queryFn: () => decorationsApi.getMyDecorations(),
         enabled: isOpen,
     });
-    const decorations =
-        myDecorationsResponse?.decorations ?? EMPTY_DECORATIONS;
+    const decorations = myDecorationsResponse?.decorations ?? EMPTY_DECORATIONS;
     const filteredDecorations = useMemo(
         () =>
             decorations.filter((deco) =>
@@ -135,7 +134,7 @@ export const AvatarDecorationPicker = ({
                 Decoration
             </Heading>
             <Pressable
-                className="flex w-full flex-col items-center gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4 text-center transition-colors hover:border-primary/50"
+                className="glass flex w-full flex-col items-center gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4 text-center transition-colors hover:border-primary/50"
                 ref={triggerRef}
                 onClick={(): void => {
                     setIsOpen((v) => !v);
@@ -148,7 +147,7 @@ export const AvatarDecorationPicker = ({
                 }}
             >
                 <div className="relative h-20 w-20 shrink-0">
-                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-secondary">
+                    <div className="glass absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-secondary">
                         {user.profilePicture ? (
                             <img
                                 alt=""
@@ -156,7 +155,7 @@ export const AvatarDecorationPicker = ({
                                 src={user.profilePicture}
                             />
                         ) : (
-                            <Text size="xl" variant="muted" weight="bold" >
+                            <Text size="xl" variant="muted" weight="bold">
                                 {user.username[0]?.toUpperCase()}
                             </Text>
                         )}
@@ -186,7 +185,7 @@ export const AvatarDecorationPicker = ({
                     {isOpen ? (
                         <m.div
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            className="fixed z-[var(--z-index-popover)] flex w-80 flex-col overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl"
+                            className="glass fixed z-[var(--z-index-popover)] flex w-80 flex-col overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl"
                             exit={{ opacity: 0, scale: 0.95, y: 10 }}
                             initial={{ opacity: 0, scale: 0.95, y: 10 }}
                             ref={panelRef}
@@ -243,7 +242,7 @@ export const AvatarDecorationPicker = ({
                                                     }}
                                                 >
                                                     <div className="relative h-12 w-12 shrink-0">
-                                                        <div className="absolute inset-0 overflow-hidden rounded-full border border-border-subtle bg-bg-subtle" />
+                                                        <div className="glass absolute inset-0 overflow-hidden rounded-full border border-border-subtle bg-bg-subtle" />
                                                         <div
                                                             className="pointer-events-none absolute inset-0 z-10 scale-125"
                                                             style={{
@@ -255,7 +254,11 @@ export const AvatarDecorationPicker = ({
                                                             }}
                                                         />
                                                     </div>
-                                                    <Text align="center" className="w-full truncate text-[10px]" variant="muted">
+                                                    <Text
+                                                        align="center"
+                                                        className="w-full truncate text-[10px]"
+                                                        variant="muted"
+                                                    >
                                                         {deco.name}
                                                     </Text>
                                                 </Pressable>

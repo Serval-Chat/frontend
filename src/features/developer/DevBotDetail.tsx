@@ -78,7 +78,7 @@ const Section = ({
     title: string;
     children: React.ReactNode;
 }): React.ReactNode => (
-    <div className="rounded-xl border border-border-subtle bg-bg-secondary p-5">
+    <div className="glass rounded-xl border border-border-subtle bg-bg-secondary p-5">
         <Text as="p" className="mb-4" variant="default" weight="semibold">
             {title}
         </Text>

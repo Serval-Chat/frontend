@@ -40,7 +40,7 @@ export const BannedScreen = ({
                     Account Suspended
                 </Text>
 
-                <div className="w-full rounded-lg border border-border-subtle bg-bg-subtle p-4 text-left text-sm">
+                <div className="glass w-full rounded-lg border border-border-subtle bg-bg-subtle p-4 text-left text-sm">
                     <Text
                         as="p"
                         className="mb-1"

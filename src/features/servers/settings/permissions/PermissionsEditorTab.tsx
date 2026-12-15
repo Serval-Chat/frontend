@@ -405,7 +405,7 @@ export const PermissionsEditorTab = ({
                             {permissionGroups.map((group) => (
                                 <section key={group.label}>
                                     <SectionLabel>{group.label}</SectionLabel>
-                                    <div className="overflow-hidden rounded-md border border-border-subtle bg-bg-secondary px-4">
+                                    <div className="glass overflow-hidden rounded-md border border-border-subtle bg-bg-secondary px-4">
                                         {group.permissions.map((perm) => (
                                             <PermissionOverrideSwitch
                                                 description={perm.description}

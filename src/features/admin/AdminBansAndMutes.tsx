@@ -88,7 +88,7 @@ const BansList = (): ReactNode => {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {bans.map((ban) => (
                     <div
-                        className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
+                        className="glass flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
                         key={ban.id}
                     >
                         <div className="flex items-start justify-between">
@@ -102,11 +102,7 @@ const BansList = (): ReactNode => {
                                         )
                                     }
                                 >
-                                    {userLabel(
-                                        ban.user,
-                                        ban.userId,
-                                        'Unknown',
-                                    )}
+                                    {userLabel(ban.user, ban.userId, 'Unknown')}
                                 </Text>
                                 <Text
                                     className="text-muted-foreground"
@@ -179,7 +175,7 @@ const MutesList = (): ReactNode => {
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {mutes.map((mute) => (
                     <div
-                        className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
+                        className="glass flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
                         key={mute.id}
                     >
                         <div className="flex items-start justify-between">

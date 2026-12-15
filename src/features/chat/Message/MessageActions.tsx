@@ -109,7 +109,7 @@ export const MessageActions = React.memo(
         if (message._pending === 'failed') {
             const discard = onDiscard ?? onDelete;
             return (
-                <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl">
+                <Box className="glass flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl">
                     {onRetry ? (
                         <MessageActionButton
                             label="Try again"
@@ -136,7 +136,7 @@ export const MessageActions = React.memo(
             : 'Sticky Message';
 
         return (
-            <Box className="flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl max-md:hidden">
+            <Box className="glass flex items-center gap-0.5 rounded border border-white/5 bg-background p-0.5 shadow-xl max-md:hidden">
                 {canReact && quickReactions && quickReactions.length > 0
                     ? quickReactions.map((quickReaction) => (
                           <MessageActionButton

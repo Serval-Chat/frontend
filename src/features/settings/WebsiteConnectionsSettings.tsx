@@ -151,7 +151,7 @@ export const WebsiteConnectionsSettings = () => {
             </div>
 
             {instructions ? (
-                <div className="space-y-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
+                <div className="glass space-y-3 rounded-md border border-border-subtle bg-bg-subtle p-4">
                     <Text size="sm" weight="bold">
                         Verify ownership with either DNS or HTTPS.
                     </Text>
@@ -290,7 +290,7 @@ const ConnectionList = ({
         </Text>
         {connections.map((connection) => (
             <div
-                className="flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
+                className="glass flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
                 key={connection.id}
             >
                 <div className="min-w-0">

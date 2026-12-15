@@ -133,7 +133,7 @@ export const DevBotCreator = (): ReactNode => {
 
             {newToken !== null ? (
                 <div
-                    className="w-fit max-w-full rounded-xl border border-border-subtle bg-bg-secondary p-5"
+                    className="glass w-fit max-w-full rounded-xl border border-border-subtle bg-bg-secondary p-5"
                     ref={tokenCardRef}
                     style={{
                         minWidth:
@@ -192,7 +192,7 @@ export const DevBotCreator = (): ReactNode => {
                     </div>
                 </div>
             ) : (
-                <div className="max-w-2xl rounded-xl border border-border-subtle bg-bg-secondary p-5">
+                <div className="glass max-w-2xl rounded-xl border border-border-subtle bg-bg-secondary p-5">
                     <Text
                         as="p"
                         className="mb-4"

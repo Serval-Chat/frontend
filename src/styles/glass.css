@@ -1,0 +1,143 @@
+:root {
+    --color-background: color-mix(in srgb, var(--background) 55%, transparent);
+    --color-bg-primary: color-mix(in srgb, var(--background) 55%, transparent);
+    --chat-bg: color-mix(in srgb, var(--local-chat-bg) 35%, transparent);
+    --primary-bg: color-mix(in srgb, var(--local-primary-bg) 35%, transparent);
+    --tertiary-bg: color-mix(in srgb, var(--background) 45%, transparent);
+    --secondary-bg: color-mix(in srgb, var(--background) 45%, transparent);
+    --bg-chat-header: color-mix(in srgb, var(--background) 40%, transparent);
+    --bg-msg-input: color-mix(in srgb, var(--background) 35%, transparent);
+}
+
+body {
+    background: transparent;
+}
+
+html:not(.theme-pride)
+    :is(.pride-glass, .pride-glass-strong, .pride-glass-input) {
+    -webkit-backdrop-filter: blur(24px) saturate(1.7);
+    backdrop-filter: blur(24px) saturate(1.7);
+    border-color: hsl(0 0% 100% / 0.1);
+}
+
+html:not(.theme-pride) .pride-glass {
+    background: color-mix(in srgb, var(--background) 42%, transparent);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08);
+}
+
+html:not(.theme-pride) .pride-glass-strong {
+    background: color-mix(in srgb, var(--background) 55%, transparent);
+    box-shadow: inset -1px 0 0 hsl(0 0% 100% / 0.06);
+}
+
+html:not(.theme-pride) .pride-glass-input {
+    background:
+        linear-gradient(180deg, hsl(0 0% 100% / 0.07), hsl(0 0% 100% / 0.02)),
+        color-mix(in srgb, var(--background) 35%, transparent);
+    border-color: hsl(0 0% 100% / 0.14);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.16),
+        0 12px 40px rgb(0 0 0 / 0.35);
+}
+
+html {
+    background:
+        radial-gradient(
+            60vmax 45vmax at -5% -10%,
+            color-mix(in srgb, var(--color-primary) 38%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            50vmax 40vmax at 105% 20%,
+            color-mix(in srgb, var(--color-pastel-lavender) 26%, transparent),
+            transparent 70%
+        ),
+        radial-gradient(
+            70vmax 45vmax at 80% 115%,
+            color-mix(in srgb, var(--color-pastel-sky) 24%, transparent),
+            transparent 70%
+        ),
+        var(--background);
+    background-attachment: fixed;
+}
+
+.glass {
+    background:
+        linear-gradient(
+            135deg,
+            hsl(0 0% 100% / 0.1),
+            hsl(0 0% 100% / 0.03) 40%,
+            hsl(0 0% 100% / 0.02) 60%,
+            hsl(0 0% 100% / 0.06)
+        ),
+        color-mix(in srgb, var(--background) 45%, transparent);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.18),
+        inset 0 -1px 0 hsl(0 0% 100% / 0.04),
+        0 10px 40px rgb(0 0 0 / 0.35);
+}
+
+.glass-clear {
+    background: linear-gradient(
+        135deg,
+        hsl(0 0% 100% / 0.08),
+        hsl(0 0% 100% / 0.01) 50%,
+        hsl(0 0% 100% / 0.04)
+    );
+    -webkit-backdrop-filter: blur(4px) saturate(1.8) brightness(1.15);
+    backdrop-filter: blur(4px) saturate(1.8) brightness(1.15);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.3),
+        inset 0 0 0 1px hsl(0 0% 100% / 0.14),
+        0 4px 14px rgb(0 0 0 / 0.25);
+}
+
+.glass-hover:hover {
+    background: hsl(0 0% 100% / 0.03);
+    -webkit-backdrop-filter: blur(2px) brightness(1.06);
+    backdrop-filter: blur(2px) brightness(1.06);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.12),
+        inset 0 0 0 1px hsl(0 0% 100% / 0.05);
+}
+
+.glass-chip {
+    -webkit-backdrop-filter: blur(8px) saturate(1.6);
+    backdrop-filter: blur(8px) saturate(1.6);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.18);
+}
+
+.glass-thin {
+    background:
+        linear-gradient(
+            160deg,
+            hsl(0 0% 100% / 0.12),
+            hsl(0 0% 100% / 0.02) 45%,
+            hsl(0 0% 100% / 0.07)
+        ),
+        color-mix(in srgb, var(--background) 22%, transparent);
+    -webkit-backdrop-filter: blur(30px) saturate(1.9) brightness(1.05);
+    backdrop-filter: blur(30px) saturate(1.9) brightness(1.05);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.28),
+        inset 0 0 0 1px hsl(0 0% 100% / 0.08),
+        0 16px 50px rgb(0 0 0 / 0.45);
+}
+
+.glass-lens-host {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    isolation: isolate;
+}
+
+.glass-toast {
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    backdrop-filter: blur(22px) saturate(1.7);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+    box-shadow:
+        inset 0 1px 0 hsl(0 0% 100% / 0.18),
+        0 10px 40px rgb(0 0 0 / 0.35);
+}

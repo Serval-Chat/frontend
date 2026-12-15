@@ -7,6 +7,7 @@ export default defineConfig({
     plugins: [react()],
     define: {
         __TAURI_BUILD__: 'false',
+        __SLOP_GLASS_THEME: 'false',
     },
     test: {
         environment: 'jsdom',

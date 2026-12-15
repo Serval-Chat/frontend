@@ -1,6 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 
 import { BouncingDots } from '@/ui/animations/BouncingDots';
+import GlassSurface from '@/ui/effects/GlassSurface';
+import { supportsSvgRefraction } from '@/ui/effects/glassSupport';
 import { Skeleton } from '@/ui/primitives/Skeleton';
 
 import {
@@ -39,6 +41,15 @@ const justifyMap: Record<string, React.CSSProperties['justifyContent']> = {
     end: 'flex-end',
     between: 'space-between',
 };
+
+const glassTint = (style: React.CSSProperties): React.CSSProperties =>
+    style.backgroundColor
+        ? {
+              ...style,
+              border: 'none',
+              backgroundColor: `color-mix(in srgb, ${String(style.backgroundColor)} 35%, transparent)`,
+          }
+        : { ...style, border: 'none' };
 
 const ButtonComponent = ({
     children,
@@ -94,8 +105,17 @@ const ButtonComponent = ({
     const computedStyle: React.CSSProperties = {
         ...buttonBaseStyle,
         ...(variant === 'nav' ? {} : buttonSizeStyles[size]),
-        ...(skeleton ? {} : variantStyleSet.base),
-        ...(isActive ? variantStyleSet.hover : {}),
+        ...(skeleton
+            ? {}
+            : __SLOP_GLASS_THEME
+              ? glassTint(variantStyleSet.base)
+              : variantStyleSet.base),
+        ...(isActive
+            ? __SLOP_GLASS_THEME
+                ? glassTint(variantStyleSet.hover)
+                : variantStyleSet.hover
+            : {}),
+        ...(__SLOP_GLASS_THEME ? { isolation: 'isolate' } : {}),
         ...(square ? buttonSquareSizeStyles[size] : {}),
         ...(fullWidth ? { width: '100%' } : {}),
         ...(justify ? { justifyContent: justifyMap[justify] } : {}),
@@ -154,6 +174,24 @@ const ButtonComponent = ({
             }}
             {...props}
         >
+            {__SLOP_GLASS_THEME ? (
+                <GlassSurface
+                    blur={4}
+                    borderRadius={variant === 'nav' && !isActive ? 12 : 8}
+                    borderWidth={0.35}
+                    distortionScale={-70}
+                    height="100%"
+                    refraction={supportsSvgRefraction}
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: -1,
+                        pointerEvents: 'none',
+                        opacity: variant === 'ghost' && !isActive ? 0 : 1,
+                    }}
+                    width="100%"
+                />
+            ) : null}
             <span style={{ display: 'contents', opacity: loading ? 0 : 1 }}>
                 {Icon && iconPosition === 'left' ? (
                     <Icon size={iconSize} style={{ flexShrink: 0 }} />

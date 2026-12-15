@@ -5,6 +5,7 @@ import type { LucideIcon } from 'lucide-react';
 import { createPortal } from 'react-dom';
 
 import { useSmartPosition } from '@/hooks/useSmartPosition';
+import { GlassLens } from '@/ui/effects/GlassLens';
 import { Box } from '@/ui/primitives/Box';
 import { cn } from '@/utils/cn';
 
@@ -187,7 +188,11 @@ export const ContextMenu = ({
                     {isOpen ? (
                         <m.div
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            className="context-menu-portal min-w-[220px] overflow-hidden rounded-lg border border-border-subtle bg-background py-2 shadow-lg backdrop-blur-md"
+                            className={
+                                __SLOP_GLASS_THEME
+                                    ? 'context-menu-portal glass glass-thin glass-lens-host min-w-[220px] overflow-hidden rounded-[10px] p-1.5'
+                                    : 'context-menu-portal min-w-[220px] overflow-hidden rounded-lg border border-border-subtle bg-background py-2 shadow-lg backdrop-blur-md'
+                            }
                             exit={{ opacity: 0, scale: 0.95, y: -10 }}
                             initial={{ opacity: 0, scale: 0.95, y: -10 }}
                             ref={menuRef}
@@ -196,8 +201,12 @@ export const ContextMenu = ({
                                 top: position.y,
                                 left: position.x,
                                 zIndex: 'var(--z-index-top)',
-                                boxShadow:
-                                    '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 190, 0, 0.1)',
+                                ...(__SLOP_GLASS_THEME
+                                    ? {}
+                                    : {
+                                          boxShadow:
+                                              '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 190, 0, 0.1)',
+                                      }),
                             }}
                             transition={{ duration: 0.15, ease: 'easeOut' }}
                             onClick={(e): void => {
@@ -207,6 +216,9 @@ export const ContextMenu = ({
                                 e.stopPropagation();
                             }}
                         >
+                            {__SLOP_GLASS_THEME ? (
+                                <GlassLens frost={4} radius={10} />
+                            ) : null}
                             {filteredItems.map((item, index) => (
                                 <ContextMenuItemRenderer
                                     closeMenu={closeMenu}
@@ -300,8 +312,14 @@ const ContextMenuItemRenderer = ({ item, closeMenu }: ContextMenuItemProps) => {
                     aria-expanded={isSubmenuOpen}
                     aria-haspopup="true"
                     className={cn(
-                        'flex w-full cursor-pointer items-center justify-between px-3 py-2.5 text-left text-sm text-foreground transition-all duration-150 select-none hover:bg-bg-subtle',
-                        isSubmenuOpen && 'bg-bg-subtle',
+                        'flex w-full cursor-pointer items-center justify-between px-3 py-2.5 text-left text-sm text-foreground transition-all duration-150 select-none',
+                        __SLOP_GLASS_THEME
+                            ? 'rounded-md hover:bg-white/10 hover:shadow-[inset_0_1px_0_hsl(0_0%_100%/0.15)]'
+                            : 'hover:bg-bg-subtle',
+                        isSubmenuOpen &&
+                            (__SLOP_GLASS_THEME
+                                ? 'bg-white/10'
+                                : 'bg-bg-subtle'),
                     )}
                     type="button"
                     onClick={(e): void => {
@@ -387,7 +405,10 @@ const ContextMenuItemRenderer = ({ item, closeMenu }: ContextMenuItemProps) => {
     return (
         <button
             className={cn(
-                'flex w-full cursor-pointer items-center px-3 py-2.5 text-left text-sm transition-all duration-150 select-none hover:bg-bg-subtle',
+                'flex w-full cursor-pointer items-center px-3 py-2.5 text-left text-sm transition-all duration-150 select-none',
+                __SLOP_GLASS_THEME
+                    ? 'rounded-md hover:bg-white/10 hover:shadow-[inset_0_1px_0_hsl(0_0%_100%/0.15)]'
+                    : 'hover:bg-bg-subtle',
                 getTextColorClass(),
             )}
             tabIndex={item.variant === 'ghost' ? -1 : 0}
@@ -458,15 +479,23 @@ const SubMenu = ({
     return createPortal(
         <m.div
             animate={{ opacity: 1, scale: 1, x: 0 }}
-            className="context-menu-portal fixed z-[var(--z-index-top)] min-w-[180px] overflow-hidden rounded-lg border border-border-subtle bg-background py-2 shadow-lg backdrop-blur-md"
+            className={
+                __SLOP_GLASS_THEME
+                    ? 'context-menu-portal glass glass-thin glass-lens-host fixed z-[var(--z-index-top)] min-w-[180px] overflow-hidden rounded-[10px] p-1.5'
+                    : 'context-menu-portal fixed z-[var(--z-index-top)] min-w-[180px] overflow-hidden rounded-lg border border-border-subtle bg-background py-2 shadow-lg backdrop-blur-md'
+            }
             exit={{ opacity: 0, scale: 0.95, x: -10 }}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             ref={menuRef}
             style={{
                 top: position.y,
                 left: position.x,
-                boxShadow:
-                    '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 190, 0, 0.1)',
+                ...(__SLOP_GLASS_THEME
+                    ? {}
+                    : {
+                          boxShadow:
+                              '0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 190, 0, 0.1)',
+                      }),
             }}
             onClick={(e): void => {
                 e.stopPropagation();
@@ -477,6 +506,7 @@ const SubMenu = ({
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
+            {__SLOP_GLASS_THEME ? <GlassLens frost={4} radius={10} /> : null}
             {filteredItems.map((item: ContextMenuItem, index: number) => (
                 <ContextMenuItemRenderer
                     closeMenu={closeAll}

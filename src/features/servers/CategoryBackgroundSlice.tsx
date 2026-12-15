@@ -26,7 +26,13 @@ export const CategoryBackgroundSlice = ({
                 backgroundImage: `url("${resolveApiUrl(background.image) ?? ''}")`,
             }}
         >
-            <div className="h-full w-full bg-bg-primary/70" />
+            <div
+                className={
+                    __SLOP_GLASS_THEME
+                        ? 'h-full w-full bg-(--background)/70'
+                        : 'h-full w-full bg-bg-primary/70'
+                }
+            />
         </div>
     </div>
 );

@@ -305,14 +305,14 @@ export const EmbedRenderer = ({
             {shouldRenderPollPreview && payload.poll ? (
                 <div
                     className={cn(
-                        'mt-2 max-w-[520px] overflow-hidden rounded-lg border border-border-subtle bg-embed-bg',
+                        'glass mt-2 max-w-[520px] overflow-hidden rounded-lg border border-border-subtle bg-embed-bg',
                         isDeleted && 'opacity-60 grayscale',
                     )}
                 >
                     {/* Header */}
                     <div className="px-4 pt-4 pb-3">
                         <Text
-                            className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-bg-subtle px-2.5 py-0.5 text-[10px]"
+                            className="glass mb-1 inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-bg-subtle px-2.5 py-0.5 text-[10px]"
                             tracking="widest"
                             transform="uppercase"
                             variant="muted"
@@ -339,7 +339,7 @@ export const EmbedRenderer = ({
                         <ul className="flex flex-col gap-1.5 px-4 pb-3">
                             {visiblePollAnswers.map((answer) => (
                                 <li key={`answer-${answer.text}`}>
-                                    <Pressable className="flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border-subtle bg-bg-subtle px-3 py-2.5 text-left text-sm text-foreground hover:bg-bg-secondary">
+                                    <Pressable className="glass flex w-full cursor-pointer items-center gap-3 rounded-lg border border-border-subtle bg-bg-subtle px-3 py-2.5 text-left text-sm text-foreground hover:bg-bg-secondary">
                                         <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 border-border-subtle">
                                             <span className="h-1.5 w-1.5 rounded-full" />
                                         </span>

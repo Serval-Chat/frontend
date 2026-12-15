@@ -95,7 +95,7 @@ const AssignBadgeModal = ({
     return (
         <Modal isOpen title={`Assign Badge: ${badge.name}`} onClose={onClose}>
             <Stack gap="lg">
-                <Box className="flex items-center gap-4 rounded-2xl border border-border-subtle bg-bg-subtle p-5">
+                <Box className="glass flex items-center gap-4 rounded-2xl border border-border-subtle bg-bg-subtle p-5">
                     <UserBadge badge={badge} />
                     <Stack gap="xs">
                         <Text as="span" size="lg" weight="black">
@@ -420,7 +420,7 @@ const BadgeEditor = ({
                 onClose={onClose}
             >
                 <div className="space-y-5">
-                    <div className="flex items-center justify-between gap-4 rounded-xl border border-border-subtle bg-bg-subtle p-4">
+                    <div className="glass flex items-center justify-between gap-4 rounded-xl border border-border-subtle bg-bg-subtle p-4">
                         <div className="space-y-1">
                             <Text as="p" weight="bold">
                                 Preview

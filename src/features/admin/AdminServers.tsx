@@ -338,7 +338,7 @@ export const AdminServers = ({
             </div>
 
             {/* Toolbar */}
-            <div className="flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
+            <div className="glass flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
                 <div className="relative flex-1">
                     <Input
                         icon={<Search size={16} />}
@@ -366,7 +366,7 @@ export const AdminServers = ({
                 </Button>
             </div>
 
-            <div className="grid gap-3 rounded-lg border border-border-subtle bg-bg-subtle p-3 text-sm sm:grid-cols-2 xl:grid-cols-5">
+            <div className="glass grid gap-3 rounded-lg border border-border-subtle bg-bg-subtle p-3 text-sm sm:grid-cols-2 xl:grid-cols-5">
                 <div>
                     <Text
                         as="p"
@@ -494,7 +494,7 @@ export const AdminServers = ({
 
             {/* Pagination Controls */}
             {!isLoading && servers && (servers.length > 0 || page > 0) ? (
-                <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
+                <div className="glass flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
                     <Button
                         disabled={page === 0}
                         variant="ghost"

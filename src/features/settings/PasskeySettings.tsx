@@ -48,7 +48,7 @@ const PasskeyRow = ({
     onStartRename,
     onRemove,
 }: PasskeyRowProps): React.ReactNode => (
-    <div className="flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-background p-3">
+    <div className="glass flex items-center justify-between gap-3 rounded-md border border-border-subtle bg-background p-3">
         <div className="min-w-0">
             {rename ? (
                 <div className="flex items-center gap-2">

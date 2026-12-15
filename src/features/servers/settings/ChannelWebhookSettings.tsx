@@ -94,7 +94,7 @@ export const ChannelWebhookSettings = ({
 
             {canManageWebhooks ? (
                 <>
-                    <div className="space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-5">
+                    <div className="glass space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-5">
                         <Text as="p" className="font-medium">
                             Create webhook
                         </Text>
@@ -119,7 +119,7 @@ export const ChannelWebhookSettings = ({
 
                     <div className="space-y-3">
                         {isLoading ? (
-                            <div className="rounded-lg border border-border-subtle bg-bg-secondary p-5">
+                            <div className="glass rounded-lg border border-border-subtle bg-bg-secondary p-5">
                                 <Text variant="muted">Loading webhooks...</Text>
                             </div>
                         ) : webhooks.length === 0 ? (
@@ -132,7 +132,7 @@ export const ChannelWebhookSettings = ({
                         ) : (
                             webhooks.map((webhook) => (
                                 <div
-                                    className="space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-4"
+                                    className="glass space-y-3 rounded-lg border border-border-subtle bg-bg-secondary p-4"
                                     key={webhook.id}
                                 >
                                     <div className="flex items-center justify-between gap-3">
@@ -148,7 +148,7 @@ export const ChannelWebhookSettings = ({
                                                     }
                                                 />
                                             ) : (
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-bg-subtle text-sm font-semibold text-muted-foreground">
+                                                <div className="glass flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle bg-bg-subtle text-sm font-semibold text-muted-foreground">
                                                     {getWebhookInitial(
                                                         webhook.name,
                                                     )}
@@ -244,7 +244,7 @@ export const ChannelWebhookSettings = ({
                     </div>
                 </>
             ) : (
-                <div className="rounded-lg border border-border-subtle bg-bg-secondary p-6">
+                <div className="glass rounded-lg border border-border-subtle bg-bg-secondary p-6">
                     <Text variant="muted">
                         You need the Manage Webhooks permission to view and
                         manage webhooks for this channel.

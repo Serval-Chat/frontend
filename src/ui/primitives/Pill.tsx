@@ -33,7 +33,7 @@ export const Pill = ({
     <span
         aria-hidden={skeleton || undefined}
         className={cn(
-            'relative inline-flex shrink-0 items-center rounded-sm border px-2 py-1 text-[10px] leading-none font-semibold uppercase',
+            'glass-chip relative inline-flex shrink-0 items-center rounded-sm border px-2 py-1 text-[10px] leading-none font-semibold uppercase',
             variantStyles[variant],
             className,
         )}

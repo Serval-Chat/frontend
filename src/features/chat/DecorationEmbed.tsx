@@ -45,7 +45,7 @@ export const DecorationEmbed = ({ decorationId }: DecorationEmbedProps) => {
 
     if (isLoading) {
         return (
-            <div className="mt-2 w-72 max-w-full animate-pulse rounded-xl border border-border-subtle bg-bg-subtle p-4">
+            <div className="glass mt-2 w-72 max-w-full animate-pulse rounded-xl border border-border-subtle bg-bg-subtle p-4">
                 <div className="flex items-center gap-4">
                     <div className="h-16 w-16 rounded-full bg-bg-secondary" />
                     <div className="flex-1 space-y-2">
@@ -65,7 +65,7 @@ export const DecorationEmbed = ({ decorationId }: DecorationEmbedProps) => {
 
     return (
         <div
-            className="mt-2 flex w-72 max-w-full flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
+            className="glass mt-2 flex w-72 max-w-full flex-col gap-3 rounded-xl border border-border-subtle bg-bg-subtle p-4"
             onMouseEnter={() => {
                 setIsHovered(true);
             }}
@@ -75,7 +75,7 @@ export const DecorationEmbed = ({ decorationId }: DecorationEmbedProps) => {
         >
             <div className="flex items-center gap-4">
                 <div className="relative h-16 w-16 shrink-0">
-                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-secondary">
+                    <div className="glass absolute inset-0 flex items-center justify-center overflow-hidden rounded-full border border-border-subtle bg-bg-secondary">
                         {user?.profilePicture ? (
                             <img
                                 alt=""

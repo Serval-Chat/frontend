@@ -21,7 +21,10 @@ export const SettingsSection = ({
         >
             {title}
         </Text>
-        <Panel flush className="divide-y divide-border-subtle overflow-hidden">
+        <Panel
+            flush
+            className="glass-thin divide-y divide-border-subtle overflow-hidden"
+        >
             {children}
         </Panel>
     </section>
@@ -53,7 +56,14 @@ export const SettingsRow = ({
 }: SettingsRowProps): React.ReactNode => (
     <div className="px-5 py-4">
         <div className="flex items-center gap-4">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-border-subtle bg-background text-muted-foreground">
+            <div
+                className={cn(
+                    'flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground',
+                    __SLOP_GLASS_THEME
+                        ? 'glass-clear'
+                        : 'border border-border-subtle bg-background',
+                )}
+            >
                 <Icon size={18} />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">

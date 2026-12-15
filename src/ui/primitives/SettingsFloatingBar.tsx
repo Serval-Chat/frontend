@@ -64,7 +64,7 @@ export const SettingsFloatingBar = ({
             >
                 <div
                     className={cn(
-                        'pointer-events-auto flex w-full max-w-2xl flex-col gap-3 rounded-lg border border-border-subtle bg-background/95 p-3 shadow-2xl backdrop-blur-md sm:flex-row sm:items-center sm:gap-6 sm:p-4',
+                        'glass pointer-events-auto flex w-full max-w-2xl flex-col gap-3 rounded-lg p-3 sm:flex-row sm:items-center sm:gap-6 sm:p-4',
                         containerClassName,
                     )}
                 >

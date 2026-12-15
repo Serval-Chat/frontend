@@ -79,8 +79,8 @@ export const ChannelItem = React.memo(
             disabled
                 ? 'cursor-not-allowed opacity-50'
                 : isActive
-                  ? 'bg-white/10'
-                  : 'hover:bg-white/5',
+                  ? 'glass-clear bg-white/10'
+                  : 'glass-hover hover:bg-white/5',
         );
 
         return (

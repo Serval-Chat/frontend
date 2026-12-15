@@ -11,6 +11,13 @@ export const baseInputStyle: CSSProperties = {
     transition: 'all 0.2s',
     outline: 'none',
     fontFamily: 'inherit',
+    ...(__SLOP_GLASS_THEME
+        ? {
+              backdropFilter: 'blur(14px) saturate(1.5)',
+              boxShadow:
+                  'inset 0 1px 2px rgb(0 0 0 / 0.25), 0 1px 0 hsl(0 0% 100% / 0.06)',
+          }
+        : {}),
 };
 
 export const variantInputStyle: Record<InputVariant, CSSProperties> = {

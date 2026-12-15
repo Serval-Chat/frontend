@@ -159,7 +159,7 @@ const FieldsEditor = ({ fields, onChange }: FieldsEditorProps): ReactNode => {
         <div className="flex flex-col gap-3">
             {fields.map((field, idx) => (
                 <div
-                    className="rounded-md border border-border-subtle bg-bg-subtle p-3"
+                    className="glass rounded-md border border-border-subtle bg-bg-subtle p-3"
                     // eslint-disable-next-line react/no-array-index-key
                     key={`field-${idx}-${field.name?.slice(0, 10)}`}
                 >
@@ -791,7 +791,7 @@ export const EmbedCreator = ({
                 <CopyTextArea
                     readOnly
                     aria-label="JSON output"
-                    className="custom-scrollbar w-full resize-none rounded-md border border-border-subtle bg-bg-subtle px-3 py-2 font-mono text-xs text-foreground"
+                    className="custom-scrollbar glass w-full resize-none rounded-md border border-border-subtle bg-bg-subtle px-3 py-2 font-mono text-xs text-foreground"
                     copyLabel="Copy JSON"
                     rows={14}
                     value={json}

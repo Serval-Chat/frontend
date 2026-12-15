@@ -20,7 +20,7 @@ export const AdminServerPreview = ({
     className,
 }: AdminServerPreviewProps): ReactNode => (
     <div
-        className={`flex w-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-background shadow-2xl sm:w-[340px] ${className || ''}`}
+        className={`glass flex w-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-background shadow-2xl sm:w-[340px] ${className || ''}`}
     >
         <Box className="relative h-[120px] w-full shrink-0 overflow-hidden bg-bg-secondary/30">
             {server.banner?.value ? (

@@ -30,6 +30,12 @@ const trackBaseStyle: React.CSSProperties = {
     borderRadius: radius.full,
     transition: 'background-color 0.2s',
     flexShrink: 0,
+    ...(__SLOP_GLASS_THEME
+        ? {
+              transition: 'background-color 0.2s, box-shadow 0.2s',
+              backdropFilter: 'blur(10px) saturate(1.6)',
+          }
+        : {}),
 };
 
 const inputStyle: React.CSSProperties = {
@@ -49,8 +55,17 @@ const thumbBaseStyle: React.CSSProperties = {
     height: '1.25rem',
     width: '1.25rem',
     borderRadius: radius.full,
-    backgroundColor: colors.white,
-    boxShadow: '0 1px 2px 0 rgb(0 0 0 / 0.3)',
+    ...(__SLOP_GLASS_THEME
+        ? {
+              background:
+                  'radial-gradient(circle at 35% 30%, #fff 0%, rgb(255 255 255 / 0.85) 35%, rgb(255 255 255 / 0.55) 100%)',
+              boxShadow:
+                  'inset 0 -2px 3px rgb(0 0 0 / 0.12), inset 0 1px 1px #fff, 0 2px 6px rgb(0 0 0 / 0.35)',
+          }
+        : {
+              backgroundColor: colors.white,
+              boxShadow: '0 1px 2px 0 rgb(0 0 0 / 0.3)',
+          }),
     transition: 'transform 0.2s',
     flexShrink: 0,
 };
@@ -73,14 +88,8 @@ export const Toggle = ({
 
     if (skeleton) {
         return (
-            <span
-                aria-hidden
-                style={{ ...labelBaseStyle, ...style }}
-            >
-                <Skeleton
-                    className="rounded-full"
-                    style={trackBaseStyle}
-                />
+            <span aria-hidden style={{ ...labelBaseStyle, ...style }}>
+                <Skeleton className="rounded-full" style={trackBaseStyle} />
                 {label ? (
                     <Skeleton
                         className="h-[1em] w-16"
@@ -103,9 +112,20 @@ export const Toggle = ({
             <span
                 style={{
                     ...trackBaseStyle,
-                    backgroundColor: checked
-                        ? colors.primary
-                        : colors.bgSecondary,
+                    ...(__SLOP_GLASS_THEME
+                        ? {
+                              backgroundColor: checked
+                                  ? `color-mix(in srgb, ${colors.primary} 60%, transparent)`
+                                  : 'hsl(0 0% 100% / 0.06)',
+                              boxShadow: checked
+                                  ? `inset 0 1px 0 hsl(0 0% 100% / 0.3), inset 0 0 0 1px hsl(0 0% 100% / 0.15), 0 0 14px color-mix(in srgb, ${colors.primary} 45%, transparent)`
+                                  : 'inset 0 1px 3px rgb(0 0 0 / 0.35), inset 0 0 0 1px hsl(0 0% 100% / 0.1)',
+                          }
+                        : {
+                              backgroundColor: checked
+                                  ? colors.primary
+                                  : colors.bgSecondary,
+                          }),
                     opacity: disabled ? 0.5 : 1,
                     cursor: disabled ? 'not-allowed' : 'pointer',
                 }}

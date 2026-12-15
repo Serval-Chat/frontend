@@ -204,7 +204,7 @@ const ServerSelectDropdown = ({
         </Pressable>
 
         {dropdownOpen && servers.length > 0 ? (
-            <div className="absolute top-full left-0 z-[200] mt-1 w-full overflow-hidden rounded-lg border border-border-subtle bg-background shadow-xl">
+            <div className="glass absolute top-full left-0 z-[200] mt-1 w-full overflow-hidden rounded-lg">
                 <div className="custom-scrollbar max-h-52 overflow-y-auto">
                     {servers.map((server) => (
                         <Pressable
@@ -315,7 +315,7 @@ export const BotAuthorize = (): ReactNode => {
             {showError ? (
                 <InvalidBot />
             ) : success ? (
-                <div className="relative z-content w-full max-w-sm rounded-lg border border-border-subtle bg-bg-subtle px-6 py-8 shadow-lg">
+                <div className="glass relative z-content w-full max-w-sm rounded-lg border border-border-subtle bg-bg-subtle px-6 py-8 shadow-lg">
                     <SuccessCard
                         botName={botName}
                         serverId={success.serverId}
@@ -323,7 +323,7 @@ export const BotAuthorize = (): ReactNode => {
                     />
                 </div>
             ) : (
-                <div className="relative z-content flex w-full max-w-sm flex-col overflow-visible rounded-lg border border-border-subtle bg-bg-subtle shadow-lg">
+                <div className="glass relative z-content flex w-full max-w-sm flex-col overflow-visible rounded-lg">
                     <BotBannerHeader
                         banner={botInfo?.banner}
                         displayName={botInfo?.displayName}

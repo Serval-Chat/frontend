@@ -218,7 +218,8 @@ export const ServerSettingsModal = ({
         <Modal
             fullScreen
             noPadding
-            className="bg-background"
+            className="glass-thin bg-background"
+            frost={6}
             isOpen={isOpen}
             showCloseButton={false}
             onClose={onClose}
@@ -242,7 +243,8 @@ export const ServerSettingsModal = ({
                 {/* Content Area */}
                 <div
                     className={cn(
-                        'relative flex h-full flex-1 flex-col overflow-hidden bg-background',
+                        'relative flex h-full flex-1 flex-col overflow-hidden',
+                        !__SLOP_GLASS_THEME && 'bg-background',
                         isMobileSidebarOpen ? 'hidden md:flex' : 'flex',
                     )}
                 >

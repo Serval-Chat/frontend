@@ -368,7 +368,7 @@ export const NotificationSettings = () => {
                             {isTestPlaying ? 'Stop' : 'Test Random Sound'}
                         </Button>
                     </Box>
-                    <Box className="flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                    <Box className="glass flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                         <Box className="flex items-center justify-between">
                             <Box className="flex items-center gap-3">
                                 <Bell

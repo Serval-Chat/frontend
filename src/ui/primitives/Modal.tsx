@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { X } from 'lucide-react';
 import { createPortal } from 'react-dom';
 
+import { GlassLens } from '@/ui/effects/GlassLens';
 import { cn } from '@/utils/cn';
 
 import { Button } from './Button';
@@ -23,6 +24,7 @@ interface ModalProps {
     mobileFullScreen?: boolean;
     wrapperClassName?: string;
     zIndex?: React.CSSProperties['zIndex'];
+    frost?: number;
 }
 
 /**
@@ -40,6 +42,7 @@ export const Modal = ({
     mobileFullScreen = false,
     wrapperClassName,
     zIndex,
+    frost = 18,
 }: ModalProps): React.ReactPortal | null => {
     useEscapeToClose(isOpen, onClose);
 
@@ -74,7 +77,11 @@ export const Modal = ({
                 >
                     <m.div
                         animate={{ opacity: 1 }}
-                        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+                        className={
+                            __SLOP_GLASS_THEME
+                                ? 'absolute inset-0 bg-black/30'
+                                : 'absolute inset-0 bg-black/60 backdrop-blur-sm'
+                        }
                         exit={{ opacity: 0 }}
                         initial={{ opacity: 0 }}
                         onClick={onClose}
@@ -86,7 +93,7 @@ export const Modal = ({
                                 : { opacity: 1, scale: 1, y: 0 }
                         }
                         className={cn(
-                            'relative flex w-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl',
+                            'glass glass-lens-host relative flex w-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl',
                             fullScreen
                                 ? 'max-h-none w-screen max-w-none rounded-none border-none'
                                 : 'max-h-[90vh] max-w-2xl',
@@ -120,6 +127,9 @@ export const Modal = ({
                             stiffness: 300,
                         }}
                     >
+                        {__SLOP_GLASS_THEME ? (
+                            <GlassLens frost={frost} radius={12} />
+                        ) : null}
                         {title || showCloseButton ? (
                             <div className="flex shrink-0 items-center justify-between border-b border-border-subtle bg-bg-subtle px-6 py-4">
                                 {title ? (

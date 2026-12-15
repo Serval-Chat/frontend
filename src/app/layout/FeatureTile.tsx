@@ -18,7 +18,7 @@ export const FeatureTile = ({
 }: FeatureTileProps) => (
     <Box
         className={cn(
-            'group relative flex h-fit flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl',
+            'group glass relative flex h-fit flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-secondary transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl',
             className,
         )}
     >

@@ -176,7 +176,7 @@ export const EmbedCard = memo(
             >
                 <div
                     className={cn(
-                        'flex w-auto flex-col rounded-r-md px-4 py-3',
+                        'glass flex w-auto flex-col rounded-r-md px-4 py-3',
                         variant === 'preview'
                             ? 'bg-embed-bg'
                             : 'bg-embed-bg/70',

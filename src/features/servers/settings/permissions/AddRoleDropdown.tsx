@@ -45,7 +45,7 @@ export const AddRoleDropdown = ({
                             setIsOpen(false);
                         }}
                     />
-                    <div className="absolute top-full right-0 z-50 mt-1 max-h-60 w-48 overflow-hidden rounded-md border border-border-subtle bg-background shadow-xl backdrop-blur-md">
+                    <div className="glass absolute top-full right-0 z-50 mt-1 max-h-60 w-48 overflow-hidden rounded-md">
                         <div className="h-full max-h-60 w-full overflow-y-auto bg-bg-secondary">
                             {availableRoles.length > 0 ? (
                                 availableRoles.map((role) => (

@@ -63,7 +63,7 @@ export const ProfileColorsSection = ({
                     Profile Colors
                 </Heading>
             </div>
-            <div className="rounded-lg border border-border-subtle bg-bg-subtle p-4">
+            <div className="glass rounded-lg border border-border-subtle bg-bg-subtle p-4">
                 <div className="flex flex-wrap gap-6">
                     {entries.map(({ key, label, value }) => (
                         <div className="flex items-center gap-3" key={key}>

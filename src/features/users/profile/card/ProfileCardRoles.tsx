@@ -73,7 +73,7 @@ export const ProfileCardRoles = ({
                         const pill = (
                             <Box
                                 className={cn(
-                                    'group flex items-center gap-1.5 rounded-md border border-border-subtle bg-bg-secondary px-2 py-1 transition-all',
+                                    'group glass flex items-center gap-1.5 rounded-md border border-border-subtle bg-bg-secondary px-2 py-1 transition-all',
                                     canManageRoles &&
                                         canManageThisRole &&
                                         'hover:border-danger/30 hover:bg-danger/5',

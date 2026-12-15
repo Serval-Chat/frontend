@@ -90,7 +90,7 @@ export const CustomThemesSection = ({
             <div className="grid grid-cols-1 gap-2">
                 {customThemes.map((customTheme) => (
                     <div
-                        className="flex items-start justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
+                        className="glass flex items-start justify-between gap-3 rounded-md border border-border-subtle bg-bg-subtle p-3"
                         key={customTheme.id}
                     >
                         <Pressable
@@ -176,7 +176,7 @@ export const CustomThemesSection = ({
             </div>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-3 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+        <div className="glass grid grid-cols-1 gap-3 rounded-lg border border-border-subtle bg-bg-subtle p-4">
             <FileInput
                 accept=".css,text/css"
                 aria-label="Upload custom theme CSS"

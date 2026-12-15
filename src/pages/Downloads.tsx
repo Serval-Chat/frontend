@@ -54,7 +54,7 @@ export const Downloads = (): ReactNode => (
             <section className="mt-8 w-full max-w-6xl">
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {/* Windows */}
-                    <div className="flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-blue-500/50">
+                    <div className="glass flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-blue-500/50">
                         <div className="mb-6 rounded-2xl bg-blue-500/10 p-4 text-blue-500">
                             <WindowsIcon size={48} />
                         </div>
@@ -86,7 +86,7 @@ export const Downloads = (): ReactNode => (
                     </div>
 
                     {/* Linux */}
-                    <div className="flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-primary/50">
+                    <div className="glass flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-primary/50">
                         <div className="mb-6 rounded-2xl bg-primary-muted p-4 text-primary">
                             <Monitor size={48} />
                         </div>
@@ -138,7 +138,7 @@ export const Downloads = (): ReactNode => (
                     </div>
 
                     {/* Android */}
-                    <div className="flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-success/50">
+                    <div className="glass flex flex-col items-center rounded-2xl border border-border-subtle bg-bg-secondary p-8 text-center transition-colors hover:border-success/50">
                         <div className="mb-6 rounded-2xl bg-success-muted p-4 text-success">
                             <Smartphone size={48} />
                         </div>

@@ -221,7 +221,7 @@ export const UserProfileCard = ({
 
     return (
         <div
-            className={`relative isolate flex w-85 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-background shadow-2xl ${className || ''}`}
+            className={`glass glass-thin relative isolate flex w-85 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-background shadow-2xl ${className || ''}`}
             style={{
                 ...style,
                 ...(hasCustomColors
@@ -239,10 +239,13 @@ export const UserProfileCard = ({
                               ? mixHex(p, '#000000', 0.35)
                               : p;
                           return {
-                              background: `linear-gradient(to bottom, ${p} 0%, ${p} 30%, ${a} 100%) padding-box, linear-gradient(to bottom, ${p} 0%, ${a} 100%) border-box`,
+                              background: __SLOP_GLASS_THEME
+                                  ? `linear-gradient(to bottom, color-mix(in srgb, ${p} 55%, transparent) 0%, color-mix(in srgb, ${p} 55%, transparent) 30%, color-mix(in srgb, ${a} 55%, transparent) 100%) padding-box, linear-gradient(to bottom, ${p} 0%, ${a} 100%) border-box`
+                                  : `linear-gradient(to bottom, ${p} 0%, ${p} 30%, ${a} 100%) padding-box, linear-gradient(to bottom, ${p} 0%, ${a} 100%) border-box`,
                               border: '2px solid transparent',
                               color,
                               '--color-background': avatarRingColor,
+                              '--bubble-bg': avatarRingColor,
                               ...vars,
                           } as React.CSSProperties;
                       })()

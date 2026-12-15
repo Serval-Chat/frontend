@@ -144,7 +144,7 @@ export const InviteLink = ({ code, url }: InviteLinkProps) => {
 
     if (error || !invite) {
         return (
-            <Box className="my-2 flex w-80 flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-secondary p-4 opacity-60">
+            <Box className="glass my-2 flex w-80 flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-secondary p-4 opacity-60">
                 <Text className="text-danger" size="sm" weight="bold">
                     Invite Invalid or Expired
                 </Text>

@@ -166,7 +166,7 @@ export const KeybindSettings = () => {
 
                     return (
                         <div
-                            className="flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4 md:flex-row md:items-center md:justify-between"
+                            className="glass flex flex-col gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4 md:flex-row md:items-center md:justify-between"
                             key={action.id}
                         >
                             <div className="min-w-0 space-y-1">

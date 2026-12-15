@@ -487,7 +487,7 @@ export const MermaidChart = ({ content }: MermaidChartProps) => {
     return (
         <>
             <Pressable
-                className="group my-2 inline-flex items-center gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-3 text-left shadow-sm transition hover:border-primary/40 hover:bg-bg-secondary/80"
+                className="group glass my-2 inline-flex items-center gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-3 text-left shadow-sm transition hover:border-primary/40 hover:bg-bg-secondary/80"
                 onClick={(): void => {
                     setIsOpen(true);
                 }}

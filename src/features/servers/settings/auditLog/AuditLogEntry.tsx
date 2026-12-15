@@ -629,7 +629,7 @@ export const AuditLogEntry = ({
     });
 
     return (
-        <div className="flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4 transition-colors hover:bg-bg-subtle">
+        <div className="glass flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4 transition-colors hover:bg-bg-subtle">
             <div
                 className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full ${bg}`}
             >

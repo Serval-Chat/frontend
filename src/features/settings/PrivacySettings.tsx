@@ -36,7 +36,7 @@ const PrivacyToggleRow = ({
     onCheckedChange,
     children,
 }: PrivacyToggleRowProps) => (
-    <div className="rounded-lg border border-border-subtle bg-bg-subtle p-4">
+    <div className="glass rounded-lg border border-border-subtle bg-bg-subtle p-4">
         <div className="flex items-center justify-between gap-4">
             <div className="flex flex-col gap-0.5">
                 <Text weight="bold">{label}</Text>

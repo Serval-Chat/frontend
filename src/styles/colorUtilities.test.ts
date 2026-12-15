@@ -22,6 +22,11 @@ const NOT_CLASS_NAMES = new Set([
     'stroke-width',
     'decoration-file',
     'decoration-name',
+    'text-align',
+    'text-indent',
+    'text-rendering',
+    'text-shadow',
+    'text-transform',
     'text-weights',
 ]);
 

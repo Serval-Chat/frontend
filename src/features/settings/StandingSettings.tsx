@@ -45,7 +45,7 @@ export const StandingSettings = () => {
                     <div className="space-y-4">
                         {warnings?.map((warning) => (
                             <div
-                                className="rounded-lg border border-border-subtle bg-bg-subtle p-4"
+                                className="glass rounded-lg border border-border-subtle bg-bg-subtle p-4"
                                 key={warning.id}
                             >
                                 <div className="mb-2 flex items-start justify-between">

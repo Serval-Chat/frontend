@@ -168,7 +168,7 @@ export const AdminReports = () => {
                     };
                     return (
                         <article
-                            className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-secondary p-4"
+                            className="glass flex flex-col gap-3 rounded-xl border border-border-subtle bg-bg-secondary p-4"
                             key={report.id}
                         >
                             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -282,7 +282,7 @@ export const AdminReports = () => {
                                 user={targetUser}
                             />
                             {report.details ? (
-                                <div className="rounded-lg border border-border-subtle bg-bg-subtle p-3">
+                                <div className="glass rounded-lg border border-border-subtle bg-bg-subtle p-3">
                                     <Text
                                         as="p"
                                         className="mb-1"

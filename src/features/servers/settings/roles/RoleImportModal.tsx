@@ -83,7 +83,7 @@ function RoleEntryPreview({
         : [];
 
     return (
-        <div className="group flex items-center gap-2 rounded-md border border-border-subtle bg-bg-subtle px-3 py-2 text-sm">
+        <div className="group glass flex items-center gap-2 rounded-md border border-border-subtle bg-bg-subtle px-3 py-2 text-sm">
             {index !== undefined && (
                 <Text
                     align="right"

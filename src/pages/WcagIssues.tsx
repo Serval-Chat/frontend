@@ -147,7 +147,7 @@ export const WcagIssues = (): React.ReactNode => {
                     },
                 ].map((stat) => (
                     <Box
-                        className="rounded-xl border border-border-subtle bg-bg-subtle p-4"
+                        className="glass rounded-xl border border-border-subtle bg-bg-subtle p-4"
                         key={stat.label}
                     >
                         <Text as="p" size="xs" variant="muted" weight="medium">
@@ -175,7 +175,7 @@ export const WcagIssues = (): React.ReactNode => {
 
             <Box className="min-h-0 flex-1">
                 {loading && issues.length === 0 ? (
-                    <Box className="flex h-48 items-center justify-center gap-3 rounded-xl border border-border-subtle bg-bg-subtle">
+                    <Box className="glass flex h-48 items-center justify-center gap-3 rounded-xl border border-border-subtle bg-bg-subtle">
                         <LoadingSpinner />
                         <Text size="sm" variant="muted">
                             Loading findings…

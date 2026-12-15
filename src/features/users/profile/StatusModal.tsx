@@ -135,7 +135,7 @@ export const StatusModal = ({
             onClose={onClose}
         >
             <Box className="flex flex-col gap-4">
-                <Box className="flex items-center gap-2 rounded-lg border border-border-subtle bg-bg-subtle p-2 transition-colors focus-within:border-primary">
+                <Box className="glass flex items-center gap-2 rounded-lg border border-border-subtle bg-bg-subtle p-2 transition-colors focus-within:border-primary">
                     <Box className="shrink-0">
                         <Button
                             aria-label="Choose status emoji"

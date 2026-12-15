@@ -59,7 +59,7 @@ export const PushPrompt = () => {
     if (!isVisible) return null;
 
     return (
-        <div className="animate-in slide-in-from-bottom-5 fixed right-4 bottom-4 left-4 z-[9999] flex flex-col gap-3 rounded-lg border border-border-subtle bg-background p-4 shadow-2xl md:right-auto md:w-80">
+        <div className="animate-in slide-in-from-bottom-5 glass fixed right-4 bottom-4 left-4 z-[9999] flex flex-col gap-3 rounded-lg border border-border-subtle bg-background p-4 shadow-2xl md:right-auto md:w-80">
             <Button
                 aria-label="Dismiss banner"
                 className="text-muted-foreground hover:text-foreground"

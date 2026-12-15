@@ -80,7 +80,7 @@ const StatTooltip = ({
                   : `${daysAgo} days ago`;
     }
     return (
-        <div className="rounded-lg border border-border-subtle bg-background px-3 py-1.5 text-xs shadow-lg">
+        <div className="glass rounded-lg border border-border-subtle bg-background px-3 py-1.5 text-xs shadow-lg">
             <Text as="p" variant="default" weight="semibold">
                 {payload[0]?.value ?? 0}
             </Text>
@@ -137,7 +137,7 @@ export const StatChart = ({
 
     return (
         <Box
-            className="flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-subtle"
+            className="glass flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-bg-subtle"
             style={{ minHeight: 200, resize: 'vertical', overflow: 'auto' }}
         >
             {/* Header */}

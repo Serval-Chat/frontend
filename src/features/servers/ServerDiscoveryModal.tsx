@@ -380,7 +380,7 @@ const DiscoveryServerCard = ({
         .toUpperCase();
 
     return (
-        <Box className="flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle">
+        <Box className="glass flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle">
             <div className="relative h-28 bg-bg-secondary">
                 <ServerBannerMedia alt="" banner={server.banner} />
                 <div className="absolute -bottom-8 left-4 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-4 border-bg-subtle bg-background text-lg font-black">
@@ -459,7 +459,7 @@ const DiscoveryServerCard = ({
 const SKELETON_CARD_KEYS = ['a', 'b', 'c', 'd', 'e', 'f'];
 
 const DiscoveryServerCardSkeleton = () => (
-    <Box className="flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle">
+    <Box className="glass flex min-h-[320px] flex-col overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle">
         <Skeleton className="h-28 rounded-none" />
         <div className="flex flex-1 flex-col gap-4 p-4">
             <div className="space-y-2">

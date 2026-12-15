@@ -9,20 +9,20 @@ import {
     useServerEmojis,
     useUploadEmoji,
 } from '@/api/servers/servers.queries';
-import { useBulkAssetUpload } from '@/features/servers/hooks/useBulkAssetUpload';
-import { useWebSocket } from '@/hooks/ws/useWebSocket';
 import { BulkUploadModal } from '@/features/servers/BulkUploadModal';
+import { useBulkAssetUpload } from '@/features/servers/hooks/useBulkAssetUpload';
+import { ImageCropModal } from '@/features/settings/ImageCropModal';
+import { useWebSocket } from '@/hooks/ws/useWebSocket';
 import { Button } from '@/ui/primitives/Button';
+import { FileInput } from '@/ui/primitives/FileInput';
 import { Heading } from '@/ui/primitives/Heading';
 import { Input } from '@/ui/primitives/Input';
+import { Label } from '@/ui/primitives/Label';
+import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
-import { ImageCropModal } from '@/features/settings/ImageCropModal';
 import { resolveApiUrl } from '@/utils/apiUrl';
 import { WsEvents } from '@/ws';
-import { Label } from '@/ui/primitives/Label';
-import { FileInput } from '@/ui/primitives/FileInput';
-import { LoadingSpinner } from '@/ui/primitives/LoadingSpinner';
 
 interface ServerEmojiSettingsProps {
     serverId: string;
@@ -42,7 +42,7 @@ const EmojiGridItem = ({
     onDelete: () => void;
 }) => (
     <div
-        className="group relative aspect-square overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle transition hover:border-primary"
+        className="group glass relative aspect-square overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle transition hover:border-primary"
         onMouseEnter={onHover}
         onMouseLeave={onLeave}
     >
@@ -104,10 +104,7 @@ export const ServerEmojiSettings = ({ serverId }: ServerEmojiSettingsProps) => {
         uploadAsync: uploadEmojiAsync,
         deleteAsync: deleteEmojiAsync,
         toName: (fileName): string =>
-            (fileName.split('.')[0] ?? '').replaceAll(
-                /[^a-zA-Z0-9_-]/g,
-                '_',
-            ),
+            (fileName.split('.')[0] ?? '').replaceAll(/[^a-zA-Z0-9_-]/g, '_'),
     });
     const fileInputRef = useRef<HTMLInputElement>(null);
     const bulkFileInputRef = useRef<HTMLInputElement>(null);
@@ -183,11 +180,7 @@ export const ServerEmojiSettings = ({ serverId }: ServerEmojiSettingsProps) => {
 
             <div className="space-y-4">
                 <div className="space-y-2">
-                    <Label
-                        htmlFor="emoji-name"
-                    >
-                        Emoji Name
-                    </Label>
+                    <Label htmlFor="emoji-name">Emoji Name</Label>
                     <Input
                         id="emoji-name"
                         maxLength={32}

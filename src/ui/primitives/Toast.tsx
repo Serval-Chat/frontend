@@ -101,7 +101,7 @@ const ToastItem = ({
     <m.div
         layout
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className={`pointer-events-auto flex max-w-md min-w-[300px] items-center gap-3 rounded-lg border px-4 py-3 shadow-lg ${TOAST_BG_COLORS[toast.type]}`}
+        className={`pointer-events-auto flex max-w-md min-w-[300px] items-center gap-3 rounded-lg px-4 py-3 ${__SLOP_GLASS_THEME ? 'glass-toast' : 'border shadow-lg'} ${TOAST_BG_COLORS[toast.type]}`}
         exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
         initial={{ opacity: 0, y: 20, scale: 0.95 }}
     >

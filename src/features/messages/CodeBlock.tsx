@@ -148,7 +148,7 @@ export const CodeBlock = ({
 
     return (
         <>
-            <div className="group relative my-2 overflow-hidden rounded-lg border border-border-subtle bg-background shadow-sm">
+            <div className="group glass relative my-2 overflow-hidden rounded-lg">
                 <div className="flex items-center justify-between border-b border-border-subtle bg-bg-subtle px-3 py-2">
                     {filename ? (
                         <Text

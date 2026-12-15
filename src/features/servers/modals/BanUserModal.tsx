@@ -65,7 +65,7 @@ export const BanUserModal = ({
     return (
         <Modal isOpen={isOpen} title="Ban User" onClose={onClose}>
             <Box className="space-y-6">
-                <Box className="flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+                <Box className="glass flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                     <UserProfilePicture
                         size="lg"
                         src={userAvatar}

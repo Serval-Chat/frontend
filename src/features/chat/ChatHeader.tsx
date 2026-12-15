@@ -19,6 +19,8 @@ import {
     toggleDesktopMemberList,
     toggleMobileMemberList,
 } from '@/store/slices/navSlice';
+import GlassSurface from '@/ui/effects/GlassSurface';
+import { supportsSvgRefraction } from '@/ui/effects/glassSupport';
 import { Box } from '@/ui/primitives/Box';
 import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
@@ -318,15 +320,39 @@ export const ChatHeader = ({
             )}
             ref={headerRef}
         >
-            <Box
-                aria-hidden="true"
-                className="pride-glass-strong pointer-events-none absolute inset-0 z-0 bg-(--bg-chat-header) backdrop-blur-sm"
-                style={
-                    headerContour
-                        ? { clipPath: headerContour.clipPath }
-                        : undefined
-                }
-            />
+            {__SLOP_GLASS_THEME ? (
+                <GlassSurface
+                    blueOffset={10}
+                    blur={4}
+                    borderRadius={0}
+                    distortionScale={-60}
+                    edge={10}
+                    greenOffset={5}
+                    height="100%"
+                    opacity={1}
+                    redOffset={0}
+                    refraction={supportsSvgRefraction}
+                    style={{
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: 0,
+                        pointerEvents: 'none',
+                        clipPath: headerContour?.clipPath,
+                    }}
+                    width="100%"
+                    yChannel="B"
+                />
+            ) : (
+                <Box
+                    aria-hidden="true"
+                    className="pride-glass-strong pointer-events-none absolute inset-0 z-0 bg-(--bg-chat-header) backdrop-blur-sm"
+                    style={
+                        headerContour
+                            ? { clipPath: headerContour.clipPath }
+                            : undefined
+                    }
+                />
+            )}
             <AnimatePresence>
                 {isSearchOpen && headerContour ? (
                     <m.div

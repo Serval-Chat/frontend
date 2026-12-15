@@ -55,7 +55,7 @@ export const UsernameGradientSection = ({
             Username Gradient
         </Heading>
 
-        <div className="space-y-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+        <div className="glass space-y-4 rounded-lg border border-border-subtle bg-bg-subtle p-4">
             <div className="flex items-center justify-between">
                 <Text size="sm" variant="default" weight="medium">
                     Enable gradient

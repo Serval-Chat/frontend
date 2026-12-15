@@ -32,7 +32,7 @@ export const PermissionOverrideSwitch = ({
                 {description}
             </Text>
         </div>
-        <div className="flex shrink-0 overflow-hidden rounded-md border border-border-subtle bg-bg-secondary p-1">
+        <div className="glass flex shrink-0 overflow-hidden rounded-md border border-border-subtle bg-bg-secondary p-1">
             <Button
                 className="h-8 w-10 rounded-l border-none p-0 shadow-none transition"
                 title="Deny"

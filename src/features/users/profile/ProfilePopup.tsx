@@ -16,6 +16,7 @@ import { useUsernameStyleFlags } from '@/features/users/hooks/useUsernameStyleFl
 import { UserProfileCard } from '@/features/users/profile/UserProfileCard';
 import { useSmartPosition } from '@/hooks/useSmartPosition';
 import { useAppSelector } from '@/store/hooks';
+import { GlassLens } from '@/ui/effects/GlassLens';
 import { Box } from '@/ui/primitives/Box';
 import { useEscapeToClose } from '@/ui/primitives/useEscapeToClose';
 import {
@@ -229,7 +230,11 @@ const ProfilePopupContent = ({
         <Box className="pointer-events-none fixed inset-0 z-[var(--z-index-profile)]">
             <m.div
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                className="pointer-events-auto"
+                className={
+                    __SLOP_GLASS_THEME
+                        ? 'pointer-events-auto relative isolate rounded-2xl'
+                        : 'pointer-events-auto'
+                }
                 exit={{ opacity: 0, scale: 0.95, y: 10 }}
                 initial={{ opacity: 0, scale: 0.95, y: 10 }}
                 ref={popupRef}
@@ -240,11 +245,14 @@ const ProfilePopupContent = ({
                 }}
                 transition={{ duration: 0.15, ease: 'easeOut' }}
             >
+                {__SLOP_GLASS_THEME ? (
+                    <GlassLens frost={16} radius={16} />
+                ) : null}
                 <UserProfileCard
                     adminData={adminData}
                     allServerRoles={serverRoles}
                     canManageRoles={canManageRoles}
-                    className="custom-scrollbar max-h-[calc(100vh-32px)] overflow-x-hidden overflow-y-auto"
+                    className="glass-lens-host custom-scrollbar max-h-[calc(100vh-32px)] overflow-x-hidden overflow-y-auto"
                     customStatus={{
                         text: presenceCustomText,
                         emoji: presenceCustomEmoji,

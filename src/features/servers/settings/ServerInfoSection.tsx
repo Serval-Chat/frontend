@@ -217,7 +217,7 @@ export const ServerInfoSection = ({
                         <div className="flex flex-wrap items-center gap-2">
                             {suggestedTags.map((tag) => (
                                 <Pressable
-                                    className="flex h-8 items-center gap-1 rounded-md border border-border-subtle bg-bg-subtle px-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+                                    className="glass flex h-8 items-center gap-1 rounded-md border border-border-subtle bg-bg-subtle px-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
                                     key={tag}
                                     onClick={(): void => {
                                         onAddTag(tag);
@@ -270,7 +270,7 @@ export const ServerInfoSection = ({
                 )}
             </div>
 
-            <div className="space-y-2 rounded-lg border border-border-subtle bg-bg-subtle p-4">
+            <div className="glass space-y-2 rounded-lg border border-border-subtle bg-bg-subtle p-4">
                 <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
                         <Text as="p" weight="bold">

@@ -249,7 +249,7 @@ export const AdminAuditLogs = (): ReactNode => {
     return (
         <div className="animate-in fade-in slide-in-from-bottom-4 space-y-6 duration-700">
             {/* Toolbar */}
-            <div className="grid grid-cols-1 gap-4 rounded-2xl border border-border-subtle bg-bg-subtle p-5 lg:grid-cols-3">
+            <div className="glass grid grid-cols-1 gap-4 rounded-2xl border border-border-subtle bg-bg-subtle p-5 lg:grid-cols-3">
                 {/* Admin Select */}
                 <div className="space-y-2">
                     <Text
@@ -384,7 +384,7 @@ export const AdminAuditLogs = (): ReactNode => {
 
             {/* Pagination Placeholder */}
             {logs.length > 0 ? (
-                <div className="flex items-center justify-between rounded-2xl border border-border-subtle bg-bg-subtle px-6 py-4">
+                <div className="glass flex items-center justify-between rounded-2xl border border-border-subtle bg-bg-subtle px-6 py-4">
                     <Text as="span" size="xs" variant="muted">
                         Showing latest {logs.length} entries
                     </Text>

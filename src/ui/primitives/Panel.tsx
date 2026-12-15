@@ -12,7 +12,7 @@ export const Panel = ({
 }: PanelProps): React.ReactNode => (
     <div
         className={cn(
-            'rounded-lg border border-border-subtle bg-bg-subtle',
+            'glass rounded-lg border border-border-subtle bg-bg-subtle',
             !flush && 'p-6',
             className,
         )}

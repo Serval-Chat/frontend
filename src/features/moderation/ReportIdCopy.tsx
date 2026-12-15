@@ -22,7 +22,7 @@ export const ReportIdCopy = ({ id }: { id: string }) => {
     };
 
     return (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-3 py-2">
+        <div className="glass flex flex-wrap items-center gap-2 rounded-lg border border-border-subtle bg-bg-secondary px-3 py-2">
             <Text size="xs" variant="muted">
                 Report ID
             </Text>

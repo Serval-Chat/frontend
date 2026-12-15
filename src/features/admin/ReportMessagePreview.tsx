@@ -169,7 +169,7 @@ export const ReportMessagePreview = ({
                 >
                     {beforeTarget.map(renderContextMessage)}
                     {targetHistory.length > 0 ? (
-                        <div className="rounded-lg border border-border-subtle bg-bg-secondary p-2">
+                        <div className="glass rounded-lg border border-border-subtle bg-bg-secondary p-2">
                             <div className="mb-1 text-xs text-text-muted">
                                 Earlier versions of {targetSender}'s reported
                                 message

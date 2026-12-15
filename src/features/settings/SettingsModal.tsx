@@ -113,11 +113,17 @@ export const SettingsModal = ({
 
                 <div
                     className={cn(
-                        'relative flex h-full flex-1 flex-col overflow-hidden bg-background',
+                        'relative flex h-full flex-1 flex-col overflow-hidden',
+                        !__SLOP_GLASS_THEME && 'bg-background',
                         isMobileSidebarOpen ? 'hidden md:flex' : 'flex',
                     )}
                 >
-                    <div className="flex shrink-0 items-center justify-between border-b border-border-subtle px-6 py-5">
+                    <div
+                        className={cn(
+                            __SLOP_GLASS_THEME && 'pride-glass',
+                            'flex shrink-0 items-center justify-between border-b border-border-subtle px-6 py-5',
+                        )}
+                    >
                         <div className="flex items-center gap-2">
                             <div className="md:hidden">
                                 <IconButton

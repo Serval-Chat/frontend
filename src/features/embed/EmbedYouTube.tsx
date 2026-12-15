@@ -48,7 +48,7 @@ export const EmbedYouTube = ({
         >
             <div
                 className={cn(
-                    'flex w-full flex-col rounded-r-md',
+                    'glass flex w-full flex-col rounded-r-md',
                     variant === 'preview' ? 'bg-embed-bg' : 'bg-embed-bg/70',
                 )}
             >

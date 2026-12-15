@@ -150,7 +150,7 @@ export const Poll = ({ poll, messageId, serverId, channelId }: PollProps) => {
 
     return (
         <Box
-            className="mt-2 flex w-full max-w-[420px] flex-col gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-4 shadow-sm"
+            className="glass mt-2 flex w-full max-w-[420px] flex-col gap-3 rounded-lg border border-border-subtle bg-bg-secondary p-4 shadow-sm"
             data-poll-id={messageId}
         >
             {/* Header row */}

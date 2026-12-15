@@ -3,6 +3,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, m } from 'framer-motion';
 import { createPortal } from 'react-dom';
 
+import { GlassLens } from '@/ui/effects/GlassLens';
 import { cn } from '@/utils/cn';
 
 interface TooltipProps {
@@ -234,19 +235,23 @@ export const Tooltip = ({
                                       ]
                                   }
                                   className={cn(
-                                      'pointer-events-none fixed z-[var(--z-index-tooltip)] rounded-lg bg-[#111214] px-3 py-1.5 text-[13px] font-bold text-[#f2f3f5] shadow-2xl',
+                                      __SLOP_GLASS_THEME
+                                          ? 'pointer-events-none fixed isolate z-[var(--z-index-tooltip)] rounded-lg bg-[#111214]/35 px-3 py-1.5 text-[13px] font-bold text-[#f2f3f5] shadow-[0_8px_30px_rgb(0_0_0/0.35)] [text-shadow:0_1px_2px_rgb(0_0_0/0.55)]'
+                                          : 'pointer-events-none fixed z-[var(--z-index-tooltip)] rounded-lg bg-[#111214] px-3 py-1.5 text-[13px] font-bold text-[#f2f3f5] shadow-2xl',
                                       multiline
                                           ? 'max-w-xs leading-tight whitespace-pre-wrap'
                                           : 'whitespace-nowrap',
-                                      'before:absolute before:border-[6px] before:border-transparent before:content-[""]',
-                                      effectivePosition === 'right' &&
-                                          'before:top-1/2 before:right-full before:-mr-[1px] before:-translate-y-1/2 before:border-r-[#111214]',
-                                      effectivePosition === 'top' &&
-                                          'before:top-full before:left-1/2 before:-mt-[1px] before:-translate-x-1/2 before:border-t-[#111214]',
-                                      effectivePosition === 'bottom' &&
-                                          'before:bottom-full before:left-1/2 before:-mb-[1px] before:-translate-x-1/2 before:border-b-[#111214]',
-                                      effectivePosition === 'left' &&
-                                          'before:top-1/2 before:left-full before:-ml-[1px] before:-translate-y-1/2 before:border-l-[#111214]',
+                                      !__SLOP_GLASS_THEME && [
+                                          'before:absolute before:border-[6px] before:border-transparent before:content-[""]',
+                                          effectivePosition === 'right' &&
+                                              'before:top-1/2 before:right-full before:-mr-[1px] before:-translate-y-1/2 before:border-r-[#111214]',
+                                          effectivePosition === 'top' &&
+                                              'before:top-full before:left-1/2 before:-mt-[1px] before:-translate-x-1/2 before:border-t-[#111214]',
+                                          effectivePosition === 'bottom' &&
+                                              'before:bottom-full before:left-1/2 before:-mb-[1px] before:-translate-x-1/2 before:border-b-[#111214]',
+                                          effectivePosition === 'left' &&
+                                              'before:top-1/2 before:left-full before:-ml-[1px] before:-translate-y-1/2 before:border-l-[#111214]',
+                                      ],
                                       className,
                                   )}
                                   exit={
@@ -268,6 +273,9 @@ export const Tooltip = ({
                                       ease: 'easeOut',
                                   }}
                               >
+                                  {__SLOP_GLASS_THEME ? (
+                                      <GlassLens radius={8} />
+                                  ) : null}
                                   {content}
                               </m.div>
                           ) : null}

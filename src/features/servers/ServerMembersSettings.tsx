@@ -315,7 +315,7 @@ export const ServerMembersSettings = ({
             )}
 
             {!isLoading && total > 0 ? (
-                <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
+                <div className="glass flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
                     <Button
                         disabled={page === 0 || isFetching}
                         variant="ghost"

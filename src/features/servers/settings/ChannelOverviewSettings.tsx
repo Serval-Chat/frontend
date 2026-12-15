@@ -335,7 +335,7 @@ const ChannelFieldsSection = ({
             <div className="space-y-2">
                 <Label htmlFor="channel-icons">Channel Icon</Label>
                 <div
-                    className="custom-scrollbar grid max-h-48 grid-cols-6 gap-2 overflow-y-auto rounded-md border border-border-subtle bg-bg-secondary p-3 md:grid-cols-10"
+                    className="custom-scrollbar glass grid max-h-48 grid-cols-6 gap-2 overflow-y-auto rounded-md border border-border-subtle bg-bg-secondary p-3 md:grid-cols-10"
                     id="channel-icons"
                 >
                     <Button
@@ -664,7 +664,7 @@ export const ChannelOverviewSettings = ({
                         </Text>
                     </div>
 
-                    <div className="rounded-lg border border-border-subtle bg-bg-secondary p-6">
+                    <div className="glass rounded-lg border border-border-subtle bg-bg-secondary p-6">
                         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
                             <div className="space-y-2">
                                 <div className="flex items-center gap-2">

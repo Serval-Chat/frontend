@@ -52,7 +52,7 @@ export const RoleColorSection = ({
             <Text size="xs" transform="uppercase" variant="muted" weight="bold">
                 Role Color
             </Text>
-            <div className="flex rounded-md border border-border-subtle bg-bg-secondary p-1">
+            <div className="glass flex rounded-md border border-border-subtle bg-bg-secondary p-1">
                 {(['solid', 'custom'] as const).map((type) => (
                     <Button
                         className={cn(
@@ -230,7 +230,7 @@ export const RoleColorSection = ({
                     >
                         Preview Text
                     </Text>
-                    <div className="overflow-hidden rounded-md border border-border-subtle bg-bg-secondary">
+                    <div className="glass overflow-hidden rounded-md border border-border-subtle bg-bg-secondary">
                         {me ? (
                             <Message
                                 isGroupStart

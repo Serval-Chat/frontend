@@ -133,7 +133,7 @@ const MenuWrapper = ({
 
     return (
         <Box
-            className="absolute right-0 bottom-full left-0 z-[var(--z-index-popover)] mx-4 mb-2 overflow-hidden rounded-lg border border-border-subtle bg-background shadow-lg backdrop-blur-md max-md:mx-0 max-md:rounded-none"
+            className="glass absolute right-0 bottom-full left-0 z-[var(--z-index-popover)] mx-4 mb-2 overflow-hidden rounded-lg border border-border-subtle bg-background shadow-lg backdrop-blur-md max-md:mx-0 max-md:rounded-none"
             style={resolvedMobileMenuStyle}
         >
             <Box className="scrollbar-thin max-h-72 overflow-y-auto p-1">

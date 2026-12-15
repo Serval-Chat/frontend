@@ -223,7 +223,7 @@ export const AdminBots = (): ReactNode => {
                 </Text>
             </div>
 
-            <div className="flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
+            <div className="glass flex items-center gap-4 rounded-lg border border-border-subtle bg-bg-subtle p-3">
                 <div className="relative flex-1">
                     <Input
                         icon={<Search size={16} />}
@@ -315,7 +315,7 @@ export const AdminBots = (): ReactNode => {
             </Table>
 
             {!isLoading && bots && (bots.length > 0 || page > 0) ? (
-                <div className="flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
+                <div className="glass flex items-center justify-between rounded-xl border border-border-subtle bg-bg-subtle px-4 py-2">
                     <Button
                         disabled={page === 0}
                         variant="ghost"

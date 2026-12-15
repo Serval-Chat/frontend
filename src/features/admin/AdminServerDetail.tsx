@@ -72,7 +72,7 @@ const ServerModerationControls = ({
     onRestore: () => void;
     onDelete: () => void;
 }) => (
-    <Box className="rounded-xl border border-border-subtle bg-bg-subtle p-4">
+    <Box className="glass rounded-xl border border-border-subtle bg-bg-subtle p-4">
         <Stack className="mb-3 items-center gap-2" direction="row">
             <Info className="text-primary" size={14} />
             <Heading level={4} variant="admin-sub">
@@ -150,7 +150,7 @@ const ServerInvitesCard = ({
     isDeletingInvite: boolean;
     onRevokeInvite: (inviteId: string) => void;
 }) => (
-    <Box className="rounded-xl border border-border-subtle bg-bg-subtle p-4">
+    <Box className="glass rounded-xl border border-border-subtle bg-bg-subtle p-4">
         <Stack className="mb-3 items-center gap-2" direction="row">
             <Link2 className="text-primary" size={14} />
             <Heading level={4} variant="admin-sub">
@@ -412,7 +412,7 @@ export const AdminServerDetail = ({
 
                     {/* Owner Card */}
                     {server.owner ? (
-                        <Box className="rounded-xl border border-border-subtle bg-bg-subtle p-4">
+                        <Box className="glass rounded-xl border border-border-subtle bg-bg-subtle p-4">
                             <Heading
                                 className="mb-3"
                                 level={4}

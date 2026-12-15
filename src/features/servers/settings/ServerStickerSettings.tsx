@@ -47,7 +47,7 @@ const StickerGridItem = ({
     onDelete: () => void;
 }) => (
     <div
-        className="group relative aspect-square overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle transition hover:border-primary"
+        className="group glass relative aspect-square overflow-hidden rounded-lg border border-border-subtle bg-bg-subtle transition hover:border-primary"
         onMouseEnter={onHover}
         onMouseLeave={onLeave}
     >

@@ -4,6 +4,7 @@ import { AnimatePresence, m } from 'framer-motion';
 import { createPortal } from 'react-dom';
 
 import { useSmartPosition } from '@/hooks/useSmartPosition';
+import { GlassLens } from '@/ui/effects/GlassLens';
 import { cn } from '@/utils/cn';
 
 import { useEscapeToClose } from './useEscapeToClose';
@@ -77,7 +78,7 @@ export const Popover = ({
                 <m.div
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     className={cn(
-                        'fixed z-[var(--z-index-popover)] overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl backdrop-blur-md',
+                        'glass glass-lens-host fixed z-[var(--z-index-popover)] overflow-hidden rounded-xl border border-border-subtle bg-background shadow-2xl backdrop-blur-md',
                         className,
                     )}
                     exit={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -95,6 +96,7 @@ export const Popover = ({
                         e.stopPropagation();
                     }}
                 >
+                    {__SLOP_GLASS_THEME ? <GlassLens radius={12} /> : null}
                     {children}
                 </m.div>
             ) : null}

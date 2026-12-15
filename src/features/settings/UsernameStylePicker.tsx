@@ -148,7 +148,7 @@ export const UsernameStylePicker = ({
 
     return (
         <div className={cn('min-w-0 space-y-4', className)}>
-            <div className="rounded-lg border border-border-subtle bg-bg-subtle p-4 text-center">
+            <div className="glass rounded-lg border border-border-subtle bg-bg-subtle p-4 text-center">
                 <Text
                     className="mb-2 block"
                     size="sm"

@@ -22,6 +22,7 @@ import { hasAuthToken } from '@/utils/authToken';
 import { isTauri } from '@/utils/tauri';
 
 if (isTauri()) document.documentElement.classList.add('tauri');
+if (__SLOP_GLASS_THEME) void import('@/styles/glass.css');
 
 globalThis.addEventListener('auth-change', (): void => {
     if (!hasAuthToken()) {

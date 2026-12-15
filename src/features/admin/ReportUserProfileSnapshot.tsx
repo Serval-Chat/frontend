@@ -123,7 +123,7 @@ export const ReportUserProfileSnapshot = ({
         return (
             <div
                 aria-label="Reported profile snapshot"
-                className="h-72 w-85 max-w-full rounded-2xl border border-border-subtle bg-bg-secondary"
+                className="glass h-72 w-85 max-w-full rounded-2xl border border-border-subtle bg-bg-secondary"
                 ref={setRootElement}
             />
         );

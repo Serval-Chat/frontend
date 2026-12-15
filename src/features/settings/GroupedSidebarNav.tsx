@@ -53,7 +53,12 @@ export const GroupedSidebarNav = ({
     const groups = groupByCategory(sections);
 
     return (
-        <div className="flex h-full w-full shrink-0 flex-col overflow-hidden border-r border-[var(--sidebar-border,var(--border-subtle))] bg-[var(--sidebar-bg,var(--secondary-bg))] md:w-[200px]">
+        <div
+            className={cn(
+                __SLOP_GLASS_THEME && 'pride-glass',
+                'flex h-full w-full shrink-0 flex-col overflow-hidden border-r border-[var(--sidebar-border,var(--border-subtle))] bg-[var(--sidebar-bg,var(--secondary-bg))] md:w-[200px]',
+            )}
+        >
             <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-3">
                 <div className="mb-2 flex items-center justify-between border-b border-[var(--sidebar-border,var(--border-subtle))] px-2 pb-3 md:hidden">
                     <Heading className="m-0" level={2} variant="section">

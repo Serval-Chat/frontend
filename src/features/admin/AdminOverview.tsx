@@ -95,7 +95,7 @@ export const AdminOverview = (): ReactNode => {
                     <Text size="sm" variant="muted" weight="medium">
                         Activity
                     </Text>
-                    <Box className="flex items-center gap-1 rounded-xl border border-border-subtle bg-bg-subtle p-1">
+                    <Box className="glass flex items-center gap-1 rounded-xl border border-border-subtle bg-bg-subtle p-1">
                         {RANGES.map(({ label, value }) => (
                             <Pressable
                                 className={cn(
