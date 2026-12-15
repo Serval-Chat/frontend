@@ -18,10 +18,9 @@ import { ContextMenu } from '@/ui/primitives/ContextMenu';
 import { mergeReducer } from '@/utils/mergeReducer';
 import { wsMessages } from '@/ws/messages';
 
-import { CategoryBackgrounds } from './CategoryBackgrounds';
 import { ChannelListModals } from './ChannelListModals';
 import { ChannelListRow } from './ChannelListRow';
-import { getCategoryBackgrounds } from './channelListModel';
+import { getRowBackgrounds } from './channelListModel';
 
 interface ChannelListProps {
     channels: Channel[];
@@ -202,6 +201,11 @@ export const ChannelList = ({
     // eslint-disable-next-line react-hooks/incompatible-library
     const rowVirtualizer = useVirtualizer({
         count: visibleItems.length,
+        getItemKey: useCallback(
+            (index: number): string =>
+                visibleItems[index]?.id ?? index.toString(),
+            [visibleItems],
+        ),
         getScrollElement: (): HTMLDivElement | null => scrollRef.current,
         estimateSize: useCallback(
             (index: number): number => {
@@ -281,18 +285,14 @@ export const ChannelList = ({
               const item = visibleItems[virtualRow.index];
               return item ? [{ item, virtualRow }] : [];
           });
-    const categoryBackgrounds = isReordering
-        ? []
-        : getCategoryBackgrounds(
-              visibleItems,
-              rowVirtualizer.measurementsCache,
-          );
+    const rowBackgrounds = isReordering
+        ? undefined
+        : getRowBackgrounds(visibleItems, rowVirtualizer.measurementsCache);
 
     return (
         <ContextMenu className="flex-1" items={getGlobalMenuItems()}>
             <div className="flex min-h-full flex-col space-y-0.5 px-2">
                 <div className="relative">
-                    <CategoryBackgrounds backgrounds={categoryBackgrounds} />
                     <Reorder.Group
                         axis="y"
                         className="relative space-y-0.5"
@@ -321,6 +321,9 @@ export const ChannelList = ({
                                             />
                                         ) : null}
                                         <ChannelListRow
+                                            background={rowBackgrounds?.get(
+                                                item.id,
+                                            )}
                                             canConnect={
                                                 channelAccess?.canConnect ??
                                                 false

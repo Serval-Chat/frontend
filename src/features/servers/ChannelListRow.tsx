@@ -15,8 +15,9 @@ import { Pressable } from '@/ui/primitives/Pressable';
 import { Text } from '@/ui/primitives/Text';
 import { cn } from '@/utils/cn';
 
+import { CategoryBackgroundSlice } from './CategoryBackgroundSlice';
 import { ChannelItem } from './ChannelItem';
-import type { ListItem } from './channelListModel';
+import type { ListItem, RowBackground } from './channelListModel';
 
 interface ChannelRowProps {
     channel: Channel;
@@ -139,6 +140,7 @@ interface ReorderRowProps {
     item: ListItem;
     virtualRow: VirtualItem | null;
     measureElement: (el: HTMLElement | null) => void;
+    background: RowBackground | undefined;
     dragEnabled: boolean;
     onDragEnd: () => void;
     onDragStart: (id: string) => void;
@@ -149,6 +151,7 @@ const ReorderRow = ({
     item,
     virtualRow,
     measureElement,
+    background,
     dragEnabled,
     onDragEnd,
     onDragStart,
@@ -179,7 +182,17 @@ const ReorderRow = ({
             onDragStart(item.id);
         }}
     >
-        {children}
+        {background ? (
+            <>
+                <CategoryBackgroundSlice
+                    background={background}
+                    testId={`category-background-${item.id}`}
+                />
+                <div className="relative">{children}</div>
+            </>
+        ) : (
+            children
+        )}
     </Reorder.Item>
 );
 
@@ -187,6 +200,7 @@ interface ChannelListRowProps {
     item: ListItem;
     virtualRow: VirtualItem | null;
     measureElement: (el: HTMLElement | null) => void;
+    background?: RowBackground;
     canManageChannels: boolean;
     isMobile: boolean;
     isReordering: boolean;
@@ -216,6 +230,7 @@ export const ChannelListRow = React.memo(
         item,
         virtualRow,
         measureElement,
+        background,
         canManageChannels,
         isMobile,
         isReordering,
@@ -247,6 +262,7 @@ export const ChannelListRow = React.memo(
 
             return (
                 <ReorderRow
+                    background={background}
                     dragEnabled={dragEnabled}
                     item={item}
                     measureElement={measureElement}
@@ -258,7 +274,12 @@ export const ChannelListRow = React.memo(
                         className="m-0 w-full p-0 pt-3"
                         items={getCategoryMenuItems(category)}
                     >
-                        <div className="group flex items-center px-1 select-none">
+                        <div
+                            className={cn(
+                                'group flex items-center px-1 select-none',
+                                category.backgroundImage && 'py-1',
+                            )}
+                        >
                             <Pressable
                                 className="flex min-h-6 min-w-0 flex-1 cursor-pointer items-center overflow-hidden border-0 bg-transparent p-0 text-left"
                                 onClick={(e): void => {
@@ -335,6 +356,7 @@ export const ChannelListRow = React.memo(
 
         return (
             <ReorderRow
+                background={background}
                 dragEnabled={dragEnabled}
                 item={item}
                 measureElement={measureElement}

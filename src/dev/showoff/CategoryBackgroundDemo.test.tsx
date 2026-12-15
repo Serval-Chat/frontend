@@ -60,7 +60,7 @@ describe('CategoryBackgroundDemo', (): void => {
         renderDemo();
         pickFile();
         const background = screen.getByTestId('category-background-with-image');
-        expect(background.style.height).toBe(`${9 * 32}px`);
+        expect(background.style.height).toBe(`${9 * 32 - 12}px`);
 
         fireEvent.change(
             screen.getByLabelText('Test channels in the category'),
@@ -72,7 +72,7 @@ describe('CategoryBackgroundDemo', (): void => {
         expect(screen.getByText('test-channel-25')).toBeInTheDocument();
         expect(
             screen.getByTestId('category-background-with-image').style.height,
-        ).toBe(`${26 * 32}px`);
+        ).toBe(`${26 * 32 - 12}px`);
         expect(
             screen.queryByTestId('category-background-without-image'),
         ).not.toBeInTheDocument();

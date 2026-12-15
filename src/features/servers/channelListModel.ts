@@ -92,6 +92,40 @@ export const getCategoryBackgrounds = (
     return backgrounds;
 };
 
+export interface RowBackground {
+    image: string;
+    offset: number;
+    height: number;
+}
+
+export const getRowBackgrounds = (
+    items: ListItem[],
+    measurements: readonly { start: number; end: number }[],
+): Map<string, RowBackground> => {
+    const boxes = new Map(
+        getCategoryBackgrounds(items, measurements).map((box) => [
+            box.categoryId,
+            box,
+        ]),
+    );
+    const rows = new Map<string, RowBackground>();
+    for (const [index, item] of items.entries()) {
+        const measurement = measurements[index];
+        if (!measurement) break;
+        const box = boxes.get(
+            item.type === 'category' ? item.id : (item.data.categoryId ?? ''),
+        );
+        if (box) {
+            rows.set(item.id, {
+                image: box.image,
+                offset: box.top - measurement.start,
+                height: box.height,
+            });
+        }
+    }
+    return rows;
+};
+
 // items/collapsedCategories/isReordering/activeItemId/syncLock all transition
 // together (reset on server change, settle together at drag end, etc.), so
 // they're one reducer instead of 5 separately-set useState calls.

@@ -288,8 +288,8 @@ describe('ChannelList state cluster', (): void => {
         expect(background.style.backgroundImage).toContain(
             '/api/v1/servers/banner/cat-1-bg.webp',
         );
-        expect(background.style.top).toBe('0px');
-        expect(background.style.height).toBe('96px');
+        expect(background.style.top).toBe('12px');
+        expect(background.style.height).toBe('84px');
         expect(
             screen.queryByTestId('category-background-cat-2'),
         ).not.toBeInTheDocument();

@@ -10,12 +10,11 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { Reorder } from 'framer-motion';
 
 import type { Category, Channel } from '@/api/servers/servers.types';
-import { CategoryBackgrounds } from '@/features/servers/CategoryBackgrounds';
 import { ChannelListRow } from '@/features/servers/ChannelListRow';
 import {
     type ListItem,
     buildListItems,
-    getCategoryBackgrounds,
+    getRowBackgrounds,
 } from '@/features/servers/channelListModel';
 import { Button } from '@/ui/primitives/Button';
 import { FileInput } from '@/ui/primitives/FileInput';
@@ -138,7 +137,7 @@ export const CategoryBackgroundDemo = (): React.ReactNode => {
         overscan: 10,
     });
     const virtualRows = rowVirtualizer.getVirtualItems();
-    const backgrounds = getCategoryBackgrounds(
+    const rowBackgrounds = getRowBackgrounds(
         items,
         rowVirtualizer.measurementsCache,
     );
@@ -178,7 +177,6 @@ export const CategoryBackgroundDemo = (): React.ReactNode => {
                     ref={scrollRef}
                 >
                     <div className="relative px-2">
-                        <CategoryBackgrounds backgrounds={backgrounds} />
                         <Reorder.Group
                             axis="y"
                             className="relative"
@@ -195,6 +193,7 @@ export const CategoryBackgroundDemo = (): React.ReactNode => {
                                     <ChannelListRow
                                         canConnect
                                         canViewChannels
+                                        background={rowBackgrounds.get(item.id)}
                                         canManageChannels={false}
                                         channelPings={EMPTY_RECORD}
                                         collapsedCategories={collapsed}
